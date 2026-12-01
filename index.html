@@ -33,7 +33,7 @@ h1{font:800 clamp(30px,7vw,44px)/1.05 'Bricolage Grotesque',sans-serif;letter-sp
 section{padding-top:22px}
 h2{font:800 22px 'Bricolage Grotesque',sans-serif;margin-bottom:12px}
 .grid{display:grid;gap:14px}
-.card{background:var(--card);border-radius:20px;padding:18px;border:1px solid var(--tint);transition:box-shadow .3s}
+.card{background:var(--card);border-radius:20px;padding:18px;border:1px solid var(--tint);transition:box-shadow .3s;scroll-margin-top:150px}
 .card.flash{box-shadow:0 0 0 4px var(--lilac)}
 .head{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
 .card h3{font:800 21px/1.2 'Bricolage Grotesque',sans-serif}
@@ -180,7 +180,7 @@ document.addEventListener("click",async e=>{
   try{await navigator.clipboard.writeText(txt);const o=b.textContent;b.textContent="Copied";setTimeout(()=>b.textContent=o,1500)}catch(_){}
 });
 function jump(){const id=decodeURIComponent(location.hash.slice(1));const el=id&&document.getElementById(id);
-  if(el&&el.classList.contains("card")){el.scrollIntoView({block:"center"});el.classList.add("flash");setTimeout(()=>el.classList.remove("flash"),2500);}}
+  if(el&&el.classList.contains("card")){el.scrollIntoView({block:"start"});el.classList.add("flash");setTimeout(()=>el.classList.remove("flash"),2500);}}
 window.addEventListener("hashchange",jump);jump();
 const p=new URLSearchParams(location.search).get("q");if(p){q.value=p;filter();}
 </script>
