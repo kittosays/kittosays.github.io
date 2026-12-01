@@ -41,6 +41,7 @@ ICONS = {
  "warn": '<path d="M12 3L22 20H2z"/><path d="M12 10v4M12 17h.01"/>',
 }
 def icon(n, s=20): return f'<svg class="ic" width="{s}" height="{s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{ICONS[n]}</svg>'
+MINI_SVG = re.sub(r' id="[^"]+"', '', KITTO_SVG).replace('role="img" aria-label="Kitto the cat"', 'aria-hidden="true"')
 def fmt(d): return datetime.date.fromisoformat(d).strftime("%-d %b %Y")
 
 CSS = """
@@ -156,6 +157,16 @@ footer .support{font-weight:600;color:var(--ink)}
 .btn2.done{background:var(--soft);border-color:var(--accent);color:var(--accent);animation:k-pop .35s cubic-bezier(.16,1,.3,1)}
 @keyframes k-pop{0%{transform:scale(.92)}100%{transform:scale(1)}}
 details .more{animation:k-fade .35s ease}@keyframes k-fade{from{opacity:0;transform:translateY(-4px)}}
+.hang{position:fixed;top:64px;right:24px;width:76px;bottom:0;pointer-events:none;z-index:15;display:none}
+.hang .rope{position:absolute;left:66px;top:0;width:2px;border-radius:2px;background:var(--mute);opacity:.45;height:calc(var(--y,0)*1px + 36px)}
+.hang .hk{position:absolute;left:0;top:0;width:76px;height:76px;transform:translateY(calc(var(--y,0)*1px)) rotate(var(--sw,0deg));transform-origin:67px 36px}
+.hang .hk svg{width:76px;height:76px;overflow:visible}
+.hang .k-open,.hang .k-shut{animation:none}.hang .k-open{opacity:0}.hang .k-shut{opacity:1}
+.hang.moving .k-open{opacity:1}.hang.moving .k-shut{opacity:0}
+.prog{position:fixed;top:64px;left:0;height:3px;width:calc(var(--p,0)*100%);background:var(--accent);z-index:19;display:none;border-radius:0 3px 3px 0}
+.prog:after{content:"";position:absolute;right:-9px;top:-11px;width:18px;height:11px;background:var(--accent);clip-path:polygon(0 100%,22% 0,44% 100%,56% 100%,78% 0,100% 100%)}
+@media (min-width:1240px){.hang{display:block}}
+@media (max-width:1239px){.prog{display:block}}
 @media (prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}.js .card,.js .post,.js .need{opacity:1;transform:none}}
 @media (max-width:900px){.needs{grid-template-columns:repeat(2,1fr)}.needs .need:last-child{grid-column:1/-1}.grid,.posts{grid-template-columns:1fr}.hero .wrap{grid-template-columns:1fr}.hero .cat{display:none}.band{grid-template-columns:1fr}}
 @media (max-width:560px){.nav nav a{padding:8px}.hero{padding-top:32px}.need{padding:14px}.need span{display:none}}
@@ -183,7 +194,8 @@ HEAD = """<!doctype html>
  <button class="theme" type="button" aria-label="Switch light or dark mode">{sun}{moon}</button>
 </div></header>
 """
-FOOT = """<footer><div class="wrap">
+FOOT = """<div class="hang" aria-hidden="true"><div class="rope"></div><div class="hk">{mini}</div></div><div class="prog" aria-hidden="true"></div>
+<footer><div class="wrap">
  <p class="support">{support}</p>
  <p>{disclaimer}</p>
  <p>Offers last checked {checked}. © 2026 Kitto (@kittosays)</p>
@@ -191,13 +203,18 @@ FOOT = """<footer><div class="wrap">
 <script>
 document.querySelector('.theme').addEventListener('click',()=>{{const t=document.documentElement.dataset.theme==='dark'?'light':'dark';document.documentElement.dataset.theme=t;try{{localStorage.setItem('kitto-theme',t)}}catch(_){{}}}});
 document.addEventListener('click',async ev=>{{const b=ev.target.closest('[data-copy]');if(!b)return;try{{await navigator.clipboard.writeText(b.dataset.copy.startsWith('/')?location.origin+b.dataset.copy:b.dataset.copy);const o=b.textContent;b.textContent='Copied ✓';b.classList.add('done');setTimeout(()=>{{b.textContent=o;b.classList.remove('done')}},1600)}}catch(_){{}}}});
+(()=>{{const H=document.querySelector('.hang'),R=document.documentElement,reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;let last=scrollY,ang=0,vel=0,t=0,raf=0;
+function y(){{const max=R.scrollHeight-innerHeight;const p=max>0?Math.min(1,scrollY/max):0;R.style.setProperty('--p',p);H.style.setProperty('--y',Math.round(p*(innerHeight-64-100)));H.style.display=max>40&&innerWidth>=1240?'block':'none'}}
+function tick(){{vel+=-ang*0.06;vel*=0.86;ang+=vel;H.style.setProperty('--sw',ang.toFixed(2)+'deg');if(Math.abs(ang)>0.05||Math.abs(vel)>0.05)raf=requestAnimationFrame(tick);else{{raf=0;H.style.setProperty('--sw','0deg')}}}}
+addEventListener('scroll',()=>{{y();const d=scrollY-last;last=scrollY;H.classList.add('moving');clearTimeout(t);t=setTimeout(()=>H.classList.remove('moving'),500);if(!reduce){{vel+=Math.max(-2.5,Math.min(2.5,-d*0.08));if(!raf)raf=requestAnimationFrame(tick)}}}},{{passive:true}});
+addEventListener('resize',y);y()}})();
 (()=>{{const els=document.querySelectorAll('.card,.post,.need');if(!('IntersectionObserver' in window)){{els.forEach(x=>x.classList.add('in'));return}}const io=new IntersectionObserver(es=>es.forEach(en=>{{if(en.isIntersecting){{en.target.classList.add('in');io.unobserve(en.target)}}}}),{{rootMargin:'0px 0px -6% 0px'}});els.forEach((x,i)=>{{x.style.transitionDelay=Math.min(i%6,5)*40+'ms';io.observe(x)}})}})();
 </script>
 """
 def head(title, desc, path, ogtype="website", jsonld="", on="picks"):
     return HEAD.format(title=e(title), desc=e(desc), url=BASE + path, ogtype=ogtype, fav=FAV, cat=CAT, css=CSS, jsonld=jsonld,
                        on_picks="on" if on == "picks" else "", on_blog="on" if on == "blog" else "", sun=f'<span class="sun">{icon("sun")}</span>', moon=f'<span class="moon">{icon("moon")}</span>')
-def foot(): return FOOT.format(support=e(SUPPORT), disclaimer=e(DISCLAIMER), checked=fmt(data["checked"]))
+def foot(): return FOOT.format(mini=MINI_SVG, support=e(SUPPORT), disclaimer=e(DISCLAIMER), checked=fmt(data["checked"]))
 
 VICON = {"worth": "check", "skip": "x", "claws": "warn"}
 def card(o, today, in_article=False):

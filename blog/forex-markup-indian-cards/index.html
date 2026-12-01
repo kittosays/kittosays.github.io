@@ -124,6 +124,16 @@ footer .support{font-weight:600;color:var(--ink)}
 .btn2.done{background:var(--soft);border-color:var(--accent);color:var(--accent);animation:k-pop .35s cubic-bezier(.16,1,.3,1)}
 @keyframes k-pop{0%{transform:scale(.92)}100%{transform:scale(1)}}
 details .more{animation:k-fade .35s ease}@keyframes k-fade{from{opacity:0;transform:translateY(-4px)}}
+.hang{position:fixed;top:64px;right:24px;width:76px;bottom:0;pointer-events:none;z-index:15;display:none}
+.hang .rope{position:absolute;left:66px;top:0;width:2px;border-radius:2px;background:var(--mute);opacity:.45;height:calc(var(--y,0)*1px + 36px)}
+.hang .hk{position:absolute;left:0;top:0;width:76px;height:76px;transform:translateY(calc(var(--y,0)*1px)) rotate(var(--sw,0deg));transform-origin:67px 36px}
+.hang .hk svg{width:76px;height:76px;overflow:visible}
+.hang .k-open,.hang .k-shut{animation:none}.hang .k-open{opacity:0}.hang .k-shut{opacity:1}
+.hang.moving .k-open{opacity:1}.hang.moving .k-shut{opacity:0}
+.prog{position:fixed;top:64px;left:0;height:3px;width:calc(var(--p,0)*100%);background:var(--accent);z-index:19;display:none;border-radius:0 3px 3px 0}
+.prog:after{content:"";position:absolute;right:-9px;top:-11px;width:18px;height:11px;background:var(--accent);clip-path:polygon(0 100%,22% 0,44% 100%,56% 100%,78% 0,100% 100%)}
+@media (min-width:1240px){.hang{display:block}}
+@media (max-width:1239px){.prog{display:block}}
 @media (prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}.js .card,.js .post,.js .need{opacity:1;transform:none}}
 @media (max-width:900px){.needs{grid-template-columns:repeat(2,1fr)}.needs .need:last-child{grid-column:1/-1}.grid,.posts{grid-template-columns:1fr}.hero .wrap{grid-template-columns:1fr}.hero .cat{display:none}.band{grid-template-columns:1fr}}
 @media (max-width:560px){.nav nav a{padding:8px}.hero{padding-top:32px}.need{padding:14px}.need span{display:none}}
@@ -189,7 +199,24 @@ details .more{animation:k-fade .35s ease}@keyframes k-fade{from{opacity:0;transf
   <p class="catch"><b>The catch:</b> Enter code NZ1ERp within 14 days of opening the link. Cashback has merchant limits.</p><p>Savings account with travel and forex perks.</p><div class="code">Code <b>NZ1ERp</b><button class="btn2" type="button" data-copy="NZ1ERp">Copy</button></div>
  </div></details>
  <div class="actions"><button class="btn2" type="button" data-copy="/jupiter">Share</button><a class="open" href="http://jptr.onelink.me/TOMp/6d42d710a6" target="_blank" rel="sponsored noopener">Open <svg class="ic" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a></div>
-</article></div></main><footer><div class="wrap">
+</article></div></main><div class="hang" aria-hidden="true"><div class="rope"></div><div class="hk"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" class="kitto" aria-hidden="true">
+ <g fill="none" stroke="#17151C" stroke-linecap="round" stroke-linejoin="round">
+  <g class="k-tail"><path d="M748 818 C870 800 945 722 945 612 C945 548 926 506 899 481" stroke-width="58"/><path d="M748 818 C870 800 945 722 945 612 C945 548 926 506 899 481" stroke="#fff" stroke-width="26"/></g>
+  <ellipse cx="512" cy="778" rx="257" ry="172" fill="#fff" stroke-width="18"/>
+  <g fill="#fff" stroke-width="18"><ellipse cx="420" cy="952" rx="62" ry="37"/><ellipse cx="604" cy="952" rx="62" ry="37"/></g>
+  <g><path d="M297 312 L327 152 L422 240 Z" fill="#fff" stroke-width="18"/></g>
+  <g class="k-ear"><path d="M727 312 L697 152 L602 240 Z" fill="#fff" stroke-width="18"/></g>
+  <ellipse cx="512" cy="450" rx="265" ry="222" fill="#fff" stroke-width="18"/>
+  <g stroke="none" fill="#C4B2FF"><path d="M354 214 L339 318 L430 287 Z"/><path class="k-ear" d="M670 214 L685 318 L594 287 Z"/><ellipse cx="368" cy="512" rx="42" ry="22"/><ellipse cx="656" cy="512" rx="42" ry="22"/></g>
+  <g class="k-open" stroke-width="18"><path d="M352 438 L468 432"/><path d="M556 432 L672 438"/><path d="M360 444 C368 484 450 486 462 440" fill="#fff" stroke-width="12"/><path d="M562 440 C574 486 656 484 664 444" fill="#fff" stroke-width="12"/><circle cx="412" cy="457" r="19" fill="#17151C" stroke="none"/><circle cx="612" cy="457" r="19" fill="#17151C" stroke="none"/></g>
+  <g class="k-shut" stroke-width="20"><path d="M355 438 Q410 492 465 438"/><path d="M559 438 Q614 492 669 438"/></g>
+  <path d="M488 508 L538 508 L513 534 Z" fill="#17151C" stroke-width="6"/>
+  <path d="M440 552 Q472 584 512 536 Q552 584 584 552" stroke-width="14"/>
+  <g stroke-width="14"><path d="M203 490 L332 507"/><path d="M213 563 L360 542"/><path d="M692 507 L820 490"/><path d="M664 542 L810 563"/></g>
+ </g>
+</svg>
+</div></div><div class="prog" aria-hidden="true"></div>
+<footer><div class="wrap">
  <p class="support">Using Kitto&#x27;s links helps keep Kitto free. It never changes a verdict.</p>
  <p>Not financial advice. Referral links may earn me a reward. Check latest T&amp;C before applying.</p>
  <p>Offers last checked 1 Dec 2026. © 2026 Kitto (@kittosays)</p>
@@ -197,6 +224,11 @@ details .more{animation:k-fade .35s ease}@keyframes k-fade{from{opacity:0;transf
 <script>
 document.querySelector('.theme').addEventListener('click',()=>{const t=document.documentElement.dataset.theme==='dark'?'light':'dark';document.documentElement.dataset.theme=t;try{localStorage.setItem('kitto-theme',t)}catch(_){}});
 document.addEventListener('click',async ev=>{const b=ev.target.closest('[data-copy]');if(!b)return;try{await navigator.clipboard.writeText(b.dataset.copy.startsWith('/')?location.origin+b.dataset.copy:b.dataset.copy);const o=b.textContent;b.textContent='Copied ✓';b.classList.add('done');setTimeout(()=>{b.textContent=o;b.classList.remove('done')},1600)}catch(_){}});
+(()=>{const H=document.querySelector('.hang'),R=document.documentElement,reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;let last=scrollY,ang=0,vel=0,t=0,raf=0;
+function y(){const max=R.scrollHeight-innerHeight;const p=max>0?Math.min(1,scrollY/max):0;R.style.setProperty('--p',p);H.style.setProperty('--y',Math.round(p*(innerHeight-64-100)));H.style.display=max>40&&innerWidth>=1240?'block':'none'}
+function tick(){vel+=-ang*0.06;vel*=0.86;ang+=vel;H.style.setProperty('--sw',ang.toFixed(2)+'deg');if(Math.abs(ang)>0.05||Math.abs(vel)>0.05)raf=requestAnimationFrame(tick);else{raf=0;H.style.setProperty('--sw','0deg')}}
+addEventListener('scroll',()=>{y();const d=scrollY-last;last=scrollY;H.classList.add('moving');clearTimeout(t);t=setTimeout(()=>H.classList.remove('moving'),500);if(!reduce){vel+=Math.max(-2.5,Math.min(2.5,-d*0.08));if(!raf)raf=requestAnimationFrame(tick)}},{passive:true});
+addEventListener('resize',y);y()})();
 (()=>{const els=document.querySelectorAll('.card,.post,.need');if(!('IntersectionObserver' in window)){els.forEach(x=>x.classList.add('in'));return}const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target)}}),{rootMargin:'0px 0px -6% 0px'});els.forEach((x,i)=>{x.style.transitionDelay=Math.min(i%6,5)*40+'ms';io.observe(x)})})();
 </script>
 </body></html>
