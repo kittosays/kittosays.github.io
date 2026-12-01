@@ -21,6 +21,10 @@ OFFERS = {o["id"]: o for o in data["offers"]}
 NEEDS = {n["id"]: n for n in data["needs"]}
 CAT = base64.b64encode(open(os.path.join(SRC, "cat.png"), "rb").read()).decode()
 FAV = base64.b64encode(open(os.path.join(SRC, "fav.png"), "rb").read()).decode()
+_svg = open(os.path.join(SRC, "kitto.svg"), encoding="utf-8").read()
+KITTO_SVG = (_svg.replace('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" class="kitto">', '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" class="kitto" role="img" aria-label="Kitto the cat">')
+  .replace('<g id="tail">', '<g id="tail" class="k-tail">').replace('<g id="earR">', '<g id="earR" class="k-ear">')
+  .replace('<path id="innerR"', '<path class="k-ear" id="innerR"').replace('<g id="eyesOpen"', '<g id="eyesOpen" class="k-open"').replace('<g id="eyesClosed"', '<g id="eyesClosed" class="k-shut"'))
 e = html.escape
 
 ICONS = {
@@ -135,6 +139,24 @@ footer .support{font-weight:600;color:var(--ink)}
 .prose table{width:100%;border-collapse:collapse;font-size:16px}.prose th,.prose td{text-align:left;padding:10px;border-bottom:1px solid var(--line)}.prose th{font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:var(--mute)}
 .prose .card{margin:24px 0;font-size:16px;line-height:1.55}
 .sources{font-size:14px;color:var(--mute);border-top:1px solid var(--line);padding-top:16px;margin-top:28px}
+.hero .cat svg{width:150px;height:150px;overflow:visible}
+.hero .cat{transition:transform .4s cubic-bezier(.16,1,.3,1)}.hero .cat:hover{transform:translateY(-4px)}
+.k-tail{transform-origin:760px 820px;animation:k-tail 4s ease-in-out infinite}
+@keyframes k-tail{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(4deg)}}
+.k-shut{opacity:0;animation:k-shut 6s infinite}.k-open{animation:k-open 6s infinite}
+@keyframes k-shut{0%,62%{opacity:0}66%,84%{opacity:1}88%,100%{opacity:0}}
+@keyframes k-open{0%,62%{opacity:1}66%,84%{opacity:0}88%,100%{opacity:1}}
+.k-ear{transform-origin:660px 250px;transform-box:view-box}
+.hero .cat:hover .k-ear{animation:k-twitch .5s ease-in-out}
+@keyframes k-twitch{40%{transform:rotate(-9deg)}}
+.js .card,.js .post,.js .need{opacity:0;transform:translateY(14px);transition:opacity .6s cubic-bezier(.16,1,.3,1),transform .6s cubic-bezier(.16,1,.3,1),border-color .15s,box-shadow .3s}
+.js .card.in,.js .post.in,.js .need.in{opacity:1;transform:none}
+.js .need.in:hover{transform:translateY(-2px)}
+.open .ic{transition:transform .2s}.open:hover .ic{transform:translate(2px,-2px)}
+.btn2.done{background:var(--soft);border-color:var(--accent);color:var(--accent);animation:k-pop .35s cubic-bezier(.16,1,.3,1)}
+@keyframes k-pop{0%{transform:scale(.92)}100%{transform:scale(1)}}
+details .more{animation:k-fade .35s ease}@keyframes k-fade{from{opacity:0;transform:translateY(-4px)}}
+@media (prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}.js .card,.js .post,.js .need{opacity:1;transform:none}}
 @media (max-width:900px){.needs{grid-template-columns:repeat(2,1fr)}.needs .need:last-child{grid-column:1/-1}.grid,.posts{grid-template-columns:1fr}.hero .wrap{grid-template-columns:1fr}.hero .cat{display:none}.band{grid-template-columns:1fr}}
 @media (max-width:560px){.nav nav a{padding:8px}.hero{padding-top:32px}.need{padding:14px}.need span{display:none}}
 """
@@ -149,7 +171,7 @@ HEAD = """<!doctype html>
 <meta property="og:title" content="{title}"><meta property="og:description" content="{desc}"><meta property="og:url" content="{url}"><meta property="og:type" content="{ogtype}"><meta property="og:site_name" content="Kitto">
 <meta name="theme-color" content="#C4B2FF">
 <link rel="icon" href="data:image/png;base64,{fav}">
-<script>try{{var t=localStorage.getItem('kitto-theme');}}catch(_){{}}document.documentElement.dataset.theme=t||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');</script>
+<script>try{{var t=localStorage.getItem('kitto-theme');}}catch(_){{}}document.documentElement.dataset.theme=t||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');document.documentElement.classList.add('js');</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
 <style>{css}</style>{jsonld}
@@ -168,7 +190,8 @@ FOOT = """<footer><div class="wrap">
 </div></footer>
 <script>
 document.querySelector('.theme').addEventListener('click',()=>{{const t=document.documentElement.dataset.theme==='dark'?'light':'dark';document.documentElement.dataset.theme=t;try{{localStorage.setItem('kitto-theme',t)}}catch(_){{}}}});
-document.addEventListener('click',async ev=>{{const b=ev.target.closest('[data-copy]');if(!b)return;try{{await navigator.clipboard.writeText(b.dataset.copy.startsWith('/')?location.origin+b.dataset.copy:b.dataset.copy);const o=b.textContent;b.textContent='Copied';setTimeout(()=>b.textContent=o,1500)}}catch(_){{}}}});
+document.addEventListener('click',async ev=>{{const b=ev.target.closest('[data-copy]');if(!b)return;try{{await navigator.clipboard.writeText(b.dataset.copy.startsWith('/')?location.origin+b.dataset.copy:b.dataset.copy);const o=b.textContent;b.textContent='Copied ✓';b.classList.add('done');setTimeout(()=>{{b.textContent=o;b.classList.remove('done')}},1600)}}catch(_){{}}}});
+(()=>{{const els=document.querySelectorAll('.card,.post,.need');if(!('IntersectionObserver' in window)){{els.forEach(x=>x.classList.add('in'));return}}const io=new IntersectionObserver(es=>es.forEach(en=>{{if(en.isIntersecting){{en.target.classList.add('in');io.unobserve(en.target)}}}}),{{rootMargin:'0px 0px -6% 0px'}});els.forEach((x,i)=>{{x.style.transitionDelay=Math.min(i%6,5)*40+'ms';io.observe(x)}})}})();
 </script>
 """
 def head(title, desc, path, ogtype="website", jsonld="", on="picks"):
@@ -229,7 +252,7 @@ def build():
  <div class="eyebrow">Honest money verdicts</div>
  <h1>What are you looking for?</h1>
  <p class="lead">Pick what you need. Kitto shows its pick, what you get by joining, and the catch, so you can decide in a minute.</p>
-</div><div class="cat"><img src="data:image/png;base64,{CAT}" alt="Kitto the cat"></div></div></section>
+</div><div class="cat">{KITTO_SVG}</div></div></section>
 <div class="wrap">
  <div class="needs" role="group" aria-label="What do you need?">{tiles}</div>
  <div class="tools"><label class="search">{icon("search")}<input id="q" type="search" placeholder="Search a card or app: Roar, novio, GPay…" autocomplete="off" aria-label="Search"></label><button class="reset" type="button" id="reset" hidden>Show everything</button></div>
