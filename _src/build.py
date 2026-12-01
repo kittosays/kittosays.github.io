@@ -39,9 +39,18 @@ ICONS = {
  "arrow": '<path d="M7 17L17 7M9 7h8v8"/>',
  "check": '<path d="M4 12.5l5 5L20 6.5"/>', "x": '<path d="M6 6l12 12M18 6L6 18"/>',
  "warn": '<path d="M12 3L22 20H2z"/><path d="M12 10v4M12 17h.01"/>',
+ "Instagram": '<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5h.01"/>',
+ "YouTube": '<rect x="2.5" y="5.5" width="19" height="13" rx="4"/><path d="M10 9.5v5l4.5-2.5z"/>',
+ "X": '<path d="M4 4l16 16M20 4L4 20"/>',
+ "Threads": '<path d="M16.5 11.5c-.5-3-2.5-4-4.5-4-3 0-4.5 2.2-4.5 4.5S9 16.5 12 16.5c2 0 3.5-1 3.5-3s-2-2.5-4-2.2c-1.5.3-2 1.2-2 2 0 1 1 1.6 2.2 1.5 2.3-.2 3.3-2.6 3.3-5.3"/><circle cx="12" cy="12" r="9.5"/>',
+ "Telegram": '<path d="M21 4L3 11l6 2 2 6 3-4 5 4z"/><path d="M9 13l12-9"/>',
+ "Facebook": '<circle cx="12" cy="12" r="9.5"/><path d="M13.5 21.5V13h2.5l.4-3h-2.9V8.5c0-.9.3-1.5 1.6-1.5h1.4V4.4c-.3 0-1.1-.1-2.1-.1-2.1 0-3.4 1.2-3.4 3.5V10H9v3h2.5v8.5"/>',
+ "bell": '<path d="M6 16V11a6 6 0 1 1 12 0v5l1.5 2h-15z"/><path d="M10 20.5a2 2 0 0 0 4 0"/>',
 }
 def icon(n, s=20): return f'<svg class="ic" width="{s}" height="{s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{ICONS[n]}</svg>'
 MINI_SVG = re.sub(r' id="[^"]+"', '', KITTO_SVG).replace('role="img" aria-label="Kitto the cat"', 'aria-hidden="true"')
+SOCIALS = "".join(f'<a href="{e(x["url"])}" target="_blank" rel="noopener" aria-label="Kitto on {x["name"]}">{icon(x["name"],18)}</a>' for x in data.get("socials", []))
+SITEMAP_HTML = [""]
 def fmt(d): return datetime.date.fromisoformat(d).strftime("%-d %b %Y")
 
 CSS = """
@@ -142,8 +151,9 @@ footer .support{font-weight:600;color:var(--ink)}
 .sources{font-size:14px;color:var(--mute);border-top:1px solid var(--line);padding-top:16px;margin-top:28px}
 .hero .cat svg{width:150px;height:150px;overflow:visible}
 .hero .cat{transition:transform .4s cubic-bezier(.16,1,.3,1)}.hero .cat:hover{transform:translateY(-4px)}
-.k-tail{transform-origin:760px 820px;animation:k-tail 4s ease-in-out infinite}
-@keyframes k-tail{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(4deg)}}
+.k-tail{transform-origin:752px 818px;transform-box:view-box;animation:k-wag 3.2s ease-in-out infinite}
+@keyframes k-wag{0%,46%,100%{transform:rotate(0)}52%{transform:rotate(11deg)}58%{transform:rotate(-9deg)}64%{transform:rotate(10deg)}70%{transform:rotate(-7deg)}76%{transform:rotate(4deg)}82%{transform:rotate(0)}}
+.logo:hover .k-tail{animation-duration:1.2s}
 .k-shut{opacity:0;animation:k-shut 6s infinite}.k-open{animation:k-open 6s infinite}
 @keyframes k-shut{0%,62%{opacity:0}66%,84%{opacity:1}88%,100%{opacity:0}}
 @keyframes k-open{0%,62%{opacity:1}66%,84%{opacity:0}88%,100%{opacity:1}}
@@ -167,6 +177,36 @@ details .more{animation:k-fade .35s ease}@keyframes k-fade{from{opacity:0;transf
 .prog:after{content:"";position:absolute;right:-9px;top:-11px;width:18px;height:11px;background:var(--accent);clip-path:polygon(0 100%,22% 0,44% 100%,56% 100%,78% 0,100% 100%)}
 @media (min-width:1240px){.hang{display:block}}
 @media (max-width:1239px){.prog{display:block}}
+.navcat svg{width:38px;height:38px;overflow:visible}
+.logo:hover .k-open{opacity:0}.logo:hover .k-shut{opacity:1}
+.logo:hover .k-ear{animation:k-twitch .5s ease-in-out}
+.navcat .k-open,.navcat .k-shut{animation:none}.navcat .k-shut{opacity:0}
+.socials{display:flex;gap:2px}.socials a{display:grid;place-items:center;width:34px;height:34px;border-radius:10px;color:var(--mute)}
+.socials a:hover{color:var(--ink);background:var(--soft)}
+.alert{background:var(--ink);color:var(--bg)}
+[data-theme=dark] .alert{background:var(--lilac);color:#17151C}
+.alert .wrap{display:flex;align-items:center;gap:10px;min-height:44px;font-size:14px;font-weight:600}
+.alert a{text-decoration:none;flex:1}.alert a:hover{text-decoration:underline}
+.alert button{all:unset;cursor:pointer;font-size:22px;line-height:1;padding:4px 8px;opacity:.7}
+.ab{display:grid;place-items:center;animation:k-ring 3s ease-in-out infinite;transform-origin:50% 10%}
+@keyframes k-ring{0%,80%,100%{transform:rotate(0)}84%{transform:rotate(12deg)}88%{transform:rotate(-10deg)}92%{transform:rotate(6deg)}}
+.tipbox{display:inline-flex;align-items:flex-start;gap:10px;margin-top:20px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px 14px;max-width:560px;font-size:15px}
+.tipbox b{color:var(--accent);white-space:nowrap}
+#welcome{font-weight:600;color:var(--accent);margin-top:10px;min-height:1em}
+.isnew{position:relative}.card.isnew h3:after,.post.isnew h3:after{content:"New";display:inline-block;vertical-align:middle;margin-left:8px;font:700 11px Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;background:var(--accent);color:var(--bg);border-radius:999px;padding:3px 8px}
+.peek{position:fixed;left:0;right:0;top:64px;z-index:18;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:13px;font-weight:600;color:var(--mute);pointer-events:none;opacity:0;transform:translateY(calc(var(--pull,0px) - 60px));transition:opacity .2s}
+.peek.on{opacity:1}.peek .pk svg{width:44px;height:44px;transform:rotate(180deg)}
+.hero .cat{cursor:pointer}.hero .cat.purr svg{animation:k-purr .9s ease-in-out}
+@keyframes k-purr{0%,100%{transform:none}20%{transform:rotate(-4deg) scale(1.04)}40%{transform:rotate(4deg) scale(1.04)}60%{transform:rotate(-3deg)}80%{transform:rotate(2deg)}}
+.hero .cat.purr:after{content:"♥ ♥";position:absolute;color:#E85D75;font-size:22px;animation:k-hearts 1.2s ease-out forwards}
+.hero .cat{position:relative}
+@keyframes k-hearts{0%{opacity:0;transform:translateY(10px)}30%{opacity:1}100%{opacity:0;transform:translateY(-60px)}}
+.sitemap{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin-top:56px;padding-top:28px;border-top:1px solid var(--line)}
+.sitemap h4{font:700 12px Inter,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--mute);margin-bottom:10px}
+.sitemap ul{list-style:none;display:flex;flex-direction:column;gap:8px}.sitemap a{text-decoration:none;font-size:14px;font-weight:600}.sitemap a:hover{color:var(--accent)}
+footer{margin-top:28px}
+@media (max-width:900px){.sitemap{grid-template-columns:repeat(2,1fr)}.socials a:nth-child(n+4){display:none}}
+@media (max-width:560px){.socials{display:none}}
 @media (prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}.js .card,.js .post,.js .need{opacity:1;transform:none}}
 @media (max-width:900px){.needs{grid-template-columns:repeat(2,1fr)}.needs .need:last-child{grid-column:1/-1}.grid,.posts{grid-template-columns:1fr}.hero .wrap{grid-template-columns:1fr}.hero .cat{display:none}.band{grid-template-columns:1fr}}
 @media (max-width:560px){.nav nav a{padding:8px}.hero{padding-top:32px}.need{padding:14px}.need span{display:none}}
@@ -189,12 +229,16 @@ HEAD = """<!doctype html>
 </head>
 <body>
 <header class="nav"><div class="wrap">
- <a class="logo" href="/"><img src="data:image/png;base64,{cat}" alt=""><span>k<b>i</b>tto</span></a>
+ <a class="logo" href="/"><span class="navcat">{mini}</span><span>k<b>i</b>tto</span></a>
  <nav><a href="/" class="{on_picks}">Picks</a><a href="/blog/" class="{on_blog}">Blog</a></nav>
+ <div class="socials">{socials}</div>
  <button class="theme" type="button" aria-label="Switch light or dark mode">{sun}{moon}</button>
 </div></header>
+<div class="alert" id="alert" hidden></div>
+<div class="peek" aria-hidden="true"><span class="pk">{mini}</span><span>Kitto's checking for fresh offers…</span></div>
 """
-FOOT = """<div class="hang" aria-hidden="true"><div class="rope"></div><div class="hk">{mini}</div></div><div class="prog" aria-hidden="true"></div>
+FOOT = """<nav class="sitemap wrap" aria-label="Site map">{sitemap}</nav>
+<div class="hang" aria-hidden="true"><div class="rope"></div><div class="hk">{mini}</div></div><div class="prog" aria-hidden="true"></div>
 <footer><div class="wrap">
  <p class="support">{support}</p>
  <p>{disclaimer}</p>
@@ -203,6 +247,19 @@ FOOT = """<div class="hang" aria-hidden="true"><div class="rope"></div><div clas
 <script>
 document.querySelector('.theme').addEventListener('click',()=>{{const t=document.documentElement.dataset.theme==='dark'?'light':'dark';document.documentElement.dataset.theme=t;try{{localStorage.setItem('kitto-theme',t)}}catch(_){{}}}});
 document.addEventListener('click',async ev=>{{const b=ev.target.closest('[data-copy]');if(!b)return;try{{await navigator.clipboard.writeText(b.dataset.copy.startsWith('/')?location.origin+b.dataset.copy:b.dataset.copy);const o=b.textContent;b.textContent='Copied ✓';b.classList.add('done');setTimeout(()=>{{b.textContent=o;b.classList.remove('done')}},1600)}}catch(_){{}}}});
+const KD={kd};
+(()=>{{const now=new Date().toISOString().slice(0,10);let gone=[];try{{gone=JSON.parse(localStorage.getItem('kitto-alerts')||'[]')}}catch(_){{}}
+const a=KD.alerts.filter(x=>x.until>=now&&!gone.includes(x.id)).sort((x,y)=>x.until.localeCompare(y.until))[0];const el=document.getElementById('alert');
+if(a){{el.innerHTML=`<div class="wrap"><span class="ab">{bell}</span><a href="${{a.link}}">${{a.text}}</a><button type="button" aria-label="Dismiss">×</button></div>`;el.hidden=false;
+el.querySelector('button').onclick=()=>{{el.hidden=true;gone.push(a.id);try{{localStorage.setItem('kitto-alerts',JSON.stringify(gone))}}catch(_){{}}}}}}
+const tip=document.getElementById('tip');if(tip&&KD.tips.length){{const d=Math.floor(Date.now()/864e5);tip.textContent=KD.tips[d%KD.tips.length]}}
+let lastV='';try{{lastV=localStorage.getItem('kitto-last')||'';localStorage.setItem('kitto-last',now)}}catch(_){{}}
+if(lastV){{let n=0;document.querySelectorAll('[data-new]').forEach(x=>{{if(x.dataset.new>lastV&&x.dataset.new<=now){{x.classList.add('isnew');n++}}}});
+const wb=document.getElementById('welcome');if(wb&&n)wb.textContent=`Welcome back. ${{n}} new since your last visit.`}}
+let y0=null;const pk=document.querySelector('.peek');addEventListener('touchstart',e=>{{y0=scrollY<=0?e.touches[0].clientY:null}},{{passive:true}});
+addEventListener('touchmove',e=>{{if(y0===null)return;const d=Math.max(0,e.touches[0].clientY-y0);pk.style.setProperty('--pull',Math.min(d*0.5,70)+'px');pk.classList.toggle('on',d>8)}},{{passive:true}});
+addEventListener('touchend',()=>{{y0=null;pk.classList.remove('on');pk.style.setProperty('--pull','0px')}},{{passive:true}});
+let taps=0,tt=0;document.querySelectorAll('.hero .cat').forEach(c=>c.addEventListener('click',()=>{{taps++;clearTimeout(tt);tt=setTimeout(()=>taps=0,1200);if(taps>=5){{taps=0;c.classList.remove('purr');void c.offsetWidth;c.classList.add('purr')}}}}))}})();
 (()=>{{const H=document.querySelector('.hang'),R=document.documentElement,reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;let last=scrollY,ang=0,vel=0,t=0,raf=0;
 function y(){{const max=R.scrollHeight-innerHeight;const p=max>0?Math.min(1,scrollY/max):0;R.style.setProperty('--p',p);H.style.setProperty('--y',Math.round(p*(innerHeight-64-100)));H.style.display=max>40&&innerWidth>=1240?'block':'none'}}
 function tick(){{vel+=-ang*0.06;vel*=0.86;ang+=vel;H.style.setProperty('--sw',ang.toFixed(2)+'deg');if(Math.abs(ang)>0.05||Math.abs(vel)>0.05)raf=requestAnimationFrame(tick);else{{raf=0;H.style.setProperty('--sw','0deg')}}}}
@@ -213,8 +270,8 @@ addEventListener('resize',y);y()}})();
 """
 def head(title, desc, path, ogtype="website", jsonld="", on="picks"):
     return HEAD.format(title=e(title), desc=e(desc), url=BASE + path, ogtype=ogtype, fav=FAV, cat=CAT, css=CSS, jsonld=jsonld,
-                       on_picks="on" if on == "picks" else "", on_blog="on" if on == "blog" else "", sun=f'<span class="sun">{icon("sun")}</span>', moon=f'<span class="moon">{icon("moon")}</span>')
-def foot(): return FOOT.format(mini=MINI_SVG, support=e(SUPPORT), disclaimer=e(DISCLAIMER), checked=fmt(data["checked"]))
+                       on_picks="on" if on == "picks" else "", mini=MINI_SVG, socials=SOCIALS, on_blog="on" if on == "blog" else "", sun=f'<span class="sun">{icon("sun")}</span>', moon=f'<span class="moon">{icon("moon")}</span>')
+def foot(): return FOOT.format(kd=json.dumps({"alerts": data.get("alerts", []), "tips": data.get("tips", [])}, ensure_ascii=False), bell=icon("bell",18), sitemap=SITEMAP_HTML[0], mini=MINI_SVG, support=e(SUPPORT), disclaimer=e(DISCLAIMER), checked=fmt(data["checked"]))
 
 VICON = {"worth": "check", "skip": "x", "claws": "warn"}
 def card(o, today, in_article=False):
@@ -226,7 +283,8 @@ def card(o, today, in_article=False):
     code = f'<div class="code">Code <b>{e(o["code"])}</b><button class="btn2" type="button" data-copy="{e(o["code"])}">Copy</button></div>' if o.get("code") else ""
     read = f'<a class="read" href="/blog/{o["article"]}/">Read Kitto\'s review</a>' if o.get("article") and not in_article else ""
     search = " ".join([o["name"], o["kind"], NEEDS[o["need"]]["label"], *o.get("aliases", [])]).lower()
-    return f'''<article class="card{' pick' if pick else ''}" id="{o["id"]}" data-need="{o["need"]}" data-s="{e(re.sub(r"[^a-z0-9 ]", "", search))}">
+    new = max([s["date"] for s in o.get("seen", [])] + [o.get("added", "")])
+    return f'''<article class="card{' pick' if pick else ''}" data-new="{new}" id="{o["id"]}" data-need="{o["need"]}" data-s="{e(re.sub(r"[^a-z0-9 ]", "", search))}">
  {f'<span class="ribbon">{icon("spark",14)} Kitto\'s pick</span>' if pick else ''}
  <div class="ctop"><div><h3>{e(o["name"])}</h3><div class="kind">{e(o["kind"])}</div></div>{v}</div>
  <div class="get"><div><div class="lbl">You get</div><p>{e(o["get"])}</p></div></div>
@@ -250,11 +308,15 @@ def read_posts():
 
 def post_card(p):
     tag = p.get("tags", "").split(",")[0].strip()
-    return f'<a class="post" href="/blog/{p["slug"]}/"><span class="tag">{e(tag)}</span><h3>{e(p["title"])}</h3><p>{e(p["description"])}</p><time datetime="{p["date"]}">{fmt(p["date"])} · {p["mins"]} min read</time></a>'
+    return f'<a class="post" data-new="{p["date"]}" href="/blog/{p["slug"]}/"><span class="tag">{e(tag)}</span><h3>{e(p["title"])}</h3><p>{e(p["description"])}</p><time datetime="{p["date"]}">{fmt(p["date"])} · {p["mins"]} min read</time></a>'
 
 def build():
     today = datetime.date.today().isoformat()
     posts = read_posts()
+    picks = "".join(f'<li><a href="/?need={n["id"]}">{e(n["label"])}</a></li>' for n in data["needs"])
+    blog = "".join(f'<li><a href="/blog/{p["slug"]}/">{e(p["title"].split(":")[0])}</a></li>' for p in posts[:6]) + '<li><a href="/blog/">All articles</a></li>'
+    soc = "".join(f'<li><a href="{e(x["url"])}" target="_blank" rel="noopener">{x["name"]}</a></li>' for x in data.get("socials", []))
+    SITEMAP_HTML[0] = f'<div><h4>Kitto\'s picks</h4><ul>{picks}</ul></div><div><h4>Blog</h4><ul>{blog}</ul></div><div><h4>Follow Kitto</h4><ul>{soc}</ul></div><div><h4>More</h4><ul><li><a href="/">Home</a></li><li><a href="/sitemap.xml">Sitemap (XML)</a></li></ul></div>'
     # home
     tiles = "".join(f'<button class="need" type="button" data-need="{n["id"]}"><span class="ib">{icon(n["icon"])}</span><b>{e(n["label"])}</b><span>{e(n["blurb"])}</span></button>' for n in data["needs"])
     groups = ""
@@ -269,6 +331,8 @@ def build():
  <div class="eyebrow">Honest money verdicts</div>
  <h1>What are you looking for?</h1>
  <p class="lead">Pick what you need. Kitto shows its pick, what you get by joining, and the catch, so you can decide in a minute.</p>
+ <p id="welcome"></p>
+ <div class="tipbox"><b>Kitto's tip</b><span id="tip"></span></div>
 </div><div class="cat">{KITTO_SVG}</div></div></section>
 <div class="wrap">
  <div class="needs" role="group" aria-label="What do you need?">{tiles}</div>
@@ -316,13 +380,20 @@ const p=new URLSearchParams(location.search);if(p.get('q')){{q.value=p.get('q');
 <div class="prose">{main_html}</div></main>{foot()}</body></html>'''
         os.makedirs(os.path.join(ROOT, "blog", p["slug"]), exist_ok=True)
         open(os.path.join(ROOT, "blog", p["slug"], "index.html"), "w", encoding="utf-8").write(page)
+    # 404
+    nf = head("Page not found | Kitto", "This page doesn't exist.", "/404")
+    nf += f'''<main class="wrap"><section class="hero"><div class="wrap" style="padding:0"><div><div class="eyebrow">404</div><h1>Kitto searched everywhere.</h1>
+<p class="lead">Under the sofa, behind the fridge, inside three cardboard boxes. This page isn't here.</p>
+<p style="margin-top:22px;display:flex;gap:10px;flex-wrap:wrap"><a class="open" href="/">See Kitto's picks</a><a class="open" style="background:var(--soft);color:var(--ink)" href="/blog/">Read the blog</a></p></div>
+<div class="cat">{KITTO_SVG.replace('class="k-open"','class="k-open" style="opacity:1"')}</div></div></section></main>{foot()}</body></html>'''
+    open(os.path.join(ROOT, "404.html"), "w", encoding="utf-8").write(nf)
     # redirects, sitemap, robots
     lines = [f'/{o["id"]}  /#{o["id"]}  302' for o in data["offers"]] + ["/gpay  /#google-pay  302", "/neu  /#tata-neu  302"]
     open(os.path.join(ROOT, "_redirects"), "w").write("\n".join(lines) + "\n")
     urls = [("/", today)] + [("/blog/", posts[0]["date"] if posts else today)] + [(f'/blog/{p["slug"]}/', p.get("updated", p["date"])) for p in posts]
     open(os.path.join(ROOT, "sitemap.xml"), "w").write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(f"<url><loc>{BASE}{u}</loc><lastmod>{d}</lastmod></url>\n" for u, d in urls) + "</urlset>\n")
     open(os.path.join(ROOT, "robots.txt"), "w").write(f"User-agent: *\nAllow: /\nSitemap: {BASE}/sitemap.xml\n")
-    open(os.path.join(ROOT, ".assetsignore"), "w").write("_src\nREADME.md\n.git\n")
+    open(os.path.join(ROOT, ".assetsignore"), "w").write("_src\nREADME.md\n.git\nwrangler.jsonc\n")
     print("built: index, blog index,", len(posts), "posts,", len(lines), "short links")
 
 if __name__ == "__main__":

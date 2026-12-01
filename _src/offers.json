@@ -283,5 +283,61 @@
     "storefront"
    ]
   }
+ ],
+ "alerts": [
+  {
+   "id": "vistara-2026",
+   "text": "Axis Vistara cards stop working for spends after 15 Dec 2026. Move your autopays now.",
+   "link": "/blog/axis-vistara-card-after-15-december/",
+   "until": "2026-12-15"
+  },
+  {
+   "id": "sbi-fuel-2026",
+   "text": "New from 1 Dec: SBI Card charges 1% on fuel once a billing cycle passes ₹50,000.",
+   "link": "/blog/sbi-card-fuel-fee/",
+   "until": "2026-12-31"
+  }
+ ],
+ "tips": [
+  "Set your credit card autopay to the total amount due, not the minimum.",
+  "Abroad, always choose to pay in the local currency, never in rupees.",
+  "\"Lifetime free\" cards can still charge fees. Check the MITC for fuel, cash and forex.",
+  "\"Up to 5% cashback\" usually means less on most payments. Look for the cap.",
+  "Taking cash out on a credit card charges interest from day one.",
+  "You can get one free full credit report a year from each credit bureau. Check yours.",
+  "Turn off international use on your card when you're not travelling. You can switch it back on in the app.",
+  "You never need your UPI PIN to receive money. Anyone asking for it is scamming you.",
+  "A UPI collect request asks you to pay. Decline any you don't recognise.",
+  "Reward points expire on many cards. Redeem them before they lapse.",
+  "Joining bonuses usually need a first payment within a set number of days. Read the terms.",
+  "Get your bank's customer care number from its official website, never from a search ad.",
+  "Using most of your card limit every month can hurt your credit score. Keep spends well below it.",
+  "Before closing an old card, clear the bill and redeem the points first."
+ ],
+ "socials": [
+  {
+   "name": "Instagram",
+   "url": "https://www.instagram.com/kittosays/"
+  },
+  {
+   "name": "YouTube",
+   "url": "https://www.youtube.com/@kittosays"
+  },
+  {
+   "name": "X",
+   "url": "https://x.com/kittosays"
+  },
+  {
+   "name": "Threads",
+   "url": "https://www.threads.com/@kittosays"
+  },
+  {
+   "name": "Telegram",
+   "url": "https://t.me/kittosays"
+  },
+  {
+   "name": "Facebook",
+   "url": "https://www.facebook.com/kittosays"
+  }
  ]
 }
