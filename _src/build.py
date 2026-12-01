@@ -49,7 +49,13 @@ ICONS = {
 }
 def icon(n, s=20): return f'<svg class="ic" width="{s}" height="{s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{ICONS[n]}</svg>'
 MINI_SVG = re.sub(r' id="[^"]+"', '', KITTO_SVG).replace('role="img" aria-label="Kitto the cat"', 'aria-hidden="true"')
-SOCIALS = "".join(f'<a href="{e(x["url"])}" target="_blank" rel="noopener" aria-label="Kitto on {x["name"]}">{icon(x["name"],18)}</a>' for x in data.get("socials", []))
+SI = json.load(open(os.path.join(SRC, "social-icons.json")))  # Simple Icons (CC0) paths and brand colours
+def social_icon(name, size=18):
+    k = name.lower()
+    col = SI["cols"].get(k, "17151C")
+    hover = "var(--ink)" if col == "000000" else "#" + col
+    return f'<svg width="{size}" height="{size}" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="{SI["paths"][k]}"/></svg>', hover
+SOCIALS = "".join((lambda ic: f'<a href="{e(x["url"])}" target="_blank" rel="noopener" aria-label="Kitto on {x["name"]}" title="{x["name"]}" style="--b:{ic[1]}">{ic[0]}</a>')(social_icon(x["name"])) for x in data.get("socials", []))
 SITEMAP_HTML = [""]
 def fmt(d): return datetime.date.fromisoformat(d).strftime("%-d %b %Y")
 
@@ -181,8 +187,9 @@ details .more{animation:k-fade .35s ease}@keyframes k-fade{from{opacity:0;transf
 .logo:hover .k-open{opacity:0}.logo:hover .k-shut{opacity:1}
 .logo:hover .k-ear{animation:k-twitch .5s ease-in-out}
 .navcat .k-open,.navcat .k-shut{animation:none}.navcat .k-shut{opacity:0}
-.socials{display:flex;gap:2px}.socials a{display:grid;place-items:center;width:34px;height:34px;border-radius:10px;color:var(--mute)}
-.socials a:hover{color:var(--ink);background:var(--soft)}
+.socials{display:flex;gap:6px}.socials a{display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:var(--soft);color:var(--ink);transition:color .2s,background .2s,transform .2s}
+.socials a:hover{color:var(--b);background:var(--surface);box-shadow:0 0 0 1.5px var(--b);transform:translateY(-1px)}
+[data-theme=dark] .socials a{background:#2C2738;color:#F3F0F7}[data-theme=dark] .socials a:hover{background:#2C2738}
 .alert{background:var(--ink);color:var(--bg)}
 [data-theme=dark] .alert{background:var(--lilac);color:#17151C}
 .alert .wrap{display:flex;align-items:center;gap:10px;min-height:44px;font-size:14px;font-weight:600}
@@ -203,6 +210,7 @@ details .more{animation:k-fade .35s ease}@keyframes k-fade{from{opacity:0;transf
 @keyframes k-hearts{0%{opacity:0;transform:translateY(10px)}30%{opacity:1}100%{opacity:0;transform:translateY(-60px)}}
 .sitemap{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin-top:56px;padding-top:28px;border-top:1px solid var(--line)}
 .sitemap h4{font:700 12px Inter,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--mute);margin-bottom:10px}
+.sitemap .fs{display:inline-flex;align-items:center;gap:8px}
 .sitemap ul{list-style:none;display:flex;flex-direction:column;gap:8px}.sitemap a{text-decoration:none;font-size:14px;font-weight:600}.sitemap a:hover{color:var(--accent)}
 footer{margin-top:28px}
 @media (max-width:900px){.sitemap{grid-template-columns:repeat(2,1fr)}.socials a:nth-child(n+4){display:none}}
@@ -315,7 +323,7 @@ def build():
     posts = read_posts()
     picks = "".join(f'<li><a href="/?need={n["id"]}">{e(n["label"])}</a></li>' for n in data["needs"])
     blog = "".join(f'<li><a href="/blog/{p["slug"]}/">{e(p["title"].split(":")[0])}</a></li>' for p in posts[:6]) + '<li><a href="/blog/">All articles</a></li>'
-    soc = "".join(f'<li><a href="{e(x["url"])}" target="_blank" rel="noopener">{x["name"]}</a></li>' for x in data.get("socials", []))
+    soc = "".join(f'<li><a class="fs" href="{e(x["url"])}" target="_blank" rel="noopener">{social_icon(x["name"],16)[0]}{x["name"]}</a></li>' for x in data.get("socials", []))
     SITEMAP_HTML[0] = f'<div><h4>Kitto\'s picks</h4><ul>{picks}</ul></div><div><h4>Blog</h4><ul>{blog}</ul></div><div><h4>Follow Kitto</h4><ul>{soc}</ul></div><div><h4>More</h4><ul><li><a href="/">Home</a></li><li><a href="/sitemap.xml">Sitemap (XML)</a></li></ul></div>'
     # home
     tiles = "".join(f'<button class="need" type="button" data-need="{n["id"]}"><span class="ib">{icon(n["icon"])}</span><b>{e(n["label"])}</b><span>{e(n["blurb"])}</span></button>' for n in data["needs"])
