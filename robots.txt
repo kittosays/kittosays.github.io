@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://kittosays.kittoweb.workers.dev/sitemap.xml

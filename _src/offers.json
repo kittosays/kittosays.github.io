@@ -1,0 +1,287 @@
+{
+ "checked": "2026-12-01",
+ "needs": [
+  {
+   "id": "first-card",
+   "label": "My first credit card",
+   "short": "First card",
+   "icon": "card",
+   "blurb": "No credit score yet? These need none."
+  },
+  {
+   "id": "upi",
+   "label": "Cashback on UPI",
+   "short": "UPI cashback",
+   "icon": "upi",
+   "blurb": "Apps that pay you back for paying."
+  },
+  {
+   "id": "rewards",
+   "label": "Rewards on shopping",
+   "short": "Rewards",
+   "icon": "gift",
+   "blurb": "Cards that reward what you already buy."
+  },
+  {
+   "id": "abroad",
+   "label": "Spending abroad",
+   "short": "Abroad",
+   "icon": "plane",
+   "blurb": "Avoid the hidden forex fee."
+  },
+  {
+   "id": "creator",
+   "label": "Creator tools",
+   "short": "Creators",
+   "icon": "spark",
+   "blurb": "Tools Kitto uses to run Kitto."
+  }
+ ],
+ "offers": [
+  {
+   "id": "roar",
+   "name": "Roar",
+   "kind": "RuPay credit card + savings account · Unity Small Finance Bank",
+   "need": "first-card",
+   "pick": true,
+   "get": "₹100 when you activate your free card",
+   "catch": "3.5% on ATM cash and foreign spends; 39.6% a year interest if you miss a bill.",
+   "verdict": "worth",
+   "verdictText": "Worth it",
+   "desc": "Lifetime free, no credit history needed, works on any UPI QR.",
+   "code": "4n2K",
+   "url": "https://roar.bank.in/r/4n2K",
+   "aliases": [
+    "unity",
+    "rupay",
+    "lifetime free",
+    "no credit score"
+   ],
+   "seen": [
+    {
+     "post": "Roar deep dive",
+     "date": "2026-12-05"
+    }
+   ],
+   "article": "roar-credit-card-review"
+  },
+  {
+   "id": "novio",
+   "name": "novio credit card",
+   "kind": "FD-backed credit card · SBM Bank, DCB Bank or YES BANK",
+   "need": "first-card",
+   "get": "1,000 novio coins on your first ₹50+ payment within 30 days",
+   "catch": "You lock at least ₹2,000 in a fixed deposit to get the card.",
+   "verdict": "",
+   "desc": "No credit score or income proof needed: the card's limit is backed by your FD.",
+   "code": "Zy1ZbTPL6x",
+   "url": "https://get.novio.in/j84P?af_xp=referral&pid=User_invite&c=novio_refer_and_earn_02042026&af_dp=novio%3A%2F%2F&deep_link_value=https%3A%2F%2Fapp.novio.in%2Frefer%3FreferralCode%3DZy1ZbTPL6x",
+   "aliases": [
+    "fd card",
+    "secured card",
+    "sbm",
+    "dcb",
+    "yes bank"
+   ],
+   "seen": [
+    {
+     "post": "No credit score? carousel",
+     "date": "2026-11-26"
+    }
+   ]
+  },
+  {
+   "id": "slice",
+   "name": "slice UPI credit card",
+   "kind": "UPI credit card · slice Small Finance Bank",
+   "need": "first-card",
+   "get": "₹500 on your first payment",
+   "catch": "Cashback is “up to 3%”, with caps: check them in the app.",
+   "verdict": "",
+   "desc": "Scan any UPI QR and pay on credit.",
+   "code": "ROHAN48516",
+   "url": "https://slice.bank.in/t?c=BuF_40w&ic=ROHAN48516",
+   "aliases": [
+    "slice bank",
+    "upi credit card"
+   ]
+  },
+  {
+   "id": "super-money",
+   "name": "super.money",
+   "kind": "UPI app · by Flipkart",
+   "need": "upi",
+   "pick": true,
+   "get": "Up to ₹100 cashback on your first payment, then up to 5% cashback",
+   "catch": "“Up to”: most payments earn less, and there are caps.",
+   "verdict": "worth",
+   "verdictText": "Worth it",
+   "desc": "Cashback in real money on UPI payments.",
+   "code": "",
+   "url": "https://link.super.money/oCpTSEXoSVb",
+   "aliases": [
+    "supermoney",
+    "flipkart",
+    "supercard"
+   ],
+   "seen": [
+    {
+     "post": "UPI apps that pay you back",
+     "date": "2026-12-01"
+    }
+   ]
+  },
+  {
+   "id": "bhim",
+   "name": "BHIM",
+   "kind": "UPI app · NPCI",
+   "need": "upi",
+   "get": "New-user cashback offers (check the amount in the app)",
+   "catch": "Offers are small and change often.",
+   "verdict": "worth",
+   "verdictText": "Worth it",
+   "desc": "Set your UPI PIN with Aadhaar, no debit card needed.",
+   "code": "",
+   "url": "https://bhim.onelink.me/CoHB/ish56jhn",
+   "aliases": [
+    "npci",
+    "aadhaar"
+   ],
+   "seen": [
+    {
+     "post": "UPI apps that pay you back",
+     "date": "2026-12-01"
+    }
+   ]
+  },
+  {
+   "id": "google-pay",
+   "name": "Google Pay",
+   "kind": "UPI app",
+   "need": "upi",
+   "get": "₹21 on your first payment (new users, or no Google Pay use in 180 days)",
+   "catch": "Rewards are mostly scratch cards and coupons.",
+   "verdict": "skip",
+   "verdictText": "Skip for rewards",
+   "desc": "Reliable and accepted everywhere: great for paying, weak for rewards.",
+   "code": "uc21394",
+   "url": "https://gpay.app.goo.gl/invite-uc21394",
+   "aliases": [
+    "gpay",
+    "google"
+   ],
+   "seen": [
+    {
+     "post": "UPI apps that pay you back",
+     "date": "2026-12-01"
+    }
+   ]
+  },
+  {
+   "id": "phonepe",
+   "name": "PhonePe",
+   "kind": "UPI app",
+   "need": "upi",
+   "get": "Check the current joining offer in the app",
+   "catch": "Rewards are mostly scratch cards and coupons.",
+   "verdict": "skip",
+   "verdictText": "Skip for rewards",
+   "desc": "Good for payments, recharges and bills.",
+   "code": "",
+   "url": "https://phon.pe/i7sqyk4i",
+   "aliases": [
+    "phone pe",
+    "recharge"
+   ],
+   "seen": [
+    {
+     "post": "UPI apps that pay you back",
+     "date": "2026-12-01"
+    }
+   ]
+  },
+  {
+   "id": "tata-neu",
+   "name": "Tata Neu credit card",
+   "kind": "Rewards card · HDFC Bank or SBI Card",
+   "need": "rewards",
+   "pick": true,
+   "get": "NeuCoins on Tata brands and UPI spends (1 NeuCoin = ₹1)",
+   "catch": "Not free: ₹499 + tax (Neu Plus) or ₹1,499 + tax (Neu Infinity) on HDFC. NeuCoins must be claimed in the app within 12 months.",
+   "verdict": "worth",
+   "verdictText": "Worth it, if you claim",
+   "desc": "Best if you already shop on Tata Neu brands.",
+   "code": "ROHA7113",
+   "url": "https://www.tataneu.com/v2/finance/creditcard/product-detail?referralCode=ROHA7113&utm_content=ROHA7113&utm_source=Referral",
+   "aliases": [
+    "tata",
+    "neu",
+    "neucoins",
+    "hdfc",
+    "sbi"
+   ],
+   "seen": [
+    {
+     "post": "NeuCoins claim reel",
+     "date": "2026-11-26"
+    }
+   ]
+  },
+  {
+   "id": "jupiter",
+   "name": "Jupiter",
+   "kind": "Savings account app · with a partner bank",
+   "need": "abroad",
+   "get": "Forex fee waived up to ₹1 lakh; 1% back on debit card spends",
+   "catch": "Enter code NZ1ERp within 14 days of opening the link. Cashback has merchant limits.",
+   "verdict": "",
+   "desc": "Savings account with travel and forex perks.",
+   "code": "NZ1ERp",
+   "url": "http://jptr.onelink.me/TOMp/6d42d710a6",
+   "aliases": [
+    "jupiter money",
+    "forex",
+    "travel",
+    "pots"
+   ],
+   "article": "forex-markup-indian-cards"
+  },
+  {
+   "id": "zorcha",
+   "name": "Zorcha",
+   "kind": "Instagram comment-to-DM automation",
+   "need": "creator",
+   "pick": true,
+   "get": "Auto-DM your link to everyone who comments a keyword. Free to start.",
+   "catch": "Link buttons only show in the Instagram app, and DMs to people who don't follow you land in Message requests.",
+   "verdict": "worth",
+   "verdictText": "Kitto uses it",
+   "desc": "Kitto runs its comment-a-keyword links on Zorcha.",
+   "code": "",
+   "url": "https://links.zorcha.com/948a79d7",
+   "aliases": [
+    "instagram automation",
+    "comment to dm",
+    "manychat",
+    "auto dm"
+   ]
+  },
+  {
+   "id": "superprofile",
+   "name": "Superprofile",
+   "kind": "Creator tool",
+   "need": "creator",
+   "get": "A link-in-bio page and store for digital products",
+   "catch": "Fees depend on the plan: check before you sell.",
+   "verdict": "",
+   "desc": "For creators selling products, courses or bookings.",
+   "code": "",
+   "url": "https://superprofile.bio?referralCode=NuYtSb&referralType=creatorReferral&source=referralPage",
+   "aliases": [
+    "super profile",
+    "link in bio",
+    "storefront"
+   ]
+  }
+ ]
+}
