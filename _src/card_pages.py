@@ -107,6 +107,9 @@ CSS = """
 .cc .facts{display:flex;gap:6px;flex-wrap:wrap}
 .cc .facts span{font-size:12px;font-weight:600;background:var(--soft);border-radius:999px;padding:3px 9px}
 .cc .yv{font-size:14px;color:var(--mute)}.cc .yv b{color:var(--ink)}
+.csearch{margin-top:18px;max-width:560px}
+.ccount{font-size:13px;color:var(--mute);margin:4px 0 10px;min-height:1em}
+.cempty{text-align:center;color:var(--mute);padding:30px 10px}
 .cfilt{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0 6px}
 .cfilt button{all:unset;cursor:pointer;font:600 14px Inter,sans-serif;border:1.5px solid var(--line);background:var(--surface);border-radius:999px;padding:7px 14px}
 .cfilt button.on{border-color:var(--ink);background:var(--soft)}
@@ -428,6 +431,25 @@ def page(card, today, h):
     return out
 
 
+def search_text(card):
+    """Words a visitor might type for this card: name, bank, partner, network, needs, and quick tags."""
+    import re as _re
+    b = BANKS[card["bank"]]
+    words = [card["name"], b["name"], card["bank"].replace("-", " "), TAX["partners"].get(card.get("partner") or "", ""), (card.get("partner") or "").replace("-", " ")]
+    words += [networks(card)] + [networks(v) for v in card.get("variants", []) if v.get("networks")]
+    words += [TAX["needs"][n] for n in card["needs"]]
+    f = card["fees"]
+    if f["type"] == "lifetime_free": words += ["free", "lifetime free", "no fee", "zero fee"]
+    if (card.get("forex") or {}).get("pct") == 0: words += ["0% forex", "zero forex", "no forex", "travel abroad"]
+    if card["lounge"]["any"]: words += ["lounge", "airport lounge"]
+    if upi_line(card)[0] not in ("No", "Not stated"): words += ["upi", "rupay upi", "credit card on upi"]
+    if card.get("secured_by_fd") or "fd-backed" in card["needs"]: words += ["fd", "fixed deposit", "secured", "no credit score", "no cibil"]
+    words += [r["plain"] for r in card["earn"]] + [r.get("where") or "" for r in card["earn"]]  # brands the bank names, e.g. Swiggy, Zomato
+    if card["verdict"]["value"] == "worth_it" and not card["verdict"].get("draft"): words += ["worth it"]
+    t = " ".join(w for w in words if w).lower()
+    return _re.sub(r"[^a-z0-9% ]", " ", t)
+
+
 def mini(card, today, icon, in_article=False):
     """Compact card for the /cards/ index and {{card:id}} embeds."""
     f = card["fees"]
@@ -443,7 +465,7 @@ def mini(card, today, icon, in_article=False):
           else "Rewards' ₹ value not stated by the bank")
     bank = BANKS[card["bank"]]["name"]
     needs = " ".join(card["needs"])
-    return f'''<a class="cc" href="/cards/{card["id"]}/" data-needs="{needs}"><div class="ctop"><div><h3>{e(card["name"])}</h3><div class="kind">{e(bank)}</div></div>{pill(card, today, icon)}</div>
+    return f'''<a class="cc" href="/cards/{card["id"]}/" data-needs="{needs}" data-s="{e(search_text(card))}"><div class="ctop"><div><h3>{e(card["name"])}</h3><div class="kind">{e(bank)}</div></div>{pill(card, today, icon)}</div>
 <div class="facts">{"".join(f"<span>{e(f)}</span>" for f in facts)}</div><p class="yv">{yv}</p></a>'''
 
 
@@ -464,9 +486,18 @@ def build_cards(h):
                     "Every card Kitto has checked on the bank's own pages: what it costs, what it pays back at ₹15k–₹50k a month, and the catch.", "/cards/", on="cards")
     idx += f'''<main class="wrap"><section class="hero" style="padding-bottom:6px"><div><div class="eyebrow">Credit cards</div><h1>Every card, checked on the bank's own pages</h1>
 <p class="lead">{len(CARDS)} cards for salaried Indians on ₹3–10 LPA. What each costs, what it pays back on real spends, and the catch.</p></div></section>
+<label class="search csearch">{icon("search")}<input id="cq" type="search" placeholder="Search: Amazon, HDFC, free, UPI, lounge…" autocomplete="off" aria-label="Search cards"></label>
 <div class="cfilt" role="group" aria-label="Filter by need">{filt}</div>
-<div class="ci">{"".join(mini(c, today, icon) for c in order)}</div></main>{h["foot"]()}
-<script>document.querySelectorAll('.cfilt button').forEach(b=>b.addEventListener('click',()=>{{document.querySelectorAll('.cfilt button').forEach(x=>x.classList.toggle('on',x===b));const n=b.dataset.n;document.querySelectorAll('.ci .cc').forEach(c=>c.style.display=!n||c.dataset.needs.split(' ').includes(n)?'':'none')}}))</script></body></html>'''
+<p class="ccount" aria-live="polite"></p>
+<div class="ci">{"".join(mini(c, today, icon) for c in order)}</div><p class="cempty" hidden>No card matches that yet. Try a bank, a brand like Amazon or Swiggy, or words like free, UPI or lounge.</p></main>{h["foot"]()}
+<script>(()=>{{const q=document.getElementById('cq'),cards=[...document.querySelectorAll('.ci .cc')],cnt=document.querySelector('.ccount'),emp=document.querySelector('.cempty');let need='';
+const norm=s=>s.toLowerCase().replace(/[^a-z0-9% ]/g,' ').trim();
+function apply(){{const ws=norm(q.value).split(/ +/).filter(Boolean);let n=0;cards.forEach(c=>{{const ok=(!need||c.dataset.needs.split(' ').includes(need))&&ws.every(w=>c.dataset.s.includes(w)||c.querySelector('h3').textContent.toLowerCase().includes(w));c.style.display=ok?'':'none';c.style.order=ws.length&&ws.every(w=>c.querySelector('h3').textContent.toLowerCase().includes(w))?-1:0;if(ok)n++}});
+cnt.textContent=(ws.length||need)?n+' of '+cards.length+' cards':cards.length+' cards';emp.hidden=n>0;
+const u=new URL(location);if(q.value.trim())u.searchParams.set('q',q.value.trim());else u.searchParams.delete('q');if(need)u.searchParams.set('need',need);else u.searchParams.delete('need');history.replaceState(null,'',u)}}
+document.querySelectorAll('.cfilt button').forEach(b=>b.addEventListener('click',()=>{{need=b.dataset.n;document.querySelectorAll('.cfilt button').forEach(x=>x.classList.toggle('on',x===b));apply()}}));
+q.addEventListener('input',apply);const p=new URLSearchParams(location.search);if(p.get('q'))q.value=p.get('q');
+const nb=p.get('need')&&document.querySelector(`.cfilt button[data-n="${{p.get('need')}}"]`);if(nb){{need=nb.dataset.n;document.querySelectorAll('.cfilt button').forEach(x=>x.classList.toggle('on',x===nb))}}apply()}})()</script></body></html>'''
     open(os.path.join(root, "cards", "index.html"), "w", encoding="utf-8").write(idx)
     urls.insert(0, ("/cards/", max(c["last_checked"] for c in CARDS)))
     return urls
