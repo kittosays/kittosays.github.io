@@ -173,16 +173,28 @@ footer .support{font-weight:600;color:var(--ink)}
 .btn2.done{background:var(--soft);border-color:var(--accent);color:var(--accent);animation:k-pop .35s cubic-bezier(.16,1,.3,1)}
 @keyframes k-pop{0%{transform:scale(.92)}100%{transform:scale(1)}}
 details .more{animation:k-fade .35s ease}@keyframes k-fade{from{opacity:0;transform:translateY(-4px)}}
-.hang{position:fixed;top:64px;right:24px;width:76px;bottom:0;pointer-events:none;z-index:15;display:none}
-.hang .rope{position:absolute;left:66px;top:0;width:2px;border-radius:2px;background:var(--mute);opacity:.45;height:calc(var(--y,0)*1px + 36px)}
-.hang .hk{position:absolute;left:0;top:0;width:76px;height:76px;transform:translateY(calc(var(--y,0)*1px)) rotate(var(--sw,0deg));transform-origin:67px 36px}
-.hang .hk svg{width:76px;height:76px;overflow:visible}
-.hang .k-open,.hang .k-shut{animation:none}.hang .k-open{opacity:0}.hang .k-shut{opacity:1}
-.hang.moving .k-open{opacity:1}.hang.moving .k-shut{opacity:0}
-.prog{position:fixed;top:64px;left:0;height:3px;width:calc(var(--p,0)*100%);background:var(--accent);z-index:19;display:none;border-radius:0 3px 3px 0}
-.prog:after{content:"";position:absolute;right:-9px;top:-11px;width:18px;height:11px;background:var(--accent);clip-path:polygon(0 100%,22% 0,44% 100%,56% 100%,78% 0,100% 100%)}
-@media (min-width:1240px){.hang{display:block}}
-@media (max-width:1239px){.prog{display:block}}
+.walk{position:fixed;top:68px;left:0;right:0;height:34px;z-index:21;pointer-events:none;opacity:0;transition:opacity .3s}
+.walk.on{opacity:1}
+.walk .trail{position:absolute;left:0;top:29px;height:3px;width:calc(var(--x,0px) + 20px);background:var(--accent);border-radius:0 3px 3px 0}
+.walk .wk{position:absolute;left:0;top:0;width:42px;height:31px;transform:translateX(var(--x,0px));transition:transform .12s linear}
+.walk .wk svg{position:absolute;left:0;bottom:0;overflow:visible}
+.walk .kw-walk{width:42px;height:30px;display:none}
+.walk .kw-sit{width:31px;height:31px;left:5px!important;animation:k-sit .25s ease-out}
+.walk.moving .kw-walk{display:block}.walk.moving .kw-sit{display:none}
+.walk.left .kw-walk{transform:scaleX(-1)}
+.kw-walk .lg{transform-box:fill-box;transform-origin:50% 8%}
+.walk.moving .lg.a{animation:k-step .42s ease-in-out infinite}
+.walk.moving .lg.b{animation:k-step .42s ease-in-out infinite reverse}
+.walk.moving .bd{animation:k-bob .21s ease-in-out infinite alternate}
+.kw-walk .tl{transform-box:fill-box;transform-origin:100% 100%}
+.walk.moving .tl{animation:k-sway .42s ease-in-out infinite alternate}
+@keyframes k-step{0%,100%{transform:rotate(24deg)}50%{transform:rotate(-24deg)}}
+@keyframes k-bob{to{transform:translateY(-1.5px)}}
+@keyframes k-sway{from{transform:rotate(-8deg)}to{transform:rotate(8deg)}}
+@keyframes k-sit{0%{transform:translateY(-5px) scale(.9)}60%{transform:translateY(1px) scale(1.04,.96)}100%{transform:none}}
+.walk .k-tail{animation:k-wait 1.3s ease-in-out infinite}
+@keyframes k-wait{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(13deg)}}
+.walk .k-shut{animation-duration:4s}.walk .k-open{animation-duration:4s}
 .navcat svg{width:38px;height:38px;overflow:visible}
 .logo:hover .k-open{opacity:0}.logo:hover .k-shut{opacity:1}
 .logo:hover .k-ear{animation:k-twitch .5s ease-in-out}
@@ -246,7 +258,19 @@ HEAD = """<!doctype html>
 <div class="peek" aria-hidden="true"><span class="pk">{mini}</span><span>Kitto's checking for fresh offers…</span></div>
 """
 FOOT = """<nav class="sitemap wrap" aria-label="Site map">{sitemap}</nav>
-<div class="hang" aria-hidden="true"><div class="rope"></div><div class="hk">{mini}</div></div><div class="prog" aria-hidden="true"></div>
+<div class="walk" aria-hidden="true"><div class="trail"></div><div class="wk"><svg class="kw-walk" viewBox="0 0 140 100" aria-hidden="true"><g fill="none" stroke="#17151C" stroke-linecap="round" stroke-linejoin="round">
+<g class="tl"><path d="M34 54 C16 52 9 38 13 22" stroke-width="10"/><path d="M34 54 C16 52 9 38 13 22" stroke="#fff" stroke-width="4"/></g>
+<g class="lg b"><path d="M48 60 L48 93" stroke-width="11"/><path d="M48 60 L48 93" stroke="#E8E4EE" stroke-width="5"/></g>
+<g class="lg a"><path d="M90 60 L90 93" stroke-width="11"/><path d="M90 60 L90 93" stroke="#E8E4EE" stroke-width="5"/></g>
+<g class="bd"><ellipse cx="68" cy="58" rx="37" ry="20" fill="#fff" stroke-width="4"/>
+<path d="M93 30 L94 9 L107 22 Z" fill="#fff" stroke-width="4"/><path d="M111 21 L124 8 L126 30 Z" fill="#fff" stroke-width="4"/>
+<ellipse cx="108" cy="40" rx="23" ry="20" fill="#fff" stroke-width="4"/><path d="M114 22 L123 14 L123 27 Z" fill="#C4B2FF" stroke="none"/>
+<path d="M104 36 L121 35" stroke-width="4"/><path d="M105 37 C107 45 118 45 120 37" fill="#fff" stroke-width="3"/><circle cx="115" cy="39.5" r="3" fill="#17151C" stroke="none"/>
+<ellipse cx="110" cy="48" rx="5" ry="2.6" fill="#C4B2FF" stroke="none"/><path d="M126 42 L131 42 L128.5 45.5 Z" fill="#17151C" stroke-width="1.5"/>
+<path d="M123 50 Q126 52.5 129 49" stroke-width="2.5"/><path d="M120 45 L138 43M120 49 L137 52" stroke-width="2.5"/></g>
+<g class="lg a"><path d="M56 62 L56 94" stroke-width="11"/><path d="M56 62 L56 94" stroke="#fff" stroke-width="5"/></g>
+<g class="lg b"><path d="M98 61 L98 94" stroke-width="11"/><path d="M98 61 L98 94" stroke="#fff" stroke-width="5"/></g>
+</g></svg><span class="kw-sit">{mini}</span></div></div>
 <footer><div class="wrap">
  <p class="support">{support}</p>
  <p>{disclaimer}</p>
@@ -268,10 +292,9 @@ let y0=null;const pk=document.querySelector('.peek');addEventListener('touchstar
 addEventListener('touchmove',e=>{{if(y0===null)return;const d=Math.max(0,e.touches[0].clientY-y0);pk.style.setProperty('--pull',Math.min(d*0.5,70)+'px');pk.classList.toggle('on',d>8)}},{{passive:true}});
 addEventListener('touchend',()=>{{y0=null;pk.classList.remove('on');pk.style.setProperty('--pull','0px')}},{{passive:true}});
 let taps=0,tt=0;document.querySelectorAll('.hero .cat').forEach(c=>c.addEventListener('click',()=>{{taps++;clearTimeout(tt);tt=setTimeout(()=>taps=0,1200);if(taps>=5){{taps=0;c.classList.remove('purr');void c.offsetWidth;c.classList.add('purr')}}}}))}})();
-(()=>{{const H=document.querySelector('.hang'),R=document.documentElement,reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;let last=scrollY,ang=0,vel=0,t=0,raf=0;
-function y(){{const max=R.scrollHeight-innerHeight;const p=max>0?Math.min(1,scrollY/max):0;R.style.setProperty('--p',p);H.style.setProperty('--y',Math.round(p*(innerHeight-64-100)));H.style.display=max>40&&innerWidth>=1240?'block':'none'}}
-function tick(){{vel+=-ang*0.06;vel*=0.86;ang+=vel;H.style.setProperty('--sw',ang.toFixed(2)+'deg');if(Math.abs(ang)>0.05||Math.abs(vel)>0.05)raf=requestAnimationFrame(tick);else{{raf=0;H.style.setProperty('--sw','0deg')}}}}
-addEventListener('scroll',()=>{{y();const d=scrollY-last;last=scrollY;H.classList.add('moving');clearTimeout(t);t=setTimeout(()=>H.classList.remove('moving'),500);if(!reduce){{vel+=Math.max(-2.5,Math.min(2.5,-d*0.08));if(!raf)raf=requestAnimationFrame(tick)}}}},{{passive:true}});
+(()=>{{const W=document.querySelector('.walk'),R=document.documentElement;let last=scrollY,t=0;
+function y(){{const max=R.scrollHeight-innerHeight;const p=max>0?Math.min(1,scrollY/max):0;R.style.setProperty('--p',p);W.style.setProperty('--x',Math.round(p*(innerWidth-46))+'px');W.classList.toggle('on',max>40&&scrollY>24)}}
+addEventListener('scroll',()=>{{y();const d=scrollY-last;last=scrollY;if(d)W.classList.toggle('left',d<0);W.classList.add('moving');clearTimeout(t);t=setTimeout(()=>W.classList.remove('moving'),380)}},{{passive:true}});
 addEventListener('resize',y);y()}})();
 (()=>{{const els=document.querySelectorAll('.card,.post,.need');if(!('IntersectionObserver' in window)){{els.forEach(x=>x.classList.add('in'));return}}const io=new IntersectionObserver(es=>es.forEach(en=>{{if(en.isIntersecting){{en.target.classList.add('in');io.unobserve(en.target)}}}}),{{rootMargin:'0px 0px -6% 0px'}});els.forEach((x,i)=>{{x.style.transitionDelay=Math.min(i%6,5)*40+'ms';io.observe(x)}})}})();
 </script>

@@ -125,16 +125,28 @@ footer .support{font-weight:600;color:var(--ink)}
 .btn2.done{background:var(--soft);border-color:var(--accent);color:var(--accent);animation:k-pop .35s cubic-bezier(.16,1,.3,1)}
 @keyframes k-pop{0%{transform:scale(.92)}100%{transform:scale(1)}}
 details .more{animation:k-fade .35s ease}@keyframes k-fade{from{opacity:0;transform:translateY(-4px)}}
-.hang{position:fixed;top:64px;right:24px;width:76px;bottom:0;pointer-events:none;z-index:15;display:none}
-.hang .rope{position:absolute;left:66px;top:0;width:2px;border-radius:2px;background:var(--mute);opacity:.45;height:calc(var(--y,0)*1px + 36px)}
-.hang .hk{position:absolute;left:0;top:0;width:76px;height:76px;transform:translateY(calc(var(--y,0)*1px)) rotate(var(--sw,0deg));transform-origin:67px 36px}
-.hang .hk svg{width:76px;height:76px;overflow:visible}
-.hang .k-open,.hang .k-shut{animation:none}.hang .k-open{opacity:0}.hang .k-shut{opacity:1}
-.hang.moving .k-open{opacity:1}.hang.moving .k-shut{opacity:0}
-.prog{position:fixed;top:64px;left:0;height:3px;width:calc(var(--p,0)*100%);background:var(--accent);z-index:19;display:none;border-radius:0 3px 3px 0}
-.prog:after{content:"";position:absolute;right:-9px;top:-11px;width:18px;height:11px;background:var(--accent);clip-path:polygon(0 100%,22% 0,44% 100%,56% 100%,78% 0,100% 100%)}
-@media (min-width:1240px){.hang{display:block}}
-@media (max-width:1239px){.prog{display:block}}
+.walk{position:fixed;top:68px;left:0;right:0;height:34px;z-index:21;pointer-events:none;opacity:0;transition:opacity .3s}
+.walk.on{opacity:1}
+.walk .trail{position:absolute;left:0;top:29px;height:3px;width:calc(var(--x,0px) + 20px);background:var(--accent);border-radius:0 3px 3px 0}
+.walk .wk{position:absolute;left:0;top:0;width:42px;height:31px;transform:translateX(var(--x,0px));transition:transform .12s linear}
+.walk .wk svg{position:absolute;left:0;bottom:0;overflow:visible}
+.walk .kw-walk{width:42px;height:30px;display:none}
+.walk .kw-sit{width:31px;height:31px;left:5px!important;animation:k-sit .25s ease-out}
+.walk.moving .kw-walk{display:block}.walk.moving .kw-sit{display:none}
+.walk.left .kw-walk{transform:scaleX(-1)}
+.kw-walk .lg{transform-box:fill-box;transform-origin:50% 8%}
+.walk.moving .lg.a{animation:k-step .42s ease-in-out infinite}
+.walk.moving .lg.b{animation:k-step .42s ease-in-out infinite reverse}
+.walk.moving .bd{animation:k-bob .21s ease-in-out infinite alternate}
+.kw-walk .tl{transform-box:fill-box;transform-origin:100% 100%}
+.walk.moving .tl{animation:k-sway .42s ease-in-out infinite alternate}
+@keyframes k-step{0%,100%{transform:rotate(24deg)}50%{transform:rotate(-24deg)}}
+@keyframes k-bob{to{transform:translateY(-1.5px)}}
+@keyframes k-sway{from{transform:rotate(-8deg)}to{transform:rotate(8deg)}}
+@keyframes k-sit{0%{transform:translateY(-5px) scale(.9)}60%{transform:translateY(1px) scale(1.04,.96)}100%{transform:none}}
+.walk .k-tail{animation:k-wait 1.3s ease-in-out infinite}
+@keyframes k-wait{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(13deg)}}
+.walk .k-shut{animation-duration:4s}.walk .k-open{animation-duration:4s}
 .navcat svg{width:38px;height:38px;overflow:visible}
 .logo:hover .k-open{opacity:0}.logo:hover .k-shut{opacity:1}
 .logo:hover .k-ear{animation:k-twitch .5s ease-in-out}
@@ -233,7 +245,19 @@ footer{margin-top:28px}
  </g>
 </svg>
 </div></div></section></main><nav class="sitemap wrap" aria-label="Site map"><div><h4>Kitto's picks</h4><ul><li><a href="/?need=first-card">My first credit card</a></li><li><a href="/?need=upi">Cashback on UPI</a></li><li><a href="/?need=rewards">Rewards on shopping</a></li><li><a href="/?need=abroad">Spending abroad</a></li><li><a href="/?need=creator">Creator tools</a></li></ul></div><div><h4>Blog</h4><ul><li><a href="/blog/axis-vistara-card-after-15-december/">Axis Vistara credit card after 15 December 2026</a></li><li><a href="/blog/first-credit-card-no-credit-score/">Your first credit card with no credit score</a></li><li><a href="/blog/forex-markup-indian-cards/">Forex markup on Indian cards</a></li><li><a href="/blog/minimum-due-credit-card/">Minimum due on a credit card</a></li><li><a href="/blog/roar-credit-card-review/">Roar credit card review</a></li><li><a href="/blog/sbi-card-fuel-fee/">SBI Card&#x27;s new 1% fuel fee</a></li><li><a href="/blog/">All articles</a></li></ul></div><div><h4>Follow Kitto</h4><ul><li><a class="fs" href="https://www.instagram.com/kittosays/" target="_blank" rel="noopener"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077"/></svg>Instagram</a></li><li><a class="fs" href="https://www.youtube.com/@kittosays" target="_blank" rel="noopener"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>YouTube</a></li><li><a class="fs" href="https://x.com/kittosays" target="_blank" rel="noopener"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M14.234 10.162 22.977 0h-2.072l-7.591 8.824L7.251 0H.258l9.168 13.343L.258 24H2.33l8.016-9.318L16.749 24h6.993zm-2.837 3.299-.929-1.329L3.076 1.56h3.182l5.965 8.532.929 1.329 7.754 11.09h-3.182z"/></svg>X</a></li><li><a class="fs" href="https://www.threads.com/@kittosays" target="_blank" rel="noopener"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.263 11.097c-.03-3.486-1.92-5.586-5.111-5.586-2.13 0-3.922.963-4.863 2.499l2.062 1.438c.535-.843 1.272-1.543 2.628-1.543 1.528 0 2.318.85 2.544 2.431a15 15 0 0 0-2.236-.173c-4.125 0-6.068 1.867-6.068 4.336s1.943 3.99 4.804 3.99c3.139 0 5.013-2.115 5.781-4.735.798.361 1.348 1.204 1.348 2.47 0 3.387-3.907 5.232-7.22 5.232-4.885 0-8.077-3.207-8.077-8.424 0-6.392 4.223-10.487 9.9-10.487 3.808 0 5.69 1.671 6.97 3.914l2.108-1.475C21.44 2.078 18.331 0 13.663 0 6.227 0 1.168 5.277 1.168 12.934c0 7 4.953 11.066 10.856 11.066 4.878 0 9.809-2.846 9.809-7.716 0-2.545-1.46-4.231-3.569-5.187m-6.33 4.855c-1.077 0-2.026-.512-2.026-1.453 0-1.483 1.822-1.934 3.606-1.934.678 0 1.34.045 1.927.173-.422 1.927-1.671 3.215-3.508 3.214Z"/></svg>Threads</a></li><li><a class="fs" href="https://t.me/kittosays" target="_blank" rel="noopener"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>Telegram</a></li><li><a class="fs" href="https://www.facebook.com/kittosays" target="_blank" rel="noopener"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9.101 23.691v-7.98H6.627v-3.667h2.474v-1.58c0-4.085 1.848-5.978 5.858-5.978.401 0 .955.042 1.468.103a8.68 8.68 0 0 1 1.141.195v3.325a8.623 8.623 0 0 0-.653-.036 26.805 26.805 0 0 0-.733-.009c-.707 0-1.259.096-1.675.309a1.686 1.686 0 0 0-.679.622c-.258.42-.374.995-.374 1.752v1.297h3.919l-.386 2.103-.287 1.564h-3.246v8.245C19.396 23.238 24 18.179 24 12.044c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.628 3.874 10.35 9.101 11.647Z"/></svg>Facebook</a></li></ul></div><div><h4>More</h4><ul><li><a href="/">Home</a></li><li><a href="/sitemap.xml">Sitemap (XML)</a></li></ul></div></nav>
-<div class="hang" aria-hidden="true"><div class="rope"></div><div class="hk"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" class="kitto" aria-hidden="true">
+<div class="walk" aria-hidden="true"><div class="trail"></div><div class="wk"><svg class="kw-walk" viewBox="0 0 140 100" aria-hidden="true"><g fill="none" stroke="#17151C" stroke-linecap="round" stroke-linejoin="round">
+<g class="tl"><path d="M34 54 C16 52 9 38 13 22" stroke-width="10"/><path d="M34 54 C16 52 9 38 13 22" stroke="#fff" stroke-width="4"/></g>
+<g class="lg b"><path d="M48 60 L48 93" stroke-width="11"/><path d="M48 60 L48 93" stroke="#E8E4EE" stroke-width="5"/></g>
+<g class="lg a"><path d="M90 60 L90 93" stroke-width="11"/><path d="M90 60 L90 93" stroke="#E8E4EE" stroke-width="5"/></g>
+<g class="bd"><ellipse cx="68" cy="58" rx="37" ry="20" fill="#fff" stroke-width="4"/>
+<path d="M93 30 L94 9 L107 22 Z" fill="#fff" stroke-width="4"/><path d="M111 21 L124 8 L126 30 Z" fill="#fff" stroke-width="4"/>
+<ellipse cx="108" cy="40" rx="23" ry="20" fill="#fff" stroke-width="4"/><path d="M114 22 L123 14 L123 27 Z" fill="#C4B2FF" stroke="none"/>
+<path d="M104 36 L121 35" stroke-width="4"/><path d="M105 37 C107 45 118 45 120 37" fill="#fff" stroke-width="3"/><circle cx="115" cy="39.5" r="3" fill="#17151C" stroke="none"/>
+<ellipse cx="110" cy="48" rx="5" ry="2.6" fill="#C4B2FF" stroke="none"/><path d="M126 42 L131 42 L128.5 45.5 Z" fill="#17151C" stroke-width="1.5"/>
+<path d="M123 50 Q126 52.5 129 49" stroke-width="2.5"/><path d="M120 45 L138 43M120 49 L137 52" stroke-width="2.5"/></g>
+<g class="lg a"><path d="M56 62 L56 94" stroke-width="11"/><path d="M56 62 L56 94" stroke="#fff" stroke-width="5"/></g>
+<g class="lg b"><path d="M98 61 L98 94" stroke-width="11"/><path d="M98 61 L98 94" stroke="#fff" stroke-width="5"/></g>
+</g></svg><span class="kw-sit"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" class="kitto" aria-hidden="true">
  <g fill="none" stroke="#17151C" stroke-linecap="round" stroke-linejoin="round">
   <g class="k-tail"><path d="M748 818 C870 800 945 722 945 612 C945 548 926 506 899 481" stroke-width="58"/><path d="M748 818 C870 800 945 722 945 612 C945 548 926 506 899 481" stroke="#fff" stroke-width="26"/></g>
   <ellipse cx="512" cy="778" rx="257" ry="172" fill="#fff" stroke-width="18"/>
@@ -249,7 +273,7 @@ footer{margin-top:28px}
   <g stroke-width="14"><path d="M203 490 L332 507"/><path d="M213 563 L360 542"/><path d="M692 507 L820 490"/><path d="M664 542 L810 563"/></g>
  </g>
 </svg>
-</div></div><div class="prog" aria-hidden="true"></div>
+</span></div></div>
 <footer><div class="wrap">
  <p class="support">Using Kitto&#x27;s links helps keep Kitto free. It never changes a verdict.</p>
  <p>Not financial advice. Referral links may earn me a reward. Check latest T&amp;C before applying.</p>
@@ -271,10 +295,9 @@ let y0=null;const pk=document.querySelector('.peek');addEventListener('touchstar
 addEventListener('touchmove',e=>{if(y0===null)return;const d=Math.max(0,e.touches[0].clientY-y0);pk.style.setProperty('--pull',Math.min(d*0.5,70)+'px');pk.classList.toggle('on',d>8)},{passive:true});
 addEventListener('touchend',()=>{y0=null;pk.classList.remove('on');pk.style.setProperty('--pull','0px')},{passive:true});
 let taps=0,tt=0;document.querySelectorAll('.hero .cat').forEach(c=>c.addEventListener('click',()=>{taps++;clearTimeout(tt);tt=setTimeout(()=>taps=0,1200);if(taps>=5){taps=0;c.classList.remove('purr');void c.offsetWidth;c.classList.add('purr')}}))})();
-(()=>{const H=document.querySelector('.hang'),R=document.documentElement,reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;let last=scrollY,ang=0,vel=0,t=0,raf=0;
-function y(){const max=R.scrollHeight-innerHeight;const p=max>0?Math.min(1,scrollY/max):0;R.style.setProperty('--p',p);H.style.setProperty('--y',Math.round(p*(innerHeight-64-100)));H.style.display=max>40&&innerWidth>=1240?'block':'none'}
-function tick(){vel+=-ang*0.06;vel*=0.86;ang+=vel;H.style.setProperty('--sw',ang.toFixed(2)+'deg');if(Math.abs(ang)>0.05||Math.abs(vel)>0.05)raf=requestAnimationFrame(tick);else{raf=0;H.style.setProperty('--sw','0deg')}}
-addEventListener('scroll',()=>{y();const d=scrollY-last;last=scrollY;H.classList.add('moving');clearTimeout(t);t=setTimeout(()=>H.classList.remove('moving'),500);if(!reduce){vel+=Math.max(-2.5,Math.min(2.5,-d*0.08));if(!raf)raf=requestAnimationFrame(tick)}},{passive:true});
+(()=>{const W=document.querySelector('.walk'),R=document.documentElement;let last=scrollY,t=0;
+function y(){const max=R.scrollHeight-innerHeight;const p=max>0?Math.min(1,scrollY/max):0;R.style.setProperty('--p',p);W.style.setProperty('--x',Math.round(p*(innerWidth-46))+'px');W.classList.toggle('on',max>40&&scrollY>24)}
+addEventListener('scroll',()=>{y();const d=scrollY-last;last=scrollY;if(d)W.classList.toggle('left',d<0);W.classList.add('moving');clearTimeout(t);t=setTimeout(()=>W.classList.remove('moving'),380)},{passive:true});
 addEventListener('resize',y);y()})();
 (()=>{const els=document.querySelectorAll('.card,.post,.need');if(!('IntersectionObserver' in window)){els.forEach(x=>x.classList.add('in'));return}const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target)}}),{rootMargin:'0px 0px -6% 0px'});els.forEach((x,i)=>{x.style.transitionDelay=Math.min(i%6,5)*40+'ms';io.observe(x)})})();
 </script>
