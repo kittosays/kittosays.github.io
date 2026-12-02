@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "about": "One record per issuer, from the data hub's Banks tab. Cards point here by id.",
+  "banks": {
+    "sbi-card":   {"name": "SBI Card", "type": "Card issuer (non-bank)", "owned_by": "SBI group", "parent": "sbi", "website": "https://www.sbicard.com", "last_scanned": "2026-12-01"},
+    "hdfc":       {"name": "HDFC Bank", "type": "Private", "owned_by": "Private", "website": "https://www.hdfc.bank.in", "last_scanned": "2026-12-01"},
+    "icici":      {"name": "ICICI Bank", "type": "Private", "owned_by": "Private", "website": "https://www.icici.bank.in", "last_scanned": "2026-12-01"},
+    "axis":       {"name": "Axis Bank", "type": "Private", "owned_by": "Private", "website": "https://www.axis.bank.in", "last_scanned": "2026-12-01"},
+    "kotak":      {"name": "Kotak Mahindra Bank", "type": "Private", "owned_by": "Private", "website": "https://www.kotak.bank.in", "last_scanned": "2026-12-01"},
+    "bobcard":    {"name": "BOBCARD (Bank of Baroda)", "type": "Public sector", "owned_by": "Government of India", "parent": "bank-of-baroda", "website": "https://www.bobcard.co.in", "last_scanned": "2026-12-02"},
+    "pnb":        {"name": "Punjab National Bank", "type": "Public sector", "owned_by": "Government of India", "website": "https://pnb.bank.in", "last_scanned": "2026-12-02"},
+    "canara":     {"name": "Canara Bank", "type": "Public sector", "owned_by": "Government of India", "website": "https://www.canarabank.bank.in", "last_scanned": "2026-12-02"},
+    "union":      {"name": "Union Bank of India", "type": "Public sector", "owned_by": "Government of India", "website": "https://www.unionbankofindia.bank.in", "last_scanned": "2026-12-02"},
+    "idfc-first": {"name": "IDFC FIRST Bank", "type": "Private", "owned_by": "Private", "website": "https://www.idfcfirst.bank.in", "last_scanned": "2026-12-02"}
+  }
+}

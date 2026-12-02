@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "about": "The only values cards.json may use for filterable fields. validate_cards.py rejects anything else. Add a value here first, then use it.",
+  "networks": ["rupay", "visa", "mastercard", "amex", "diners"],
+  "needs": {
+    "first-card": "First credit card",
+    "lifetime-free": "No joining or annual fee",
+    "cashback": "Cashback on daily spends",
+    "upi-credit": "Credit card on UPI",
+    "travel": "Travel, lounges and forex",
+    "fd-backed": "Against a fixed deposit (no credit history needed)",
+    "fuel": "Fuel savings"
+  },
+  "partners": {
+    "amazon": "Amazon",
+    "flipkart": "Flipkart",
+    "airtel": "Airtel",
+    "swiggy": "Swiggy",
+    "tata-neu": "Tata Neu",
+    "super-money": "super.money",
+    "uni": "Uni",
+    "scapia": "Scapia",
+    "makemytrip": "MakeMyTrip",
+    "irctc": "IRCTC",
+    "payzapp": "PayZapp"
+  },
+  "fee_types": {
+    "lifetime_free": "No joining or annual fee",
+    "waivable": "Fee waived if you spend enough",
+    "fixed": "Fee always charged",
+    "conditional_free": "No fee, but a charge if you don't use the card enough"
+  },
+  "credit_history": {
+    "none": "No credit history needed",
+    "new": "Thin or new history is fine",
+    "established": "Needs a credit score",
+    "not_stated": "Bank doesn't say"
+  },
+  "verdicts": {
+    "worth_it": "WORTH IT",
+    "skip_it": "SKIP IT",
+    "claws_out": "CLAWS OUT",
+    "not_reviewed": "Not reviewed yet"
+  },
+  "categories": {
+    "about": "Spend categories match the finder's questions. example_spend_inr is the one fixed spend every card's example uses, so cards compare like for like.",
+    "list": {
+      "groceries":       {"label": "groceries",                 "example_spend_inr": 5000},
+      "food_delivery":   {"label": "food delivery",             "example_spend_inr": 3000},
+      "dining":          {"label": "dining out",                "example_spend_inr": 2000},
+      "online_shopping": {"label": "online shopping",           "example_spend_inr": 5000},
+      "partner_brand":   {"label": "the partner's own brands",  "example_spend_inr": 3000},
+      "fuel":            {"label": "fuel",                      "example_spend_inr": 3000},
+      "bills":           {"label": "bills and recharges",       "example_spend_inr": 3000},
+      "upi":             {"label": "UPI payments",              "example_spend_inr": 5000},
+      "travel":          {"label": "travel bookings",           "example_spend_inr": 10000},
+      "train":           {"label": "train tickets",             "example_spend_inr": 2000},
+      "other":           {"label": "everything else",           "example_spend_inr": 5000}
+    }
+  }
+}

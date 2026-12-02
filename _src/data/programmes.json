@@ -1,0 +1,211 @@
+{
+  "schema_version": 1,
+  "about": "Rewards programmes. Cards point here via rewards.programme. Card-specific values live on the card.",
+  "programmes": {
+    "sbi-card-reward-points": {
+      "name": "SBI Card Reward Points",
+      "run_by": "bank",
+      "scope": "Per SBI Card account; add-on card points go to the primary cardholder",
+      "how_it_works": "Points post to your card account; pay your card bill with points or pick from SBI Card's rewards catalogue. Value per point depends on the card (4 points = ₹1 on SimplySAVE/SimplyCLICK).",
+      "redeem_fee": "₹99 + taxes per redemption (statement credit or physical product)",
+      "sources": [
+        {
+          "url": "https://www.sbicard.com/en/personal/credit-cards/simplysave-sbi-card.html",
+          "checked_on": "2026-12-02"
+        },
+        {
+          "url": "https://www.sbicard.com/sbi-card-en/assets/docs/pdf/ekit-tncs/Tata-Neu-Plus-Booklet.pdf",
+          "checked_on": "2026-12-02"
+        }
+      ]
+    },
+    "irctc-sbi-travel-points": {
+      "name": "SBI Card Travel Reward Points (IRCTC loyalty)",
+      "run_by": "bank + partner (SBI Card with IRCTC)",
+      "scope": "Per card; moved to your IRCTC loyalty account by the 15th of every month",
+      "how_it_works": "1 point = ₹1 off your ticket fare when you redeem on IRCTC. Card balance resets to zero after each transfer.",
+      "sources": [
+        {
+          "url": "https://www.sbicard.com/sbi-card-en/assets/docs/pdf/IRCTC-VISA-HandShak-TnC.pdf",
+          "checked_on": "2026-12-02"
+        }
+      ]
+    },
+    "hdfc-cashpoints": {
+      "name": "HDFC Bank CashPoints",
+      "run_by": "bank",
+      "scope": "Bank-wide name; each card has its own CashPoint value",
+      "how_it_works": "CashPoints are 'an exclusive Rewards metric system' for HDFC credit cards. Redeem against your statement via NetBanking/PhoneBanking/form, or on SmartBuy (flights, hotels, catalogue; up to 50% of a booking). Value differs by card: ₹1 (Millennia), up to ₹0.25 (MoneyBack+, UPI RuPay), ₹0.15 (Freedom).",
+      "expiry": "2 years; nullified if the card isn't used for 365 days",
+      "sources": [
+        {
+          "url": "https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/personal-banking/discover-products/cards/credit-cards/millennia-credit-card/Terms-and-Conditions-Millennia-Credit-Card.pdf",
+          "checked_on": "2026-12-02"
+        },
+        {
+          "url": "https://www.hdfc.bank.in/hindi/content/dam/hdfcbankpws/in/en/personal-banking/discover-products/cards/business-credit-cards/business-moneyback-credit-card/Part-i-key-fact-statement-cum-most-important-terms-and-conditions-for-credit-cards.pdf",
+          "checked_on": "2026-12-02"
+        }
+      ]
+    },
+    "icici-bank-rewards": {
+      "name": "ICICI Bank Rewards Programme",
+      "run_by": "bank",
+      "scope": "Bank-wide: earned on ICICI debit and credit cards",
+      "how_it_works": "Redeem via Net Banking (Cards > Credit Cards > Reward Points) or iMobile Pay for vouchers, merchandise, travel or statement credit. ICICI says point value 'may vary across products, services or catalogue categories'.",
+      "redeem_fee": "Rs 99 + GST per redemption, depending on the card",
+      "min_redeem": "No minimum (ICICI help centre)",
+      "sources": [
+        {
+          "url": "https://www.icici.bank.in/personal-banking/cards/credit-card/credit-card-services/rewards/rewards-points",
+          "checked_on": "2026-12-02"
+        },
+        {
+          "url": "https://www.icici.bank.in/personal-banking/cards/credit-card/faqs?ITM=nli_cms_sapphiro_credit_cards_productnav_faqs",
+          "checked_on": "2026-12-02"
+        },
+        {
+          "url": "https://www.icici.bank.in/personal-banking/blogs/card/credit-card/how-to-earn-and-redeem-credit-card-points",
+          "checked_on": "2026-12-02"
+        }
+      ]
+    },
+    "idfc-first-rewards": {
+      "name": "IDFC FIRST Reward Points (FIRST Rewards Gallery)",
+      "run_by": "bank",
+      "scope": "Per card",
+      "how_it_works": "Pay with points at online checkouts and some stores, or redeem on offers at firstrewards.in (FIRST Rewards Gallery in the app). 1 point = ₹0.25.",
+      "redeem_fee": "₹99 + GST per redemption",
+      "expiry": "24 months from crediting",
+      "sources": [
+        {
+          "url": "https://www.idfcfirst.bank.in/credit-card/millennia",
+          "checked_on": "2026-12-02"
+        },
+        {
+          "url": "https://www.idfcfirst.bank.in/credit-card/wow",
+          "checked_on": "2026-12-02"
+        }
+      ]
+    },
+    "kotak-rewards": {
+      "name": "Kotak Rewards",
+      "run_by": "bank",
+      "scope": "Platform for Kotak cards; log in with CRN and mobile number",
+      "how_it_works": "Cashback+ cashback accrues as reward points; one-click redemption as cashback against your statement (1 point = ₹1 on Cashback+).",
+      "sources": [
+        {
+          "url": "https://images.kotak.bank.in/bank/mailers/2025/files/CC+_TC.pdf",
+          "checked_on": "2026-12-02"
+        }
+      ]
+    },
+    "canara-rewards": {
+      "name": "Canara Rewards",
+      "run_by": "bank",
+      "scope": "Not stated",
+      "how_it_works": "Redeem as cashback or goods on canararewardz.com. Point value not stated on the card page.",
+      "sources": [
+        {
+          "url": "https://www.canarabank.bank.in/rupay-platinum-credit-card",
+          "checked_on": "2026-12-02"
+        }
+      ]
+    },
+    "pnb-rewardz": {
+      "name": "PNB Rewardz",
+      "run_by": "bank",
+      "scope": "Not stated",
+      "how_it_works": "Redeem via the reward point redemption form or pnbrewardz.com; minimum 1,000 points; 1 point = ₹0.25 on RuPay Platinum.",
+      "sources": [
+        {
+          "url": "https://creditcard.pnb.bank.in/types5.html",
+          "checked_on": "2026-12-02"
+        }
+      ]
+    },
+    "union-rewardz": {
+      "name": "Union Rewardz",
+      "run_by": "bank",
+      "scope": "Not stated",
+      "how_it_works": "Redeem in the Union Rewardz app or website for merchandise, gift vouchers, travel or your card bill; 1 point = ₹0.25 on RuPay Platinum.",
+      "sources": [
+        {
+          "url": "https://www.unionbankofindia.bank.in/en/Details/rupay-platinum-credit-card",
+          "checked_on": "2026-12-02"
+        }
+      ]
+    },
+    "tata-neucoins": {
+      "name": "NeuCoins (Tata Neu NeuPass)",
+      "run_by": "partner (Tata Neu), funded via the card",
+      "scope": "Your NeuPass account on Tata Neu, across HDFC and SBI Tata Neu cards",
+      "how_it_works": "The bank calculates NeuCoins each statement and moves them to your Tata Neu NeuPass account. 1 NeuCoin = ₹1, usable only on eligible transactions on Tata Neu and partner Tata brands.",
+      "sources": [
+        {
+          "url": "https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/personal-banking/discover-products/cards/credit-cards/tata-neu-plus-hdfc-bank-credit-card/pdfs/faqs.pdf",
+          "checked_on": "2026-12-02"
+        },
+        {
+          "url": "https://www.sbicard.com/sbi-card-en/assets/docs/pdf/ekit-tncs/Tata-Neu-Plus-Booklet.pdf",
+          "checked_on": "2026-12-02"
+        }
+      ]
+    },
+    "amazon-pay-balance": {
+      "name": "Amazon Pay balance",
+      "run_by": "partner (Amazon), card by ICICI",
+      "scope": "Your Amazon account",
+      "how_it_works": "Rewards for each billing cycle are credited as Amazon Pay balance within 2 working days; usable on Amazon and Amazon Pay purchases; never expire.",
+      "sources": [
+        {
+          "url": "https://www.icici.bank.in/personal-banking/cards/credit-card/amazon-pay-credit-card/index",
+          "checked_on": "2026-12-02"
+        }
+      ]
+    },
+    "mmt-mycash": {
+      "name": "MakeMyTrip myCash",
+      "run_by": "partner (MakeMyTrip), card by ICICI",
+      "scope": "Your MakeMyTrip account",
+      "how_it_works": "Card reward points convert to myCash in your MakeMyTrip account; pick 'myCash & Gift Cards' at checkout. Never expires; can't be cashed out. ₹ value not stated by ICICI.",
+      "sources": [
+        {
+          "url": "https://www.icici.bank.in/personal-banking/cards/credit-card/makemytrip/makemytrip-icici-bank-credit-card",
+          "checked_on": "2026-12-02"
+        }
+      ]
+    },
+    "scapia-coins": {
+      "name": "Scapia Coins",
+      "run_by": "partner (Scapia), card by BOBCARD",
+      "scope": "Your Scapia account",
+      "how_it_works": "Earn coins on card spends; pay up to 100% of flights, stays, trains and buses booked on Scapia. Coin value not stated on BOBCARD's page.",
+      "sources": [
+        {
+          "url": "https://www.bobcard.co.in/view-cards/bobcard-scapia-credit-card/",
+          "checked_on": "2026-12-02"
+        }
+      ]
+    },
+    "uni-coins": {
+      "name": "Uni Coins",
+      "run_by": "partner (Uni), card by BOBCARD",
+      "scope": "Not stated",
+      "how_it_works": "Per data hub: 1% back as Uni Coins that convert to 24k gold; coins don't expire. Not rechecked on the bank's site in this pass.",
+      "sources": [
+        {
+          "url": "https://www.bobcard.co.in/credit-card-types/bobcard-uni-goldx",
+          "checked_on": "2026-12-02"
+        }
+      ]
+    },
+    "direct-cashback": {
+      "name": "Direct cashback",
+      "run_by": "bank",
+      "scope": "Per card",
+      "how_it_works": "Cashback is credited to the card account; no points to convert. Per data hub rows; not rechecked in this pass.",
+      "sources": []
+    }
+  }
+}

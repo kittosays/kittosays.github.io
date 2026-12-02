@@ -1,0 +1,4117 @@
+{
+  "schema_version": 1,
+  "generated_from": "Kitto — Data hub: banking and payments, Credit cards tab (revision 20, read 2026-12-02)",
+  "conventions": {
+    "bank_says": "Exact wording from the bank's page as recorded in the data hub. Shown in brackets on the site.",
+    "plain": "Kitto's plain-English line.",
+    "example": "Kitto's maths, using taxonomy example_spend_inr, only from stated figures.",
+    "null": "Unknown. Every null that matters has a *_reason or reason field.",
+    "draft": "verdict.draft=true until the founder approves."
+  },
+  "cards": [
+    {
+      "id": "amazon-pay-icici",
+      "bank": "icici",
+      "name": "Amazon Pay ICICI Credit Card",
+      "networks": null,
+      "networks_reason": "Not stated: the data hub has no network column for this card yet (add at next official-page check)",
+      "partner": "amazon",
+      "needs": [
+        "lifetime-free",
+        "cashback",
+        "first-card"
+      ],
+      "fees": {
+        "type": "lifetime_free",
+        "joining": {
+          "inr": 0,
+          "gst_extra": null,
+          "bank_says": "Nil"
+        },
+        "annual": {
+          "inr": 0,
+          "gst_extra": null,
+          "bank_says": "Nil"
+        },
+        "waiver": {
+          "spend_inr_year": null,
+          "bank_says": "Not needed (lifetime free)"
+        }
+      },
+      "income": {
+        "inr_year": 360000,
+        "bank_says": "Age 21+; income ₹30,000/month; invite-only"
+      },
+      "credit_history": {
+        "value": "not_stated",
+        "bank_says": "Not stated (card is invite-only)"
+      },
+      "earn": [
+        {
+          "category": "online_shopping",
+          "bank_says": "5% back on Amazon for Prime members, 3% for non-Prime",
+          "plain": "5% back on Amazon if you have Prime, 3% if you don't",
+          "rate": {
+            "pct": 5,
+            "paid_as": "Amazon Pay balance"
+          },
+          "where": "on Amazon (with Prime)",
+          "example": "Spend ₹5,000 on Amazon (with Prime) in a month → ₹250 back as Amazon Pay balance.",
+          "example_is_kitto_maths": true
+        },
+        {
+          "category": "other",
+          "bank_says": "1% elsewhere",
+          "plain": "1% back on everything else",
+          "rate": {
+            "pct": 1,
+            "paid_as": "Amazon Pay balance"
+          },
+          "example": "Spend ₹5,000 on everything else in a month → ₹50 back as Amazon Pay balance.",
+          "example_is_kitto_maths": true
+        }
+      ],
+      "excluded": "Not stated in data hub row",
+      "point_value": {
+        "applies": false,
+        "basis": "Rewards stated as % and paid as Amazon Pay balance"
+      },
+      "lounge": {
+        "any": false,
+        "bank_says": "Not mentioned"
+      },
+      "forex": {
+        "pct": 1.99,
+        "bank_says": "1.99%"
+      },
+      "upi_linked": null,
+      "catches": [
+        "Invite-only: you can't simply apply.",
+        "Interest 3.75% a month if you carry a balance.",
+        "Rewards come only as Amazon Pay balance, not cash in your bank."
+      ],
+      "verdict": {
+        "value": "worth_it",
+        "draft": true,
+        "line": "Free forever and 5% on Amazon. If you get the invite and shop on Amazon, take it."
+      },
+      "who_for": "Amazon shoppers who want a no-fee card",
+      "take_if": [
+        "You buy on Amazon most months",
+        "You want zero fees, ever"
+      ],
+      "skip_if": [
+        "You rarely shop on Amazon",
+        "You want cashback in your bank account"
+      ],
+      "sources": [
+        {
+          "url": "https://www.icici.bank.in/personal-banking/cards/credit-card/amazon-pay-credit-card/index",
+          "what": "fees, eligibility, rewards, lounge, forex, catches (data hub row)",
+          "checked_on": "2026-12-01"
+        },
+        {
+          "url": "https://www.icici.bank.in/personal-banking/cards/credit-card/amazon-pay-credit-card/index",
+          "what": "reward form, timing, expiry, partner-rate conflict",
+          "checked_on": "2026-12-02"
+        }
+      ],
+      "variants": [],
+      "conflicts": [
+        {
+          "flag": "⚠",
+          "what": "Partner merchant rate",
+          "bank_says": "Page: 2% at '100+ partner Merchants'; FAQ: 1% at partner merchants"
+        }
+      ],
+      "secured_by_fd": false,
+      "kitto_link": false,
+      "rewards": {
+        "programme": "amazon-pay-balance",
+        "notes": [
+          "Credited to your Amazon account within 2 working days after the billing cycle",
+          "Described as 'never-expiring'",
+          "No cap stated ('Unlimited')"
+        ]
+      },
+      "last_checked": "2026-12-02"
+    },
+    {
+      "id": "icici-platinum-chip",
+      "bank": "icici",
+      "name": "ICICI Platinum Chip Credit Card",
+      "networks": null,
+      "networks_reason": "Not stated: the data hub has no network column for this card yet (add at next official-page check)",
+      "needs": [
+        "lifetime-free",
+        "first-card"
+      ],
+      "fees": {
+        "type": "lifetime_free",
+        "joining": {
+          "inr": 0,
+          "gst_extra": null,
+          "bank_says": "Nil"
+        },
+        "annual": {
+          "inr": 0,
+          "gst_extra": null,
+          "bank_says": "Nil"
+        },
+        "waiver": {
+          "spend_inr_year": null,
+          "bank_says": "Not needed (no fee)"
+        }
+      },
+      "income": {
+        "inr_year": 240000,
+        "bank_says": "Age 21–65; income ₹20,000/month"
+      },
+      "credit_history": {
+        "value": "not_stated",
+        "bank_says": "Not stated"
+      },
+      "earn": [
+        {
+          "category": "other",
+          "bank_says": "2 points per ₹100 (1 on utilities/insurance)",
+          "plain": "2 points for every ₹100 you spend",
+          "rate": {
+            "points": 2,
+            "per_inr": 100
+          },
+          "example": "Spend ₹5,000 on everything else in a month → 100 points. What they are worth in ₹: Not stated (ICICI's page doesn't state what a point is worth).",
+          "example_is_kitto_maths": true
+        },
+        {
+          "category": "bills",
+          "bank_says": "1 on utilities/insurance",
+          "plain": "1 point per ₹100 on utility and insurance bills",
+          "rate": {
+            "points": 1,
+            "per_inr": 100
+          },
+          "example": "Spend ₹3,000 on bills and recharges in a month → 30 points. What they are worth in ₹: Not stated (ICICI's page doesn't state what a point is worth).",
+          "example_is_kitto_maths": true
+        }
+      ],
+      "excluded": "Not stated in data hub row",
+      "point_value": {
+        "applies": true,
+        "inr": null,
+        "basis": "",
+        "basis_short": "",
+        "bank_says": "",
+        "reason": "ICICI's page doesn't state what a point is worth",
+        "confirmed_by_founder": false
+      },
+      "lounge": {
+        "any": false,
+        "bank_says": "None"
+      },
+      "forex": {
+        "pct": 3.5,
+        "bank_says": "3.50%"
+      },
+      "upi_linked": null,
+      "catches": [
+        "Basic rewards, no lounge.",
+        "Interest 3.75% a month on unpaid balance."
+      ],
+      "verdict": {
+        "value": "skip_it",
+        "draft": true,
+        "line": "Free, but ICICI won't say what its points are worth. Free cards that do say pay more."
+      },
+      "who_for": "Someone who only wants a free card to build a credit history",
+      "take_if": [
+        "You already bank with ICICI and want a free starter card"
+      ],
+      "skip_if": [
+        "You want rewards you can value in ₹"
+      ],
+      "sources": [
+        {
+          "url": "https://www.icici.bank.in/personal-banking/cards/credit-card/platinum-chip-credit-card",
+          "what": "fees, eligibility, rewards, lounge, forex, catches (data hub row)",
+          "checked_on": "2026-12-01"
+        },
+        {
+          "url": "https://www.icici.bank.in/personal-banking/cards/credit-card/platinum-chip-credit-card",
+          "what": "2 pts/₹100 retail, 1 on utilities/insurance; point value not on page",
+          "checked_on": "2026-12-02"
+        }
+      ],
+      "variants": [],
+      "conflicts": [],
+      "partner": null,
+      "secured_by_fd": false,
+      "kitto_link": false,
+      "rewards": {
+        "programme": "icici-bank-rewards"
+      },
+      "last_checked": "2026-12-02"
+    },
+    {
+      "id": "idfc-first-millennia",
+      "bank": "idfc-first",
+      "name": "IDFC FIRST Millennia Credit Card",
+      "networks": null,
+      "networks_reason": "Not stated: the data hub has no network column for this card yet (add at next official-page check)",
+      "needs": [
+        "lifetime-free",
+        "first-card",
+        "travel"
+      ],
+      "fees": {
+        "type": "lifetime_free",
+        "joining": {
+          "inr": 0,
+          "gst_extra": null,
+          "bank_says": "₹0"
+        },
+        "annual": {
+          "inr": 0,
+          "gst_extra": null,
+          "bank_says": "₹0 (lifetime free)"
+        },
+        "waiver": {
+          "spend_inr_year": null,
+          "bank_says": "Not needed"
+        }
+      },
+      "income": {
+        "inr_year": 300000,
+        "bank_says": "Income ₹3 lakh+"
+      },
+      "credit_history": {
+        "value": "not_stated",
+        "bank_says": "Not stated"
+      },
+      "earn": [
+        {
+          "category": "other",
+          "bank_says": "All spend categories earn 3X Reward Points; except insurance, utilities, railways, FASTag recharges",
+          "plain": "3 points for every ₹200 on most spends",
+          "rate": {
+            "points": 3,
+            "per_inr": 200
+          },
+          "example": "Spend ₹5,000 on everything else in a month → 75 points, about ₹19 at ₹0.25 each (IDFC FIRST card page: 1 Reward point = ₹0.25).",
+          "example_is_kitto_maths": true
+        },
+        {
+          "category": "dining",
+          "bank_says": "10X Reward Points on Dining, Travel and International purchases and spends done on your birthday",
+          "plain": "10 points for every ₹200 when you eat out, travel, spend abroad or on your birthday",
+          "rate": {
+            "points": 10,
+            "per_inr": 200
+          },
+          "example": "Spend ₹2,000 on dining out in a month → 100 points, about ₹25 at ₹0.25 each (IDFC FIRST card page: 1 Reward point = ₹0.25).",
+          "example_is_kitto_maths": true
+        },
+        {
+          "category": "bills",
+          "bank_says": "1X = 1 Reward Point per ₹200 spent (utilities, insurance, railways, FASTag)",
+          "plain": "1 point per ₹200 on bills, insurance, railways and FASTag",
+          "rate": {
+            "points": 1,
+            "per_inr": 200
+          },
+          "example": "Spend ₹3,000 on bills and recharges in a month → 15 points, about ₹4 at ₹0.25 each (IDFC FIRST card page: 1 Reward point = ₹0.25).",
+          "example_is_kitto_maths": true
+        }
+      ],
+      "excluded": "Reward program not applicable on Fuel, EMI transactions & Cash withdrawals",
+      "point_value": {
+        "applies": true,
+        "inr": 0.25,
+        "basis": "IDFC FIRST card page: 1 Reward point = ₹0.25",
+        "basis_short": "IDFC FIRST card page: 1 Reward point = ₹0.25",
+        "bank_says": "1 Reward point = ₹0.25",
+        "reason": null,
+        "confirmed_by_founder": false
+      },
+      "lounge": {
+        "any": true,
+        "spend_gated": true,
+        "bank_says": "4 railway lounges a quarter (₹20,000 monthly spend)"
+      },
+      "forex": {
+        "pct": 0,
+        "bank_says": "0%"
+      },
+      "upi_linked": null,
+      "catches": [
+        "₹99 + GST every time you redeem points.",
+        "Points expire in 24 months.",
+        "Cash withdrawal ₹199 + GST."
+      ],
+      "variants": [
+        {
+          "id": "upi",
+          "differs": {
+            "fees": "UPI variant shows ₹199 + GST fee"
+          },
+          "bank_says": "UPI variant shows ₹199 + GST fee"
+        }
+      ],
+      "verdict": {
+        "value": "worth_it",
+        "draft": true,
+        "line": "Free forever, 0% forex, 10X (2.5%) on dining and travel. Redeem in big batches: each redemption costs ₹99 + GST."
+      },
+      "who_for": "First-card seekers earning ₹3 LPA+ who may travel abroad",
+      "take_if": [
+        "You want zero fees and zero forex markup",
+        "You eat out often (10X)"
+      ],
+      "skip_if": [
+        "You'd redeem small amounts often (₹99 + GST each time)"
+      ],
+      "sources": [
+        {
+          "url": "https://www.idfcfirst.bank.in/credit-card/millennia",
+          "what": "fees, eligibility, rewards, lounge, forex, catches (data hub row)",
+          "checked_on": "2026-12-02"
+        },
+        {
+          "url": "https://www.idfcfirst.bank.in/credit-card/millennia",
+          "what": "reward points: earn rates, value, redemption, expiry",
+          "checked_on": "2026-12-02"
+        }
+      ],
+      "conflicts": [],
+      "partner": null,
+      "secured_by_fd": false,
+      "kitto_link": false,
+      "rewards": {
+        "programme": "idfc-first-rewards",
+        "expiry": "Reward Points are valid for 24 months from the date they are credited",
+        "notes": [
+          "Points earned only on spends up to your credit limit per billing cycle",
+          "Points for a cycle reversed if the minimum due isn't paid by the due date",
+          "Travel bonus: 10% extra points on flights, 20% on hotels booked through FIRST Rewards Gallery"
+        ]
+      },
+      "corrections": [
+        "10X corrected from 30 to 10 points per ₹200 (IDFC FIRST page, 2 Dec 2026)"
+      ],
+      "last_checked": "2026-12-02"
+    },
+    {
+      "id": "idfc-first-classic",
+      "bank": "idfc-first",
+      "name": "IDFC FIRST Classic Credit Card",
+      "networks": null,
+      "networks_reason": "Not stated: the data hub has no network column for this card yet (add at next official-page check)",
+      "needs": [
+        "lifetime-free",
+        "first-card"
+      ],
+      "fees": {
+        "type": "lifetime_free",
+        "joining": {
+          "inr": 0,
+          "gst_extra": null,
+          "bank_says": "₹0 (UPI RuPay variant ₹199)"
+        },
+        "annual": {
+          "inr": 0,
+          "gst_extra": null,
+          "bank_says": "₹0 (UPI variant ₹199 + GST)"
+        },
+        "waiver": {
+          "spend_inr_year": null,
+          "bank_says": "Not needed"
+        }
+      },
+      "income": {
+        "inr_year": 300000,
+        "bank_says": "Income ₹3 lakh+"
+      },
+      "credit_history": {
+        "value": "not_stated",
+        "bank_says": "Not stated"
+      },
+      "earn": [
+        {
+          "category": "other",
+          "bank_says": "All spend categories earn 3X Reward Points; except insurance, utilities, railways, FASTag recharges",
+          "plain": "3 points for every ₹200 on most spends",
+          "rate": {
+            "points": 3,
+            "per_inr": 200
+          },
+          "example": "Spend ₹5,000 on everything else in a month → 75 points, about ₹19 at ₹0.25 each (IDFC FIRST card page: 1 Reward point = ₹0.25).",
+          "example_is_kitto_maths": true
+        },
+        {
+          "category": "dining",
+          "bank_says": "10X Reward Points on Dining, Travel and International purchases and spends done on your birthday",
+          "plain": "10 points for every ₹200 when you eat out, travel, spend abroad or on your birthday",
+          "rate": {
+            "points": 10,
+            "per_inr": 200
+          },
+          "example": "Spend ₹2,000 on dining out in a month → 100 points, about ₹25 at ₹0.25 each (IDFC FIRST card page: 1 Reward point = ₹0.25).",
+          "example_is_kitto_maths": true
+        },
+        {
+          "category": "bills",
+          "bank_says": "1X = 1 Reward Point per ₹200 spent (utilities, insurance, railways, FASTag)",
+          "plain": "1 point per ₹200 on bills, insurance, railways and FASTag",
+          "rate": {
+            "points": 1,
+            "per_inr": 200
+          },
+          "example": "Spend ₹3,000 on bills and recharges in a month → 15 points, about ₹4 at ₹0.25 each (IDFC FIRST card page: 1 Reward point = ₹0.25).",
+          "example_is_kitto_maths": true
+        }
+      ],
+      "excluded": "Reward program not applicable on Fuel, EMI transactions & Cash withdrawals",
+      "point_value": {
+        "applies": true,
+        "inr": 0.25,
+        "basis": "IDFC FIRST card page: 1 Reward point = ₹0.25",
+        "basis_short": "IDFC FIRST card page: 1 Reward point = ₹0.25",
+        "bank_says": "1 Reward point = ₹0.25",
+        "reason": null,
+        "confirmed_by_founder": false
+      },
+      "lounge": {
+        "any": true,
+        "spend_gated": true,
+        "bank_says": "4 railway lounges a quarter (₹20,000 monthly spend)"
+      },
+      "forex": {
+        "pct": 0,
+        "bank_says": "0%"
+      },
+      "upi_linked": false,
+      "upi_reason": "Base card: UPI only via the RuPay variant",
+      "catches": [
+        "Rent payments: 1% fee (min ₹249).",
+        "₹99 + GST every time you redeem points."
+      ],
+      "variants": [
+        {
+          "id": "upi-rupay",
+          "networks": [
+            "rupay"
+          ],
+          "upi_linked": true,
+          "differs": {
+            "fees": {
+              "joining_inr": 199,
+              "annual_inr": 199,
+              "gst_extra": true
+            }
+          },
+          "bank_says": "UPI RuPay variant ₹199; UPI variant ₹199 + GST"
+        }
+      ],
+      "notes": "Data hub shows the same rewards as FIRST Millennia.",
+      "verdict": {
+        "value": "worth_it",
+        "draft": true,
+        "line": "Free forever, 0% forex, 10X (2.5%) on dining and travel. Redeem in big batches: each redemption costs ₹99 + GST."
+      },
+      "who_for": "First-card seekers who want UPI on credit (RuPay variant)",
+      "take_if": [
+        "You want a free card, or ₹199 a year for UPI"
+      ],
+      "skip_if": [
+        "You pay rent by card"
+      ],
+      "sources": [
+        {
+          "url": "https://www.idfcfirst.bank.in/credit-card/classic",
+          "what": "fees, eligibility, rewards, lounge, forex, catches (data hub row)",
+          "checked_on": "2026-12-02"
+        },
+        {
+          "url": "https://www.idfcfirst.bank.in/credit-card/millennia",
+          "what": "reward points: earn rates, value, redemption, expiry (same rules as Millennia; Classic page itself not re-read)",
+          "checked_on": "2026-12-02"
+        }
+      ],
+      "conflicts": [],
+      "partner": null,
+      "secured_by_fd": false,
+      "kitto_link": false,
+      "rewards": {
+        "programme": "idfc-first-rewards",
+        "expiry": "Reward Points are valid for 24 months from the date they are credited",
+        "notes": [
+          "Points earned only on spends up to your credit limit per billing cycle",
+          "Points for a cycle reversed if the minimum due isn't paid by the due date",
+          "Travel bonus: 10% extra points on flights, 20% on hotels booked through FIRST Rewards Gallery"
+        ]
+      },
+      "corrections": [
+        "10X corrected from 30 to 10 points per ₹200 (IDFC FIRST page, 2 Dec 2026)"
+      ],
+      "last_checked": "2026-12-02"
+    },
+    {
+      "id": "idfc-first-wow",
+      "bank": "idfc-first",
+      "name": "IDFC FIRST WOW! Credit Card (FD-backed)",
+      "networks": null,
+      "networks_reason": "Not stated: the data hub has no network column for this card yet (add at next official-page check)",
+      "needs": [
+        "fd-backed",
+        "first-card",
+        "lifetime-free",
+        "travel"
+      ],
+      "secured_by_fd": true,
+      "fees": {
+        "type": "lifetime_free",
+        "joining": {
+          "inr": 0,
+          "gst_extra": null,
+          "bank_says": "₹0"
+        },
+        "annual": {
+          "inr": 0,
+          "gst_extra": null,
+          "bank_says": "₹0 (lifetime free)"
+        },
+        "waiver": {
+          "spend_inr_year": null,
+          "bank_says": "Not needed"
+        }
+      },
+      "income": {
+        "inr_year": null,
+        "reason": "No income proof needed",
+        "bank_says": "FD of ₹20,000+; age 18–80; no income proof or credit history"
+      },
+      "fd": {
+        "min_inr": 20000,
+        "bank_says": "FD of ₹20,000+"
+      },
+      "credit_history": {
+        "value": "none",
+        "bank_says": "no income proof or credit history"
+      },
+      "earn": [
+        {
+          "category": "other",
+          "bank_says": "Up to 4 points per ₹200 on online, offline, and international spends",
+          "plain": "4 points for every ₹200",
+          "rate": {
+            "points": 4,
+            "per_inr": 200
+          },
+          "example": "Spend ₹5,000 on everything else in a month → 100 points, about ₹25 at ₹0.25 each (IDFC FIRST page: 1 pt = ₹0.25).",
+          "example_is_kitto_maths": true
+        },
+        {
+          "category": "bills",
+          "bank_says": "1 pt/₹200 on bills, insurance, FASTag, rail",
+          "plain": "1 point per ₹200 on bills, insurance, FASTag and rail",
+          "rate": {
+            "points": 1,
+            "per_inr": 200
+          },
+          "example": "Spend ₹3,000 on bills and recharges in a month → 15 points, about ₹4 at ₹0.25 each (IDFC FIRST page: 1 pt = ₹0.25).",
+          "example_is_kitto_maths": true
+        }
+      ],
+      "excluded": "Not stated in data hub row",
+      "point_value": {
+        "applies": true,
+        "inr": 0.25,
+        "basis": "IDFC FIRST page: 1 pt = ₹0.25",
+        "basis_short": "IDFC FIRST page: 1 pt = ₹0.25",
+        "bank_says": "1 pt = ₹0.25",
+        "reason": null,
+        "confirmed_by_founder": false
+      },
+      "lounge": {
+        "any": null,
+        "bank_says": "Not stated"
+      },
+      "forex": {
+        "pct": 0,
+        "bank_says": "0%"
+      },
+      "upi_linked": null,
+      "catches": [
+        "Your FD is locked (lien) while you hold the card.",
+        "Points reversed if you miss the minimum due.",
+        "₹99 + GST per redemption.",
+        "Earn rate cut on 18 Jan 2026: now per ₹200 (was ₹150).",
+        "1% fee on FASTag above ₹10,000 or rail above ₹25,000 a cycle."
+      ],
+      "verdict": {
+        "value": "worth_it",
+        "draft": true,
+        "line": "No credit score? Park ₹20,000 in an FD and get a free card with 0% forex."
+      },
+      "who_for": "People with no credit history or no income proof",
+      "take_if": [
+        "You have no credit score yet",
+        "You'll spend abroad"
+      ],
+      "skip_if": [
+        "You can't lock ₹20,000 in an FD"
+      ],
+      "sources": [
+        {
+          "url": "https://www.idfcfirst.bank.in/credit-card/wow",
+          "what": "fees, eligibility, rewards, lounge, forex, catches (data hub row)",
+          "checked_on": "2026-12-02"
+        },
+        {
+          "url": "https://www.idfcfirst.bank.in/credit-card/wow",
+          "what": "reward points: 4X/1X rates, ₹0.25 value, ₹99 + GST redemption, 24-month validity",
+          "checked_on": "2026-12-02"
+        }
+      ],
+      "variants": [],
+      "conflicts": [],
+      "partner": null,
+      "kitto_link": false,
+      "rewards": {
+        "programme": "idfc-first-rewards",
+        "expiry": "valid for 24 months from the date credited",
+        "notes": [
+          "Points reversed if the minimum due is missed",
+          "No points on fuel, EMI, cash withdrawals, fees"
+        ]
+      },
+      "last_checked": "2026-12-02"
+    },
+    {
+      "id": "bobcard-uni-goldx",
+      "bank": "bobcard",
+      "name": "BOBCARD Uni GoldX",
+      "partner": "uni",
+      "networks": null,
+      "networks_reason": "Not stated: the data hub has no network column for this card yet (add at next official-page check)",
+      "needs": [
+        "lifetime-free",
+        "first-card",
+        "travel"
+      ],
+      "fees": {
+        "type": "lifetime_free",
+        "joining": {
+          "inr": 0,
+          "gst_extra": null,
+          "bank_says": "₹0.00"
+        },
+        "annual": {
+          "inr": 0,
+          "gst_extra": null,
+          "bank_says": "₹0.00"
+        },
+        "waiver": {
+          "spend_inr_year": null,
+          "bank_says": "Not needed"
+        }
+      },
+      "income": {
+        "inr_year": null,
+        "reason": "Not stated on the bank's page (per data hub)",
+        "bank_says": "Age 21–60; income Not stated"
+      },
+      "credit_history": {
+        "value": "not_stated",
+        "bank_says": "Not stated"
+      },
+      "earn": [
+        {
+          "category": "other",
+          "bank_says": "1% back as Uni Coins (convert to 24k gold)",
+          "plain": "1% back, paid as coins you turn into gold",
+          "rate": {
+            "pct": 1,
+            "paid_as": "Uni Coins (convert to gold)"
+          },
+          "example": "Spend ₹5,000 on everything else in a month → ₹50 back as Uni Coins (convert to gold).",
+          "example_is_kitto_maths": true
+        },
+        {
+          "category": "partner_brand",
+          "bank_says": "5% on Uni Store vouchers",
+          "plain": "5% back when you buy vouchers on the Uni Store",
+          "rate": {
+            "pct": 5,
+            "paid_as": "Uni Coins (convert to gold)"
+          },
+          "where": "on Uni Store vouchers",
+          "example": "Spend ₹3,000 on Uni Store vouchers in a month → ₹150 back as Uni Coins (convert to gold).",
+          "example_is_kitto_maths": true
+        }
+      ],
+      "excluded": "Not stated in data hub row",
+      "point_value": {
+        "applies": false,
+        "basis": "Rewards stated as %; paid as Uni Coins that convert to 24k gold; coins don't expire"
+      },
+      "lounge": {
+        "any": null,
+        "bank_says": "Not stated"
+      },
+      "forex": {
+        "pct": 0,
+        "bank_says": "0%"
+      },
+      "upi_linked": null,
+      "catches": [
+        "Rewards are gold, not cash."
+      ],
+      "conflicts": [
+        {
+          "flag": "⚠",
+          "what": "Headline rate",
+          "bank_says": "Page says 'up to 5% on every spend' but base is 1%"
+        }
+      ],
+      "verdict": {
+        "value": "worth_it",
+        "draft": true,
+        "line": "Free card with 0% forex. Ignore the 'up to 5%': it's 1% on normal spends."
+      },
+      "who_for": "Anyone wanting a free card for spending abroad",
+      "take_if": [
+        "You travel abroad or shop on foreign sites"
+      ],
+      "skip_if": [
+        "You want cash, not gold"
+      ],
+      "sources": [
+        {
+          "url": "https://www.bobcard.co.in/credit-card-types/bobcard-uni-goldx",
+          "what": "fees, eligibility, rewards, lounge, forex, catches (data hub row)",
+          "checked_on": "2026-12-02"
+        }
+      ],
+      "variants": [],
+      "secured_by_fd": false,
+      "kitto_link": false,
+      "rewards": {
+        "programme": "uni-coins"
+      },
+      "last_checked": "2026-12-02"
+    },
+    {
+      "id": "sbi-simplysave",
+      "bank": "sbi-card",
+      "name": "SimplySAVE SBI Card",
+      "networks": null,
+      "networks_reason": "Not stated: the data hub has no network column for this card yet (add at next official-page check)",
+      "needs": [
+        "first-card"
+      ],
+      "fees": {
+        "type": "waivable",
+        "joining": {
+          "inr": 499,
+          "gst_extra": true,
+          "bank_says": "₹499 + GST (KFS first-year fee)"
+        },
+        "annual": {
+          "inr": 499,
+          "gst_extra": true,
+          "bank_says": "₹499 + GST"
+        },
+        "waiver": {
+          "spend_inr_year": 100000,
+          "bank_says": "Renewal fee waived on ₹1 lakh+ spend in the previous year"
+        }
+      },
+      "income": {
+        "inr_year": null,
+        "reason": "Not stated on the bank's page (per data hub)",
+        "bank_says": "Not stated"
+      },
+      "credit_history": {
+        "value": "not_stated",
+        "bank_says": "Not stated"
+      },
+      "earn": [
+        {
+          "category": "groceries",
+          "bank_says": "10 pts/₹150 on dining, movies, groceries, dept stores (cap 5,000 pts/month)",
+          "plain": "10 points for every ₹150 on dining, movies, groceries and department stores",
+          "rate": {
+            "points": 10,
+            "per_inr": 150,
+            "cap": {
+              "points": 5000,
+              "per": "month"
+            }
+          },
+          "example": "Spend ₹5,000 on groceries in a month → 330 points, about ₹82 at ₹0.25 each (SBI Card page: 4 Reward Points = Re. 1).",
+          "example_is_kitto_maths": true
+        },
+        {
+          "category": "dining",
+          "bank_says": "10 pts/₹150 on dining, movies, groceries, dept stores (cap 5,000 pts/month)",
+          "plain": "Same 10 points per ₹150 when you eat out",
+          "rate": {
+            "points": 10,
+            "per_inr": 150,
+            "cap": {
+              "points": 5000,
+              "per": "month"
+            }
+          },
+          "example": "Spend ₹2,000 on dining out in a month → 130 points, about ₹32 at ₹0.25 each (SBI Card page: 4 Reward Points = Re. 1).",
+          "example_is_kitto_maths": true
+        },
+        {
+          "category": "other",
+          "bank_says": "1 pt/₹150 elsewhere",
+          "plain": "1 point per ₹150 on everything else",
+          "rate": {
+            "points": 1,
+            "per_inr": 150
+          },
+          "example": "Spend ₹5,000 on everything else in a month → 33 points, about ₹8 at ₹0.25 each (SBI Card page: 4 Reward Points = Re. 1).",
+          "example_is_kitto_maths": true
+        }
+      ],
+      "welcome": "2,000 bonus pts on ₹2,000 spend in 60 days",
+      "excluded": "No points on fuel, rent, govt, gaming, wallet loads",
+      "point_value": {
+        "applies": true,
+        "inr": 0.25,
+        "basis": "SBI Card page: 4 Reward Points = Re. 1",
+        "basis_short": "SBI Card page: 4 Reward Points = Re. 1",
+        "bank_says": "4 Reward Points = Re. 1",
+        "reason": null,
+        "confirmed_by_founder": false
+      },
+      "lounge": {
+        "any": false,
+        "bank_says": "None stated"
+      },
+      "forex": {
+        "pct": 3.5,
+        "gst_extra": true,
+        "bank_says": "3.5% + GST"
+      },
+      "upi_linked": null,
+      "catches": [
+        "1.67% back only on dining, movies, groceries and department stores; 0.17% on everything else.",
+        "No points on fuel, rent, govt, gaming, wallet loads.",
+        "₹99 + taxes every time you redeem; minimum 2,000 points.",
+        "Fuel waiver only on ₹500–3,000 bills, max ₹100/month."
+      ],
+      "variants": [
+        {
+          "id": "advantage-fd",
+          "secured_by_fd": true,
+          "differs": {
+            "eligibility": "Needs an SBI fixed deposit; applied via SBI YONO. Minimum FD and limit-to-FD ratio: Not stated."
+          },
+          "bank_says": "Same as base card per KFS (e.g. SimplySAVE/SimplyCLICK Advantage ₹499)"
+        }
+      ],
+      "verdict": {
+        "value": "worth_it",
+        "draft": true,
+        "line": "10 points per ₹150 at 4 points = ₹1 is 1.67% on groceries and dining. Worth it if that's where your money goes and you cross ₹1 lakh a year."
+      },
+      "who_for": "Grocery and dining spenders who'll cross ₹1 lakh a year",
+      "take_if": [
+        "Groceries and eating out are your biggest spends",
+        "You'll spend ₹1 lakh+ a year (fee waived)"
+      ],
+      "skip_if": [
+        "Most of your spend is 'everything else' (0.17%)",
+        "You want a free card"
+      ],
+      "sources": [
+        {
+          "url": "https://www.sbicard.com/en/personal/credit-cards/shopping/simplysave-sbi-card.page",
+          "what": "fees, eligibility, rewards, lounge, forex, catches (data hub row)",
+          "checked_on": "2026-12-01"
+        },
+        {
+          "url": "https://www.sbicard.com/sbi-card-en/assets/docs/pdf/SimplyClickAdvantage-TnC.pdf",
+          "what": "Advantage (FD-backed) variant",
+          "checked_on": "2026-12-01"
+        },
+        {
+          "url": "https://www.sbicard.com/en/personal/credit-cards/simplysave-sbi-card.html",
+          "what": "4 Reward Points = Re. 1; 10X / 1X earn; 2,000 bonus points worth ₹500",
+          "checked_on": "2026-12-02"
+        },
+        {
+          "url": "https://www.sbicard.com/sbi-card-en/assets/docs/pdf/SIB-SimplySAVE-TnC.pdf",
+          "what": "₹99 + taxes redemption fee; minimum 2,000 points",
+          "checked_on": "2026-12-02"
+        }
+      ],
+      "conflicts": [],
+      "partner": null,
+      "secured_by_fd": false,
+      "kitto_link": false,
+      "rewards": {
+        "programme": "sbi-card-reward-points",
+        "min_redeem_points": 2000,
+        "redemption_fee": "₹99 + taxes per redemption (statement credit or physical product)",
+        "expiry": "valid for a period of 24 months (SimplySAVE Advantage T&C)"
+      },
+      "corrections": [
+        "Point value changed from 'Not stated' to ₹0.25 (SBI Card page)"
+      ],
+      "last_checked": "2026-12-02"
+    },
+    {
+      "id": "sbi-simplyclick",
+      "bank": "sbi-card",
+      "name": "SimplyCLICK SBI Card",
+      "networks": null,
+      "networks_reason": "Not stated: the data hub has no network column for this card yet (add at next official-page check)",
+      "needs": [
+        "first-card"
+      ],
+      "fees": {
+        "type": "waivable",
+        "joining": {
+          "inr": 499,
+          "gst_extra": true,
+          "bank_says": "₹499 + GST (KFS first-year fee)"
+        },
+        "annual": {
+          "inr": 499,
+          "gst_extra": true,
+          "bank_says": "₹499 + GST"
+        },
+        "waiver": {
+          "spend_inr_year": 100000,
+          "bank_says": "Renewal fee waived on ₹1 lakh+ spend in the previous year"
+        }
+      },
+      "income": {
+        "inr_year": null,
+        "reason": "Not stated on the bank's page (per data hub)",
+        "bank_says": "Not stated"
+      },
+      "credit_history": {
+        "value": "not_stated",
+        "bank_says": "Not stated"
+      },
+      "earn": [
+        {
+          "category": "online_shopping",
+          "bank_says": "Earn 10X Reward Points on online spends with exclusive partners: Apollo 24x7, BookMyShow, Cleartrip, Dominos, IGP, Myntra, Netmeds, Swiggy, Yatra, Gyftr, Tata Cliq",
+          "plain": "10 points per ₹100 at SBI Card's listed online partners",
+          "rate": {
+            "points": 10,
+            "per_inr": 100,
+            "cap": {
+              "points": 10000,
+              "per": "month"
+            }
+          },
+          "where": "at a listed partner (e.g. Myntra)",
+          "example": "Spend ₹5,000 at a listed partner (e.g. Myntra) in a month → 500 points, about ₹125 at ₹0.25 each (SBI Card page: 4 Reward Points = Re 1).",
+          "example_is_kitto_maths": true
+        },
+        {
+          "category": "online_shopping",
+          "bank_says": "Earn 5X Reward Points on all other online spends",
+          "plain": "5 points per ₹100 on other online shopping",
+          "rate": {
+            "points": 5,
+            "per_inr": 100,
+            "cap": {
+              "points": 10000,
+              "per": "month"
+            }
+          },
+          "where": "on other online shopping",
+          "example": "Spend ₹5,000 on other online shopping in a month → 250 points, about ₹62 at ₹0.25 each (SBI Card page: 4 Reward Points = Re 1).",
+          "example_is_kitto_maths": true
+        },
+        {
+          "category": "other",
+          "bank_says": "Earn 1 Reward Point per Rs. 100 on all other spends",
+          "plain": "1 point per ₹100 in shops and everything else",
+          "rate": {
+            "points": 1,
+            "per_inr": 100
+          },
+          "example": "Spend ₹5,000 on everything else in a month → 50 points, about ₹12 at ₹0.25 each (SBI Card page: 4 Reward Points = Re 1).",
+          "example_is_kitto_maths": true
+        }
+      ],
+      "welcome": "₹500 Amazon voucher on fee payment",
+      "excluded": "No points on fuel, rent, govt, gaming, wallets. No 5X on utility bills paid on SBI Card app",
+      "point_value": {
+        "applies": true,
+        "inr": 0.25,
+        "basis": "SBI Card page: 4 Reward Points = Re 1",
+        "basis_short": "SBI Card page: 4 Reward Points = Re 1",
+        "bank_says": "4 Reward Points = Re 1",
+        "reason": null,
+        "confirmed_by_founder": false
+      },
+      "lounge": {
+        "any": false,
+        "bank_says": "None stated"
+      },
+      "forex": {
+        "pct": 3.5,
+        "gst_extra": true,
+        "bank_says": "3.5% + GST"
+      },
+      "upi_linked": null,
+      "catches": [
+        "Partner list changes (Swiggy cut 10X→5X from 1 Apr 2025).",
+        "No 5X on utility bills paid on the SBI Card app."
+      ],
+      "conflicts": [
+        {
+          "flag": "⚠",
+          "what": "Swiggy's rate",
+          "bank_says": "Card page lists Swiggy among 10X partners; SBI Card notice: Swiggy revised to 5X w.e.f. 1st APR'25"
+        }
+      ],
+      "variants": [
+        {
+          "id": "advantage-fd",
+          "secured_by_fd": true,
+          "differs": {
+            "eligibility": "Needs an SBI fixed deposit; applied via SBI YONO. Minimum FD and limit-to-FD ratio: Not stated."
+          },
+          "bank_says": "Same as base card per KFS (e.g. SimplySAVE/SimplyCLICK Advantage ₹499)",
+          "extra": "SimplyCLICK Advantage adds a ₹2,000 Cleartrip/Yatra voucher on ₹2 lakh yearly online spend"
+        }
+      ],
+      "verdict": {
+        "value": "worth_it",
+        "draft": true,
+        "line": "2.5% at SBI Card's online partners and 1.25% on other online spends. The ₹500 Amazon voucher covers the fee."
+      },
+      "who_for": "Online shoppers who'll cross ₹1 lakh a year",
+      "take_if": [
+        "Most of your spend is online",
+        "You shop at its partners (Myntra, BookMyShow, Cleartrip…)"
+      ],
+      "skip_if": [
+        "You mostly pay in shops (0.25%)"
+      ],
+      "sources": [
+        {
+          "url": "https://www.sbicard.com/eapply/campaign.page?path=personal%2Fcredit-cards%2Fshopping%2Fsimplyclick-sbi-card.dcr&GEMID1=c&GEMID2=d&CHN=901",
+          "what": "fees, eligibility, rewards, lounge, forex, catches (data hub row)",
+          "checked_on": "2026-12-01"
+        },
+        {
+          "url": "https://www.sbicard.com/sbi-card-en/assets/docs/pdf/SimplyClickAdvantage-TnC.pdf",
+          "what": "Advantage (FD-backed) variant",
+          "checked_on": "2026-12-01"
+        },
+        {
+          "url": "https://www.sbicard.com/en/personal/credit-cards/simplyclick-sbi-card.html",
+          "what": "10X/5X/1X earn; 4 Reward Points = Re 1; partner list",
+          "checked_on": "2026-12-02"
+        },
+        {
+          "url": "https://www.sbicard.com/en/customer-notices.page",
+          "what": "Swiggy 10X → 5X from 1 Apr 2025",
+          "checked_on": "2026-12-02"
+        }
+      ],
+      "partner": null,
+      "secured_by_fd": false,
+      "kitto_link": false,
+      "rewards": {
+        "programme": "sbi-card-reward-points",
+        "redemption_fee": "₹99 + taxes per redemption (SBI Card T&C)",
+        "expiry": "24 months (SBI Card T&C)"
+      },
+      "corrections": [
+        "Base rate filled (1 pt/₹100); point value from current page, not 2021 booklet"
+      ],
+      "last_checked": "2026-12-02"
+    },
+    {
+      "id": "hdfc-moneyback-plus",
+      "bank": "hdfc",
+      "name": "HDFC MoneyBack+ Credit Card",
+      "networks": null,
+      "networks_reason": "Not stated: the data hub has no network column for this card yet (add at next official-page check)",
+      "needs": [
+        "first-card"
+      ],
+      "fees": {
+        "type": "waivable",
+        "joining": {
+          "inr": 500,
+          "gst_extra": true,
+          "bank_says": "₹500 + GST"
+        },
+        "annual": {
+          "inr": 500,
+          "gst_extra": true,
+          "bank_says": "₹500 + GST"
+        },
+        "waiver": {
+          "spend_inr_year": 50000,
+          "bank_says": "Renewal fee waived on ₹50,000 spend in the year"
+        }
+      },
+      "income": {
+        "inr_year": 240000,
+        "bank_says": "Salaried 21–60, net income above ₹20,000/month; self-employed ITR above ₹6 lakh"
+      },
+      "credit_history": {
+        "value": "not_stated",
+        "bank_says": "Not stated"
+      },
+      "earn": [
+        {
+          "category": "online_shopping",
+          "bank_says": "10X CashPoints(Upto 2.5% Valueback) on Amazon, Flipkart, Swiggy, Reliance Smart SuperStore & BigBasket (up to 2,500 CashPoints a calendar month)",
+          "plain": "10 times the points at Amazon, Flipkart, Swiggy, BigBasket and Reliance Smart",
+          "rate": {
+            "points": 20,
+            "per_inr": 200,
+            "cap": {
+              "points": 2500,
+              "per": "month"
+            },
+            "unit": "CashPoints"
+          },
+          "kitto_reading": "10X of 2 pts/₹200 read as 20 pts/₹200 (matches the bank's 'up to 2.5%' at ₹0.25 a point)",
+          "where": "at Amazon/Flipkart/Swiggy/BigBasket/Reliance Smart",
+          "example": "Spend ₹5,000 at Amazon/Flipkart/Swiggy/BigBasket/Reliance Smart in a month → 500 CashPoints, about ₹125 at ₹0.25 each (HDFC T&C: 1 CashPoint = upto ₹0.25 against statement).",
+          "example_is_kitto_maths": true
+        },
+        {
+          "category": "other",
+          "bank_says": "2 CashPoints per ₹200 spent on other spends",
+          "plain": "2 points per ₹200 on everything else",
+          "rate": {
+            "points": 2,
+            "per_inr": 200,
+            "unit": "CashPoints"
+          },
+          "example": "Spend ₹5,000 on everything else in a month → 50 CashPoints, about ₹12 at ₹0.25 each (HDFC T&C: 1 CashPoint = upto ₹0.25 against statement).",
+          "example_is_kitto_maths": true
+        }
+      ],
+      "welcome": "₹500 voucher per ₹50k quarter",
+      "excluded": "Not stated in data hub row",
+      "point_value": {
+        "applies": true,
+        "inr": 0.25,
+        "basis": "HDFC T&C: 1 CashPoint = upto ₹0.25 against statement",
+        "basis_short": "HDFC T&C: 1 CashPoint = upto ₹0.25 against statement",
+        "bank_says": "1 CashPoint = upto ₹0.25",
+        "reason": null,
+        "confirmed_by_founder": false
+      },
+      "lounge": {
+        "any": false,
+        "bank_says": "None stated"
+      },
+      "forex": {
+        "pct": 3.5,
+        "bank_says": "3.5% (HDFC comparison page, v.hdfcbank.com; older page)"
+      },
+      "upi_linked": null,
+      "catches": [
+        "Outside the 5 partner brands, about 0.25% back.",
+        "Partner bonus capped at 2,500 CashPoints a month.",
+        "CashPoints expire in 2 years."
+      ],
+      "conflicts": [
+        {
+          "flag": "⚠",
+          "what": "Base earn rate",
+          "bank_says": "Current HDFC page: 2 CashPoints per ₹200; older v.hdfcbank page: 2 per ₹150"
+        },
+        {
+          "flag": "⚠",
+          "what": "Forex markup from an older HDFC page",
+          "bank_says": "HDFC comparison page, v.hdfcbank.com; older page"
+        }
+      ],
+      "verdict": {
+        "value": "skip_it",
+        "draft": true,
+        "line": "2.5% at 5 partner brands, about 0.25% everywhere else. Free cards beat that outside those brands."
+      },
+      "who_for": "Heavy Amazon/Flipkart/Swiggy/BigBasket users who'll spend ₹50k a year",
+      "take_if": [
+        "Most of your spend is at the 5 partner brands"
+      ],
+      "skip_if": [
+        "You spend across many shops"
+      ],
+      "sources": [
+        {
+          "url": "https://www.hdfc.bank.in/credit-cards/moneyback-plus-credit-card",
+          "what": "fees, eligibility, rewards, lounge, forex, catches (data hub row)",
+          "checked_on": "2026-12-01"
+        },
+        {
+          "url": "https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/personal-banking/discover-products/cards/credit-cards/moneyback-plus-credit-card/pdf/MBPlus-TnCs.pdf",
+          "what": "CashPoint value upto ₹0.25; 10X cap 2,500/month",
+          "checked_on": "2026-12-02"
+        },
+        {
+          "url": "https://www.hdfcbank.com/personal/pay/cards/credit-cards/moneyback-plus",
+          "what": "2 CashPoints per ₹200; ₹500-equivalent minimum",
+          "checked_on": "2026-12-02"
+        }
+      ],
+      "variants": [],
+      "partner": null,
+      "secured_by_fd": false,
+      "kitto_link": false,
+      "rewards": {
+        "programme": "hdfc-cashpoints",
+        "min_redeem": "A minimum balance of Rs. 500 equivalent CashPoints is required for redemption against the statement",
+        "expiry": "2 years"
+      },
+      "corrections": [
+        "Point value ₹0.20 → up to ₹0.25 (HDFC T&C); base rate per ₹200"
+      ],
+      "last_checked": "2026-12-02"
+    },
+    {
+      "id": "kotak-811-dreamdifferent",
+      "bank": "kotak",
+      "name": "Kotak 811 #DreamDifferent Credit Card (FD-backed)",
+      "networks": null,
+      "networks_reason": "Not stated: the data hub has no network column for this card yet (add at next official-page check)",
+      "needs": [
+        "fd-backed",
+        "first-card"
+      ],
+      "secured_by_fd": true,
+      "fees": {
+        "type": "fixed",
+        "joining": {
+          "inr": 250,
+          "gst_extra": null,
+          "bank_says": "₹250.00"
+        },
+        "annual": {
+          "inr": 424,
+          "gst_extra": null,
+          "bank_says": "₹424 from 1 Sep 2026 (was nil)"
+        },
+        "waiver": {
+          "spend_inr_year": null,
+          "bank_says": "None from 1 Sep 2026 (earlier: waived if limit ≥ ₹18,000)"
+        }
+      },
+      "income": {
+        "inr_year": null,
+        "reason": "FD-backed; income rule Not stated",
+        "bank_says": "Needs a Kotak FD (can open while applying); min FD not stated"
+      },
+      "fd": {
+        "min_inr": null,
+        "reason": "Not stated on Kotak's KFS",
+        "bank_says": "min FD not stated"
+      },
+      "credit_history": {
+        "value": "not_stated",
+        "bank_says": "Not stated"
+      },
+      "earn": [
+        {
+          "category": "other",
+          "bank_says": "Rewards not detailed on official page",
+          "plain": "Kotak's page doesn't say what you earn",
+          "rate": null,
+          "example": "Spend ₹5,000 on everything else in a month → Not stated (the bank's page doesn't give a rate for this).",
+          "example_is_kitto_maths": true
+        }
+      ],
+      "excluded": "Not stated",
+      "point_value": {
+        "applies": true,
+        "inr": null,
+        "basis": "",
+        "basis_short": "",
+        "bank_says": "",
+        "reason": "Rewards not detailed on Kotak's official page",
+        "confirmed_by_founder": false
+      },
+      "lounge": {
+        "any": null,
+        "bank_says": "Not stated"
+      },
+      "forex": {
+        "pct": 2,
+        "bank_says": "2%"
+      },
+      "upi_linked": null,
+      "catches": [
+        "Was lifetime free, now ₹424 a year.",
+        "45% a year interest if unpaid.",
+        "Cash advance ₹100 each."
+      ],
+      "conflicts": [
+        {
+          "flag": "⚠",
+          "what": "Annual fee",
+          "bank_says": "Card list page still shows ₹0; KFS says ₹424 from 1 Sep 2026"
+        },
+        {
+          "flag": "⚠",
+          "what": "Limit vs FD",
+          "bank_says": "limit up to 90% of FD (meta text says 80%)"
+        }
+      ],
+      "verdict": {
+        "value": "claws_out",
+        "draft": true,
+        "line": "Kotak's list page still says ₹0. The KFS says ₹424 a year. And no stated rewards."
+      },
+      "who_for": "Kotak customers with an FD who need a starter card",
+      "take_if": [
+        "You already hold a Kotak FD and just need a credit history"
+      ],
+      "skip_if": [
+        "You want rewards",
+        "You want a free FD card (IDFC FIRST WOW! is ₹0)"
+      ],
+      "sources": [
+        {
+          "url": "https://www.kotak.bank.in/content/dam/Kotak/files/key-fact-statement/dreamdifferent.pdf",
+          "what": "fees, eligibility, rewards, lounge, forex, catches (data hub row)",
+          "checked_on": "2026-12-01"
+        }
+      ],
+      "variants": [],
+      "partner": null,
+      "kitto_link": false,
+      "rewards": {
+        "programme": null,
+        "reason": "Not rechecked on the bank's site in this pass"
+      },
+      "last_checked": "2026-12-01"
+    },
+    {
+      "id": "canara-rupay-platinum",
+      "bank": "canara",
+      "name": "Canara Bank RuPay Platinum Credit Card",
+      "networks": [
+        "rupay"
+      ],
+      "needs": [
+        "lifetime-free",
+        "upi-credit",
+        "first-card"
+      ],
+      "fees": {
+        "type": "conditional_free",
+        "joining": {
+          "inr": 0,
+          "gst_extra": null,
+          "bank_says": "Nil"
+        },
+        "annual": {
+          "inr": 0,
+          "gst_extra": null,
+          "bank_says": "Nil"
+        },
+        "waiver": {
+          "spend_inr_year": null,
+          "bank_says": "Not needed; ₹200 inactivity fee if yearly spend under ₹50,000"
+        }
+      },
+      "inactivity_fee": {
+        "inr": 200,
+        "if_spend_below_inr_year": 50000,
+        "bank_says": "₹200 inactivity fee if yearly spend under ₹50,000"
+      },
+      "income": {
+        "inr_year": 300000,
+        "bank_says": "Income ₹3 lakh; limit from ₹50,000"
+      },
+      "credit_history": {
+        "value": "not_stated",
+        "bank_says": "Not stated"
+      },
+      "earn": [
+        {
+          "category": "other",
+          "bank_says": "2 Points per every ₹. 100/- spent on POS/ E-Commerce",
+          "plain": "2 points for every ₹100",
+          "rate": {
+            "points": 2,
+            "per_inr": 100
+          },
+          "example": "Spend ₹5,000 on everything else in a month → 100 points. What they are worth in ₹: Not stated (Canara's page for this card doesn't state a point value).",
+          "example_is_kitto_maths": true
+        }
+      ],
+      "excluded": "Not stated in data hub row",
+      "point_value": {
+        "applies": true,
+        "inr": null,
+        "basis": "",
+        "basis_short": "",
+        "bank_says": "",
+        "reason": "Canara's page for this card doesn't state a point value",
+        "confirmed_by_founder": false
+      },
+      "lounge": {
+        "any": true,
+        "spend_gated": false,
+        "bank_says": "2 domestic a quarter (max 4 a year)"
+      },
+      "forex": {
+        "pct": 3,
+        "up_to": true,
+        "bank_says": "Up to 3%"
+      },
+      "upi_linked": true,
+      "upi_basis": "Data hub: fits need 'UPI on credit'. Canara's card page doesn't say whether UPI spends earn points",
+      "catches": [
+        "₹200 fee if you spend under ₹50,000 a year.",
+        "30% a year interest."
+      ],
+      "verdict": {
+        "value": "worth_it",
+        "draft": true,
+        "line": "No fee and lounge access, if you'll spend ₹50,000 a year. Point value unknown."
+      },
+      "who_for": "Canara customers who want UPI on credit and lounges",
+      "take_if": [
+        "You'll spend ₹50,000+ a year",
+        "You want domestic lounges"
+      ],
+      "skip_if": [
+        "You'll barely use it (₹200 fee)"
+      ],
+      "sources": [
+        {
+          "url": "https://www.canarabank.bank.in/rupay-platinum-credit-card",
+          "what": "fees, eligibility, rewards, lounge, forex, catches (data hub row)",
+          "checked_on": "2026-12-02"
+        },
+        {
+          "url": "https://www.canarabank.bank.in/rupay-platinum-credit-card",
+          "what": "earn rate; redemption via canararewardz.com; point value not on page",
+          "checked_on": "2026-12-02"
+        }
+      ],
+      "variants": [],
+      "conflicts": [],
+      "partner": null,
+      "secured_by_fd": false,
+      "kitto_link": false,
+      "rewards": {
+        "programme": "canara-rewards"
+      },
+      "last_checked": "2026-12-02"
+    },
+    {
+      "id": "pnb-rupay-platinum",
+      "bank": "pnb",
+      "name": "PNB RuPay Platinum Credit Card",
+      "networks": [
+        "rupay"
+      ],
+      "needs": [
+        "first-card",
+        "upi-credit"
+      ],
+      "fees": {
+        "type": "waivable",
+        "joining": {
+          "inr": 0,
+          "gst_extra": null,
+          "bank_says": "Nil"
+        },
+        "annual": {
+          "inr": 500,
+          "gst_extra": null,
+          "bank_says": "₹500.00"
+        },
+        "waiver": {
+          "spend_inr_year": null,
+          "bank_says": "Waived if used at least once every quarter of the previous year"
+        }
+      },
+      "income": {
+        "inr_year": 250000,
+        "bank_says": "Income ₹2.5 lakh"
+      },
+      "credit_history": {
+        "value": "not_stated",
+        "bank_says": "Not stated"
+      },
+      "earn": [
+        {
+          "category": "other",
+          "bank_says": "1 pt/₹100 (1 pt = ₹0.25, about 0.25%). Works on UPI",
+          "plain": "1 point for every ₹100, including UPI",
+          "rate": {
+            "points": 1,
+            "per_inr": 100
+          },
+          "example": "Spend ₹5,000 on everything else in a month → 50 points, about ₹12 at ₹0.25 each (PNB card page: 1 pt = ₹0.25).",
+          "example_is_kitto_maths": true
+        }
+      ],
+      "welcome": "300 bonus pts on first use",
+      "excluded": "Not stated in data hub row",
+      "point_value": {
+        "applies": true,
+        "inr": 0.25,
+        "basis": "PNB card page: 1 pt = ₹0.25",
+        "basis_short": "PNB card page: 1 pt = ₹0.25",
+        "bank_says": "1 pt = ₹0.25",
+        "reason": null,
+        "confirmed_by_founder": false
+      },
+      "lounge": {
+        "any": true,
+        "spend_gated": false,
+        "bank_says": "2 domestic a quarter, 2 international a year"
+      },
+      "forex": {
+        "pct": 3.5,
+        "bank_says": "3.50%"
+      },
+      "upi_linked": true,
+      "upi_basis": "Data hub: 'Works on UPI'",
+      "catches": [
+        "Interest 2.95% a month (35.89% a year).",
+        "Late fee up to ₹750.",
+        "Cash withdrawal 2%.",
+        "Need 1,000 points to redeem."
+      ],
+      "verdict": {
+        "value": "worth_it",
+        "draft": true,
+        "line": "Tiny rewards, but lounges and a fee you dodge by using it once a quarter."
+      },
+      "who_for": "₹3 LPA earners who want lounges and UPI on credit",
+      "take_if": [
+        "You'll use it at least once every quarter",
+        "You want lounge access"
+      ],
+      "skip_if": [
+        "Rewards matter most to you (0.25%)"
+      ],
+      "sources": [
+        {
+          "url": "https://creditcard.pnb.bank.in/types5.html",
+          "what": "fees, eligibility, rewards, lounge, forex, catches (data hub row)",
+          "checked_on": "2026-12-02"
+        },
+        {
+          "url": "https://creditcard.pnb.bank.in/types5.html",
+          "what": "1 pt per ₹100; 1 pt = Rs.0.25; min 1,000; 300 bonus points",
+          "checked_on": "2026-12-02"
+        }
+      ],
+      "variants": [],
+      "conflicts": [],
+      "partner": null,
+      "secured_by_fd": false,
+      "kitto_link": false,
+      "rewards": {
+        "programme": "pnb-rewardz",
+        "min_redeem_points": 1000
+      },
+      "last_checked": "2026-12-02"
+    },
+    {
+      "id": "union-rupay-platinum",
+      "bank": "union",
+      "name": "Union Bank RuPay Platinum Credit Card",
+      "networks": [
+        "rupay"
+      ],
+      "needs": [
+        "first-card",
+        "upi-credit"
+      ],
+      "fees": {
+        "type": "waivable",
+        "joining": {
+          "inr": 0,
+          "gst_extra": null,
+          "bank_says": "Nil"
+        },
+        "annual": {
+          "inr": 350,
+          "gst_extra": null,
+          "bank_says": "₹350 (add-on ₹250)"
+        },
+        "waiver": {
+          "spend_inr_year": 30000,
+          "bank_says": "Waived on ₹30,000 spend in 12 months"
+        }
+      },
+      "income": {
+        "inr_year": 250000,
+        "bank_says": "Net income ₹2.5 lakh; salaried 18–65; credit score 700+ (650+ govt)"
+      },
+      "credit_history": {
+        "value": "established",
+        "bank_says": "credit score 700+ (650+ govt)"
+      },
+      "earn": [
+        {
+          "category": "other",
+          "bank_says": "2 pts/₹100; 1 pt = ₹0.25 (about 0.5%). Redeem on Union Rewardz app",
+          "plain": "2 points for every ₹100",
+          "rate": {
+            "points": 2,
+            "per_inr": 100
+          },
+          "example": "Spend ₹5,000 on everything else in a month → 100 points, about ₹25 at ₹0.25 each (Union Bank card page: 1 pt = ₹0.25).",
+          "example_is_kitto_maths": true
+        }
+      ],
+      "excluded": "Not stated in data hub row",
+      "point_value": {
+        "applies": true,
+        "inr": 0.25,
+        "basis": "Union Bank card page: 1 pt = ₹0.25",
+        "basis_short": "Union Bank card page: 1 pt = ₹0.25",
+        "bank_says": "1 pt = ₹0.25",
+        "reason": null,
+        "confirmed_by_founder": false
+      },
+      "lounge": {
+        "any": true,
+        "bank_says": "Mentioned; count Not stated"
+      },
+      "forex": {
+        "pct": 3,
+        "bank_says": "3%"
+      },
+      "upi_linked": true,
+      "upi_basis": "Data hub: fits need 'UPI on credit'",
+      "catches": [
+        "Interest 3% a month (36% a year).",
+        "Late fee ₹200–₹500.",
+        "Cash withdrawal 3% (min ₹500).",
+        "Fuel waiver max ₹100 a cycle."
+      ],
+      "verdict": {
+        "value": "worth_it",
+        "draft": true,
+        "line": "0.5% back and an easy ₹30,000 waiver. Needs a 700+ credit score."
+      },
+      "who_for": "Salaried people with a credit score who want a cheap RuPay card",
+      "take_if": [
+        "You'll spend ₹30,000 a year",
+        "You already have a 700+ score"
+      ],
+      "skip_if": [
+        "You have no credit history yet"
+      ],
+      "sources": [
+        {
+          "url": "https://www.unionbankofindia.bank.in/en/Details/rupay-platinum-credit-card",
+          "what": "fees, eligibility, rewards, lounge, forex, catches (data hub row)",
+          "checked_on": "2026-12-02"
+        },
+        {
+          "url": "https://www.unionbankofindia.bank.in/en/Details/rupay-platinum-credit-card",
+          "what": "2 points per ₹100; 1 point = ₹0.25; Union Rewardz app",
+          "checked_on": "2026-12-02"
+        }
+      ],
+      "variants": [],
+      "conflicts": [],
+      "partner": null,
+      "secured_by_fd": false,
+      "kitto_link": false,
+      "rewards": {
+        "programme": "union-rewardz"
+      },
+      "last_checked": "2026-12-02"
+    },
+    {
+      "id": "sbi-cashback",
+      "bank": "sbi-card",
+      "name": "CASHBACK SBI Card",
+      "networks": null,
+      "networks_reason": "Not stated: the data hub has no network column for this card yet (add at next official-page check)",
+      "needs": [
+        "cashback"
+      ],
+      "fees": {
+        "type": "waivable",
+        "joining": {
+          "inr": 999,
+          "gst_extra": true,
+          "bank_says": "₹999 + GST (KFS first-year fee)"
+        },
+        "annual": {
+          "inr": 999,
+          "gst_extra": true,
+          "bank_says": "₹999 + GST"
+        },
+        "waiver": {
+          "spend_inr_year": 200000,
+          "bank_says": "Renewal fee waived on ₹2 lakh+ spend in the previous year"
+        }
+      },
+      "income": {
+        "inr_year": null,
+        "reason": "Not stated on the bank's page (per data hub)",
+        "bank_says": "Not stated"
+      },
+      "credit_history": {
+        "value": "not_stated",
+        "bank_says": "Not stated"
+      },
+      "earn": [
+        {
+          "category": "online_shopping",
+          "bank_says": "5% cashback online ... Caps: ₹2,000 online + ₹2,000 offline = ₹4,000 per statement",
+          "plain": "5% back on online spends, up to ₹2,000 a statement",
+          "rate": {
+            "pct": 5,
+            "cap": {
+              "inr": 2000,
+              "per": "statement"
+            }
+          },
+          "example": "Spend ₹5,000 on online shopping in a month → ₹250 back.",
+          "example_is_kitto_maths": true
+        },
+        {
+          "category": "other",
+          "bank_says": "1% offline",
+          "plain": "1% back in shops, up to ₹2,000 a statement",
+          "rate": {
+            "pct": 1,
+            "cap": {
+              "inr": 2000,
+              "per": "statement"
+            }
+          },
+          "example": "Spend ₹5,000 on everything else in a month → ₹50 back.",
+          "example_is_kitto_maths": true
+        }
+      ],
+      "excluded": "No cashback on fuel, rent, utilities, insurance, wallets, education, jewellery, railways, tolls, govt, gaming, EMIs, or spends under ₹100",
+      "point_value": {
+        "applies": false,
+        "basis": "Cashback, credited ~2 working days after statement"
+      },
+      "lounge": {
+        "any": false,
+        "bank_says": "None (domestic lounge discontinued from 1 May 2023)"
+      },
+      "forex": {
+        "pct": 3.5,
+        "gst_extra": true,
+        "bank_says": "3.5% + GST"
+      },
+      "upi_linked": null,
+      "catches": [
+        "Long list of spends with no cashback (fuel, rent, utilities, insurance, wallets and more).",
+        "Caps tightened 1 Apr 2026."
+      ],
+      "verdict": {
+        "value": "worth_it",
+        "draft": true,
+        "line": "Plain 5% online, paid as real cashback. Worth the fee if you spend about ₹2,000+ a month online."
+      },
+      "who_for": "Online shoppers spending across many sites",
+      "take_if": [
+        "You shop online on many different sites"
+      ],
+      "skip_if": [
+        "You mostly pay bills, rent or fuel"
+      ],
+      "sources": [
+        {
+          "url": "https://www.sbicard.com/en/personal/credit-cards/rewards/cashback-sbi-card.page",
+          "what": "fees, eligibility, rewards, lounge, forex, catches (data hub row)",
+          "checked_on": "2026-12-01"
+        }
+      ],
+      "variants": [],
+      "conflicts": [],
+      "partner": null,
+      "secured_by_fd": false,
+      "kitto_link": false,
+      "rewards": {
+        "programme": "direct-cashback"
+      },
+      "last_checked": "2026-12-01"
+    },
+    {
+      "id": "axis-ace",
+      "bank": "axis",
+      "name": "Axis Bank ACE Credit Card",
+      "partner": null,
+      "networks": null,
+      "networks_reason": "Not stated: the data hub has no network column for this card yet (add at next official-page check)",
+      "needs": [
+        "cashback"
+      ],
+      "fees": {
+        "type": "waivable",
+        "joining": {
+          "inr": 499,
+          "gst_extra": null,
+          "bank_says": "₹499 (waived on ₹10,000 spend in 45 days)"
+        },
+        "annual": {
+          "inr": 499,
+          "gst_extra": null,
+          "bank_says": "₹499.00"
+        },
+        "waiver": {
+          "spend_inr_year": 200000,
+          "bank_says": "Spend ₹2 lakh in a year (excl. rent, wallet)"
+        }
+      },
+      "income": {
+        "inr_year": null,
+        "reason": "Not stated on the bank's page (per data hub)",
+        "bank_says": "Not stated"
+      },
+      "credit_history": {
+        "value": "not_stated",
+        "bank_says": "Not stated"
+      },
+      "earn": [
+        {
+          "category": "bills",
+          "bank_says": "5% on bills and recharges via Google Pay",
+          "plain": "5% back on bills and recharges paid through Google Pay",
+          "rate": {
+            "pct": 5
+          },
+          "where": "on bills via Google Pay",
+          "example": "Spend ₹3,000 on bills via Google Pay in a month → ₹150 back.",
+          "example_is_kitto_maths": true
+        },
+        {
+          "category": "food_delivery",
+          "bank_says": "4% Swiggy, Zomato, Ola",
+          "plain": "4% back on Swiggy, Zomato and Ola",
+          "rate": {
+            "pct": 4
+          },
+          "where": "on Swiggy/Zomato",
+          "example": "Spend ₹3,000 on Swiggy/Zomato in a month → ₹120 back.",
+          "example_is_kitto_maths": true
+        },
+        {
+          "category": "other",
+          "bank_says": "1.5% everything else",
+          "plain": "1.5% back on everything else",
+          "rate": {
+            "pct": 1.5
+          },
+          "example": "Spend ₹5,000 on everything else in a month → ₹75 back.",
+          "example_is_kitto_maths": true
+        }
+      ],
+      "caps_note": "Caps: Not stated in data hub row (recheck)",
+      "excluded": "No cashback on fuel",
+      "point_value": {
+        "applies": false,
+        "basis": "Cashback stated as %"
+      },
+      "lounge": {
+        "any": true,
+        "spend_gated": true,
+        "bank_says": "4 domestic visits/year if ₹50,000 spent in prior 3 months"
+      },
+      "forex": {
+        "pct": 3.5,
+        "bank_says": "3.50%"
+      },
+      "upi_linked": null,
+      "catches": [
+        "No cashback on fuel.",
+        "1% fee on utilities above ₹25,000 a cycle, rent, and wallet loads above ₹10,000."
+      ],
+      "verdict": {
+        "value": "worth_it",
+        "draft": true,
+        "line": "1.5% on everything is rare. Spend ₹10,000 in 45 days and year one is free."
+      },
+      "who_for": "Anyone wanting one simple cashback card",
+      "take_if": [
+        "You pay bills via Google Pay",
+        "You order on Swiggy/Zomato"
+      ],
+      "skip_if": [
+        "You'll spend under ₹2 lakh a year and mind ₹499"
+      ],
+      "sources": [
+        {
+          "url": "https://www.axis.bank.in/cards/credit-card/axis-bank-ace-credit-card",
+          "what": "fees, eligibility, rewards, lounge, forex, catches (data hub row)",
+          "checked_on": "2026-12-01"
+        }
+      ],
+      "variants": [],
+      "conflicts": [],
+      "secured_by_fd": false,
+      "kitto_link": false,
+      "rewards": {
+        "programme": "direct-cashback"
+      },
+      "last_checked": "2026-12-01"
+    },
+    {
+      "id": "flipkart-axis",
+      "bank": "axis",
+      "name": "Flipkart Axis Bank Credit Card",
+      "partner": "flipkart",
+      "networks": null,
+      "networks_reason": "Not stated: the data hub has no network column for this card yet (add at next official-page check)",
+      "needs": [
+        "cashback",
+        "first-card"
+      ],
+      "fees": {
+        "type": "waivable",
+        "joining": {
+          "inr": 500,
+          "gst_extra": null,
+          "bank_says": "₹500 (first year free via some channels)"
+        },
+        "annual": {
+          "inr": 500,
+          "gst_extra": null,
+          "bank_says": "₹500.00"
+        },
+        "waiver": {
+          "spend_inr_year": 350000,
+          "bank_says": "Spend ₹3.5 lakh in a year"
+        }
+      },
+      "income": {
+        "inr_year": null,
+        "reason": "Not stated on the bank's page (per data hub)",
+        "bank_says": "Age 18–70, India resident; income Not stated"
+      },
+      "credit_history": {
+        "value": "not_stated",
+        "bank_says": "Not stated"
+      },
+      "earn": [
+        {
+          "category": "online_shopping",
+          "bank_says": "5% Flipkart and Cleartrip (each capped ₹4,000/quarter)",
+          "plain": "5% back on Flipkart and Cleartrip",
+          "rate": {
+            "pct": 5,
+            "cap": {
+              "inr": 4000,
+              "per": "quarter"
+            }
+          },
+          "where": "on Flipkart",
+          "example": "Spend ₹5,000 on Flipkart in a month → ₹250 back.",
+          "example_is_kitto_maths": true
+        },
+        {
+          "category": "online_shopping",
+          "bank_says": "7.5% Myntra (capped ₹4,000/quarter); 4% preferred partners",
+          "plain": "7.5% back on Myntra",
+          "rate": {
+            "pct": 7.5,
+            "cap": {
+              "inr": 4000,
+              "per": "quarter"
+            }
+          },
+          "where": "on Myntra",
+          "example": "Spend ₹5,000 on Myntra in a month → ₹375 back.",
+          "example_is_kitto_maths": true
+        },
+        {
+          "category": "other",
+          "bank_says": "1% elsewhere",
+          "plain": "1% back on everything else",
+          "rate": {
+            "pct": 1
+          },
+          "example": "Spend ₹5,000 on everything else in a month → ₹50 back.",
+          "example_is_kitto_maths": true
+        }
+      ],
+      "excluded": "No cashback on fuel, rent, wallet, utilities, insurance, gold, EMI, gift cards",
+      "point_value": {
+        "applies": false,
+        "basis": "Cashback stated as %"
+      },
+      "lounge": {
+        "any": false,
+        "bank_says": "None (removed)"
+      },
+      "forex": {
+        "pct": 3.5,
+        "bank_says": "3.50%"
+      },
+      "upi_linked": null,
+      "catches": [
+        "Fee waiver needs ₹3.5 lakh a year.",
+        "No cashback on fuel, rent, wallet, utilities, insurance, gold, EMI, gift cards."
+      ],
+      "verdict": {
+        "value": "worth_it",
+        "draft": true,
+        "line": "Great for Flipkart and Myntra shoppers. Expect to pay the ₹500 fee."
+      },
+      "who_for": "Regular Flipkart and Myntra shoppers",
+      "take_if": [
+        "You buy on Flipkart/Myntra every month"
+      ],
+      "skip_if": [
+        "You shop on Amazon more"
+      ],
+      "sources": [
+        {
+          "url": "https://www.axis.bank.in/docs/default-source/default-document-library/cashback-tncs---final.pdf?sfvrsn=b55a0e1a_5",
+          "what": "fees, eligibility, rewards, lounge, forex, catches (data hub row)",
+          "checked_on": "2026-12-01"
+        }
+      ],
+      "variants": [],
+      "conflicts": [],
+      "secured_by_fd": false,
+      "kitto_link": false,
+      "rewards": {
+        "programme": "direct-cashback"
+      },
+      "last_checked": "2026-12-01"
+    },
+    {
+      "id": "airtel-axis",
+      "bank": "axis",
+      "name": "Airtel Axis Bank Credit Card",
+      "partner": "airtel",
+      "networks": null,
+      "networks_reason": "Not stated: the data hub has no network column for this card yet (add at next official-page check)",
+      "needs": [
+        "cashback"
+      ],
+      "fees": {
+        "type": "waivable",
+        "joining": {
+          "inr": 500,
+          "gst_extra": null,
+          "bank_says": "₹500.00"
+        },
+        "annual": {
+          "inr": 500,
+          "gst_extra": null,
+          "bank_says": "₹500.00"
+        },
+        "waiver": {
+          "spend_inr_year": 200000,
+          "bank_says": "Spend ₹2 lakh in a year"
+        }
+      },
+      "income": {
+        "inr_year": null,
+        "reason": "Not stated on the bank's page (per data hub)",
+        "bank_says": "Age 18–70, India resident; income Not stated"
+      },
+      "credit_history": {
+        "value": "not_stated",
+        "bank_says": "Not stated"
+      },
+      "earn": [
+        {
+          "category": "bills",
+          "bank_says": "25% on Airtel bills ... Bonus cashback capped at 1–2x your base cashback that month",
+          "plain": "25% back on Airtel bills, but only up to 1–2 times what you earn on your other spends",
+          "rate": {
+            "pct": 25
+          },
+          "example": "Pay a ₹1,000 Airtel bill → up to ₹250 back, BUT only if your other spends earned enough base cashback that month (bonus capped at 1–2x base). Spend nothing else and the bonus shrinks.",
+          "example_is_kitto_maths": true
+        },
+        {
+          "category": "other",
+          "bank_says": "1% elsewhere",
+          "plain": "1% back on everything else",
+          "rate": {
+            "pct": 1
+          },
+          "example": "Spend ₹5,000 on everything else in a month → ₹50 back.",
+          "example_is_kitto_maths": true
+        }
+      ],
+      "excluded": "1% fee on utilities above ₹25,000/cycle",
+      "point_value": {
+        "applies": false,
+        "basis": "Cashback stated as %"
+      },
+      "lounge": {
+        "any": false,
+        "bank_says": "None (ended 12 Apr 2026)"
+      },
+      "forex": {
+        "pct": 3.5,
+        "bank_says": "3.50%"
+      },
+      "upi_linked": null,
+      "catches": [
+        "Since 12 Apr 2026, big cashback only unlocks if you also spend elsewhere.",
+        "1% fee on utilities above ₹25,000 a cycle.",
+        "Lounge ended 12 Apr 2026."
+      ],
+      "verdict": {
+        "value": "claws_out",
+        "draft": true,
+        "line": "The 25% only unlocks if you also spend elsewhere on this card."
+      },
+      "who_for": "Airtel users who'll also use it for daily spends",
+      "take_if": [
+        "You pay big Airtel bills and use this card for other spends too"
+      ],
+      "skip_if": [
+        "You only want it for Airtel bills"
+      ],
+      "sources": [
+        {
+          "url": "https://axis.bank.in/cards/credit-card/airtel-axis-bank-credit-card",
+          "what": "fees, eligibility, rewards, lounge, forex, catches (data hub row)",
+          "checked_on": "2026-12-01"
+        }
+      ],
+      "variants": [],
+      "conflicts": [],
+      "secured_by_fd": false,
+      "kitto_link": false,
+      "rewards": {
+        "programme": "direct-cashback"
+      },
+      "last_checked": "2026-12-01"
+    },
+    {
+      "id": "hdfc-millennia",
+      "bank": "hdfc",
+      "name": "HDFC Millennia Credit Card",
+      "networks": null,
+      "networks_reason": "Not stated: the data hub has no network column for this card yet (add at next official-page check)",
+      "needs": [
+        "cashback"
+      ],
+      "fees": {
+        "type": "waivable",
+        "joining": {
+          "inr": 1000,
+          "gst_extra": true,
+          "bank_says": "₹1,000 + GST"
+        },
+        "annual": {
+          "inr": 1000,
+          "gst_extra": true,
+          "bank_says": "₹1,000 + GST"
+        },
+        "waiver": {
+          "spend_inr_year": 100000,
+          "bank_says": "Renewal fee waived on ₹1 lakh spend in the year"
+        }
+      },
+      "income": {
+        "inr_year": 420000,
+        "bank_says": "Salaried 21–40, net income above ₹35,000/month; self-employed ITR above ₹6 lakh"
+      },
+      "credit_history": {
+        "value": "not_stated",
+        "bank_says": "Not stated"
+      },
+      "earn": [
+        {
+          "category": "online_shopping",
+          "bank_says": "5% cashback on Amazon, Flipkart, Swiggy, Zomato, Uber, Myntra and others; ... max 3,000 points redeemed/month",
+          "plain": "5% back on Amazon, Flipkart, Swiggy, Zomato, Uber, Myntra and more",
+          "rate": {
+            "pct": 5,
+            "paid_as": "CashPoints"
+          },
+          "where": "on Amazon/Flipkart/Swiggy and the listed apps",
+          "example": "Spend ₹5,000 on Amazon/Flipkart/Swiggy and the listed apps in a month → ₹250 back as CashPoints.",
+          "example_is_kitto_maths": true
+        },
+        {
+          "category": "other",
+          "bank_says": "1% elsewhere",
+          "plain": "1% back on everything else",
+          "rate": {
+            "pct": 1,
+            "paid_as": "CashPoints"
+          },
+          "example": "Spend ₹5,000 on everything else in a month → ₹50 back as CashPoints.",
+          "example_is_kitto_maths": true
+        }
+      ],
+      "excluded": "No rewards on wallet loads, EMI, education (from 1 Sep 2024)",
+      "point_value": {
+        "applies": true,
+        "inr": 1.0,
+        "basis": "HDFC Millennia T&C: 1 CashPoint = ₹1 against statement",
+        "basis_short": "HDFC Millennia T&C: 1 CashPoint = ₹1 against statement",
+        "bank_says": "1 CashPoint = ₹1",
+        "reason": null,
+        "confirmed_by_founder": false
+      },
+      "lounge": {
+        "any": true,
+        "spend_gated": true,
+        "bank_says": "1 domestic lounge voucher or ₹1,000 voucher per quarter on ₹1 lakh quarterly spend"
+      },
+      "forex": {
+        "pct": 3.5,
+        "bank_says": "3.5% (HDFC comparison page, v.hdfcbank.com; older page)"
+      },
+      "upi_linked": null,
+      "catches": [
+        "Age cap 40.",
+        "No rewards on wallet loads, EMI, education.",
+        "Only 3,000 points can be redeemed a month."
+      ],
+      "conflicts": [
+        {
+          "flag": "⚠",
+          "what": "Forex markup from an older HDFC page",
+          "bank_says": "HDFC comparison page, v.hdfcbank.com; older page"
+        }
+      ],
+      "verdict": {
+        "value": "worth_it",
+        "draft": true,
+        "line": "5% across the big apps. Needs ₹35,000 a month take-home and age under 40."
+      },
+      "who_for": "Under-40s on ₹5 LPA+ who order and shop on the big apps",
+      "take_if": [
+        "You spend ₹1 lakh+ a year, mostly on the listed apps"
+      ],
+      "skip_if": [
+        "You're over 40",
+        "You earn under ₹35,000 a month"
+      ],
+      "sources": [
+        {
+          "url": "https://hdfc.bank.in/credit-cards/millennia-credit-card",
+          "what": "fees, eligibility, rewards, lounge, forex, catches (data hub row)",
+          "checked_on": "2026-12-01"
+        },
+        {
+          "url": "https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/personal-banking/discover-products/cards/credit-cards/millennia-credit-card/Terms-and-Conditions-Millennia-Credit-Card.pdf",
+          "what": "1 CashPoint = ₹1 against statement; 2-year expiry",
+          "checked_on": "2026-12-02"
+        }
+      ],
+      "variants": [],
+      "partner": null,
+      "secured_by_fd": false,
+      "kitto_link": false,
+      "rewards": {
+        "programme": "hdfc-cashpoints",
+        "min_redeem_points": 500,
+        "monthly_redeem_cap": "3,000 CashPoints a calendar month as cashback",
+        "other_value": "1 CashPoint = ₹0.30 on SmartBuy flights, hotels and catalogue",
+        "expiry": "Unredeemed CashPoints will expire/lapse after 2 years"
+      },
+      "last_checked": "2026-12-02"
+    },
+    {
+      "id": "hdfc-swiggy-ornge",
+      "bank": "hdfc",
+      "name": "Swiggy Ornge HDFC Bank Credit Card",
+      "partner": "swiggy",
+      "networks": null,
+      "networks_reason": "Not stated: the data hub has no network column for this card yet (add at next official-page check)",
+      "needs": [
+        "cashback"
+      ],
+      "fees": {
+        "type": "waivable",
+        "joining": {
+          "inr": 500,
+          "gst_extra": true,
+          "bank_says": "₹500 + GST"
+        },
+        "annual": {
+          "inr": 500,
+          "gst_extra": true,
+          "bank_says": "₹500 + GST"
+        },
+        "waiver": {
+          "spend_inr_year": 150000,
+          "bank_says": "Renewal fee waived on ₹1.5 lakh spend in the year"
+        }
+      },
+      "income": {
+        "inr_year": 240000,
+        "bank_says": "Salaried 21–60, net income above ₹20,000/month; self-employed ITR above ₹6 lakh"
+      },
+      "credit_history": {
+        "value": "not_stated",
+        "bank_says": "Not stated"
+      },
+      "earn": [
+        {
+          "category": "food_delivery",
+          "bank_says": "5% on Swiggy (food, Instamart, Dineout) and select online merchants (min ₹249 txn)",
+          "plain": "5% back on Swiggy food, Instamart and Dineout (orders of ₹249+)",
+          "rate": {
+            "pct": 5
+          },
+          "where": "on Swiggy (₹249+ orders)",
+          "example": "Spend ₹3,000 on Swiggy (₹249+ orders) in a month → ₹150 back.",
+          "example_is_kitto_maths": true
+        },
+        {
+          "category": "other",
+          "bank_says": "1% elsewhere",
+          "plain": "1% back on everything else",
+          "rate": {
+            "pct": 1
+          },
+          "example": "Spend ₹5,000 on everything else in a month → ₹50 back.",
+          "example_is_kitto_maths": true
+        }
+      ],
+      "caps_note": "Caps not stated on page",
+      "welcome": "12 months free Swiggy One",
+      "excluded": "Not stated in data hub row",
+      "point_value": {
+        "applies": false,
+        "basis": "Rewards stated as %"
+      },
+      "lounge": {
+        "any": false,
+        "bank_says": "None stated"
+      },
+      "forex": {
+        "pct": null,
+        "bank_says": "Not stated"
+      },
+      "upi_linked": null,
+      "catches": [
+        "Swiggy rate is 5%, half the old Swiggy HDFC card's 10%.",
+        "Caps not stated on HDFC's page."
+      ],
+      "verdict": {
+        "value": "not_reviewed",
+        "draft": true,
+        "line": "HDFC's page leaves out the caps. Can't put a ₹ figure on it yet."
+      },
+      "who_for": "Heavy Swiggy and Instamart users",
+      "take_if": [
+        "You order on Swiggy/Instamart weekly"
+      ],
+      "skip_if": [
+        "You use Zomato or Blinkit more"
+      ],
+      "sources": [
+        {
+          "url": "https://www.hdfc.bank.in/credit-cards/swiggy-ornge-hdfc-bank-credit-card",
+          "what": "fees, eligibility, rewards, lounge, forex, catches (data hub row)",
+          "checked_on": "2026-12-01"
+        }
+      ],
+      "variants": [],
+      "conflicts": [],
+      "secured_by_fd": false,
+      "kitto_link": false,
+      "rewards": {
+        "programme": "direct-cashback"
+      },
+      "last_checked": "2026-12-01"
+    },
+    {
+      "id": "kotak-cashback-plus",
+      "bank": "kotak",
+      "name": "Kotak Cashback+ Credit Card",
+      "networks": null,
+      "networks_reason": "Not stated: the data hub has no network column for this card yet (add at next official-page check)",
+      "needs": [
+        "cashback",
+        "fuel"
+      ],
+      "fees": {
+        "type": "waivable",
+        "joining": {
+          "inr": 750,
+          "gst_extra": null,
+          "bank_says": "₹750.00"
+        },
+        "annual": {
+          "inr": 750,
+          "gst_extra": null,
+          "bank_says": "₹750 + GST"
+        },
+        "waiver": {
+          "spend_inr_year": 200000,
+          "bank_says": "Annual fee waived on ₹2 lakh retail spend/yr"
+        }
+      },
+      "income": {
+        "inr_year": null,
+        "reason": "Not stated on the bank's page (per data hub)",
+        "bank_says": "Not stated"
+      },
+      "credit_history": {
+        "value": "not_stated",
+        "bank_says": "Not stated"
+      },
+      "earn": [
+        {
+          "category": "food_delivery",
+          "bank_says": "5% on online groceries & food deliveries",
+          "plain": "5% back on online groceries and food delivery",
+          "rate": {
+            "pct": 5,
+            "cap": {
+              "inr": 750,
+              "per": "cycle (shared with all 5%/3% spends)"
+            }
+          },
+          "example": "Spend ₹3,000 on food delivery in a month → ₹150 back.",
+          "example_is_kitto_maths": true
+        },
+        {
+          "category": "groceries",
+          "bank_says": "5% on online groceries & food deliveries",
+          "plain": "5% back on online grocery orders",
+          "rate": {
+            "pct": 5,
+            "cap": {
+              "inr": 750,
+              "per": "cycle (shared)"
+            }
+          },
+          "where": "on online groceries",
+          "example": "Spend ₹5,000 on online groceries in a month → ₹250 back.",
+          "example_is_kitto_maths": true
+        },
+        {
+          "category": "fuel",
+          "bank_says": "3% on fuel spends across fuel stations",
+          "plain": "3% back on fuel",
+          "rate": {
+            "pct": 3,
+            "cap": {
+              "inr": 750,
+              "per": "cycle (shared)"
+            }
+          },
+          "example": "Spend ₹3,000 on fuel in a month → ₹90 back.",
+          "example_is_kitto_maths": true
+        },
+        {
+          "category": "other",
+          "bank_says": "0.5% unlimited cashback on other eligible spends",
+          "plain": "0.5% back on everything else, no cap",
+          "rate": {
+            "pct": 0.5
+          },
+          "example": "Spend ₹5,000 on everything else in a month → ₹25 back.",
+          "example_is_kitto_maths": true
+        }
+      ],
+      "excluded": "1% fee on rent, utility >₹35k, wallet >₹10k",
+      "point_value": {
+        "applies": true,
+        "inr": 1.0,
+        "basis": "Kotak card page: 1 reward point is equivalent to ₹1",
+        "basis_short": "Kotak card page: 1 reward point is equivalent to ₹1",
+        "bank_says": "1 reward point is equivalent to ₹1",
+        "reason": null,
+        "confirmed_by_founder": false
+      },
+      "lounge": {
+        "any": null,
+        "bank_says": "Not stated"
+      },
+      "forex": {
+        "pct": 3.5,
+        "bank_says": "3.50%"
+      },
+      "upi_linked": null,
+      "catches": [
+        "No cash advance.",
+        "1% fee on rent, utility above ₹35,000, wallet above ₹10,000.",
+        "Minimum 500 points to redeem from 1 Dec 2026."
+      ],
+      "conflicts": [
+        {
+          "flag": "⚠",
+          "what": "Cap and point value on Kotak's own blog",
+          "bank_says": "Card page and T&C: 750 points/cycle, 1 point = ₹1. Kotak blog: 'capped at a combined total of ₹500' and cashback 'at 20 paise per point'"
+        }
+      ],
+      "verdict": {
+        "value": "worth_it",
+        "draft": true,
+        "line": "5% on food delivery and online groceries, 3% on fuel, up to ₹750 a cycle. Fee waived at ₹2 lakh a year."
+      },
+      "who_for": "Food delivery and fuel spenders",
+      "take_if": [
+        "You order food and groceries online every week",
+        "You'll spend ₹2 lakh a year"
+      ],
+      "skip_if": [
+        "Most of your spend is 'everything else' (0.5%)"
+      ],
+      "sources": [
+        {
+          "url": "https://www.kotak.bank.in/content/dam/Kotak/files/key-fact-statement/Key-fact-statement-kfs-cashback-credit-card.pdf",
+          "what": "fees, eligibility, rewards, lounge, forex, catches (data hub row)",
+          "checked_on": "2026-12-01"
+        },
+        {
+          "url": "https://www.kotak.bank.in/en/personal-banking/cards/credit-cards/kotak-cashback-plus-credit-card/features.html",
+          "what": "1 point = ₹1; 750 points/cycle cap; 500 minimum; 1-year expiry",
+          "checked_on": "2026-12-02"
+        },
+        {
+          "url": "https://images.kotak.bank.in/bank/mailers/2026/files/CB+_Cashback%20Program%20Guide.pdf",
+          "what": "Cashback programme guide: 750 cap shared across 5% and 3% categories",
+          "checked_on": "2026-12-02"
+        }
+      ],
+      "variants": [],
+      "partner": null,
+      "secured_by_fd": false,
+      "kitto_link": false,
+      "rewards": {
+        "programme": "kotak-rewards",
+        "min_redeem_points": 500,
+        "expiry": "Unclaimed cashback will expire in 1 year",
+        "notes": [
+          "Accrued points can only be redeemed as cashback against statement outstanding"
+        ]
+      },
+      "corrections": [
+        "Point value 'Not stated' → ₹1 (Kotak card page); cap is ₹750/cycle"
+      ],
+      "last_checked": "2026-12-02"
+    },
+    {
+      "id": "bobcard-cashback",
+      "bank": "bobcard",
+      "name": "BOBCARD Cashback",
+      "networks": null,
+      "networks_reason": "Not stated: the data hub has no network column for this card yet (add at next official-page check)",
+      "needs": [
+        "cashback"
+      ],
+      "fees": {
+        "type": "fixed",
+        "joining": {
+          "inr": 499,
+          "gst_extra": null,
+          "bank_says": "₹499 a year or ₹49 a month"
+        },
+        "annual": {
+          "inr": 499,
+          "gst_extra": null,
+          "bank_says": "₹499 a year (or ₹49 a month)"
+        },
+        "waiver": {
+          "spend_inr_year": null,
+          "bank_says": "Not stated"
+        }
+      },
+      "income": {
+        "inr_year": null,
+        "reason": "Income rule cut off on bank's page",
+        "bank_says": "Age 25–55; income rule cut off on page (Not stated)"
+      },
+      "credit_history": {
+        "value": "not_stated",
+        "bank_says": "Not stated"
+      },
+      "earn": [
+        {
+          "category": "online_shopping",
+          "bank_says": "5% cashback on domestic online (max ₹1,500 a month) only with 4+ transactions that cycle",
+          "plain": "5% back on online shopping in India, if you make 4+ card payments that month",
+          "rate": {
+            "pct": 5,
+            "cap": {
+              "inr": 1500,
+              "per": "month"
+            }
+          },
+          "example": "Spend ₹5,000 on online shopping in a month → ₹250 back.",
+          "example_is_kitto_maths": true
+        },
+        {
+          "category": "other",
+          "bank_says": "1% elsewhere. Auto-credited",
+          "plain": "1% back on everything else",
+          "rate": {
+            "pct": 1
+          },
+          "example": "Spend ₹5,000 on everything else in a month → ₹50 back.",
+          "example_is_kitto_maths": true
+        }
+      ],
+      "excluded": "No cashback under ₹100, fuel, cash, quasi-cash",
+      "point_value": {
+        "applies": false,
+        "basis": "Cashback, auto-credited"
+      },
+      "lounge": {
+        "any": null,
+        "bank_says": "Not stated"
+      },
+      "forex": {
+        "pct": null,
+        "bank_says": "Not stated"
+      },
+      "upi_linked": null,
+      "catches": [
+        "Need 4+ transactions a month for 5%.",
+        "No cashback under ₹100, fuel, cash, quasi-cash.",
+        "Fee plan can be switched only once."
+      ],
+      "variants": [
+        {
+          "id": "monthly-fee",
+          "differs": {
+            "fees": {
+              "monthly_inr": 49
+            }
+          },
+          "bank_says": "₹49 a month (plan can be switched only once)"
+        }
+      ],
+      "verdict": {
+        "value": "worth_it",
+        "draft": true,
+        "line": "Auto-credited 5% online with a high ₹1,500 monthly cap. Make 4 payments a month."
+      },
+      "who_for": "Online shoppers who use their card several times a month",
+      "take_if": [
+        "You make 4+ card payments a month"
+      ],
+      "skip_if": [
+        "You use a card once or twice a month"
+      ],
+      "sources": [
+        {
+          "url": "https://www.bobcard.co.in/view-cards/bobcard-cashback",
+          "what": "fees, eligibility, rewards, lounge, forex, catches (data hub row)",
+          "checked_on": "2026-12-02"
+        }
+      ],
+      "conflicts": [],
+      "partner": null,
+      "secured_by_fd": false,
+      "kitto_link": false,
+      "rewards": {
+        "programme": "direct-cashback"
+      },
+      "last_checked": "2026-12-02"
+    },
+    {
+      "id": "idfc-hello-cashback",
+      "bank": "idfc-first",
+      "name": "IDFC FIRST Hello Cashback Credit Card (FD-backed)",
+      "networks": null,
+      "networks_reason": "Not stated: the data hub has no network column for this card yet (add at next official-page check)",
+      "needs": [
+        "cashback",
+        "fd-backed"
+      ],
+      "secured_by_fd": true,
+      "fees": {
+        "type": "waivable",
+        "joining": {
+          "inr": 1000,
+          "gst_extra": true,
+          "bank_says": "₹1,000 + GST (₹0 offer ended 30 Nov 2026)"
+        },
+        "annual": {
+          "inr": 1000,
+          "gst_extra": true,
+          "bank_says": "₹1,000 + GST"
+        },
+        "waiver": {
+          "spend_inr_year": 200000,
+          "bank_says": "100% back on ₹2 lakh a year; 50% on ₹1–2 lakh"
+        }
+      },
+      "income": {
+        "inr_year": null,
+        "reason": "No income proof needed",
+        "bank_says": "FD of ₹10,000+; no income proof"
+      },
+      "fd": {
+        "min_inr": 10000,
+        "bank_says": "FD of ₹10,000+"
+      },
+      "credit_history": {
+        "value": "not_stated",
+        "bank_says": "Not stated (FD-backed, no income proof)"
+      },
+      "earn": [
+        {
+          "category": "online_shopping",
+          "bank_says": "3% online (5% above ₹10,000 a cycle) ... Cap ₹1,500 a cycle",
+          "plain": "3% back online, 5% once you pass ₹10,000 that cycle",
+          "rate": {
+            "pct": 3,
+            "cap": {
+              "inr": 1500,
+              "per": "cycle"
+            }
+          },
+          "example": "Spend ₹5,000 on online shopping in a month → ₹150 back.",
+          "example_is_kitto_maths": true
+        },
+        {
+          "category": "upi",
+          "bank_says": "1% UPI via IDFC FIRST app",
+          "plain": "1% back on UPI, only through the IDFC FIRST app",
+          "rate": {
+            "pct": 1,
+            "cap": {
+              "inr": 1500,
+              "per": "cycle"
+            }
+          },
+          "where": "by UPI in the IDFC FIRST app",
+          "example": "Spend ₹5,000 by UPI in the IDFC FIRST app in a month → ₹50 back.",
+          "example_is_kitto_maths": true
+        },
+        {
+          "category": "other",
+          "bank_says": "1% in-store",
+          "plain": "1% back in shops",
+          "rate": {
+            "pct": 1,
+            "cap": {
+              "inr": 1500,
+              "per": "cycle"
+            }
+          },
+          "example": "Spend ₹5,000 on everything else in a month → ₹50 back.",
+          "example_is_kitto_maths": true
+        }
+      ],
+      "excluded": "No cashback on UPI via GPay/PhonePe/Paytm, fuel, EMI, cash",
+      "point_value": {
+        "applies": false,
+        "basis": "Cashback stated as %"
+      },
+      "lounge": {
+        "any": null,
+        "bank_says": "Not stated"
+      },
+      "forex": {
+        "pct": 0,
+        "bank_says": "0%"
+      },
+      "upi_linked": null,
+      "catches": [
+        "Free joining offer ended 30 Nov 2026.",
+        "No cashback on UPI via GPay/PhonePe/Paytm.",
+        "Your FD is locked."
+      ],
+      "verdict": {
+        "value": "skip_it",
+        "draft": true,
+        "line": "₹1,000 + GST for an FD card, unless you'll spend ₹2 lakh a year to get it back."
+      },
+      "who_for": "No-credit-history online shoppers spending ₹2 lakh+ a year",
+      "take_if": [
+        "You have no credit history and spend ₹2 lakh+ a year online"
+      ],
+      "skip_if": [
+        "You spend less than ₹1 lakh a year"
+      ],
+      "sources": [
+        {
+          "url": "https://www.idfcfirst.bank.in/credit-card/hello-cashback-credit-card",
+          "what": "fees, eligibility, rewards, lounge, forex, catches (data hub row)",
+          "checked_on": "2026-12-02"
+        }
+      ],
+      "variants": [],
+      "conflicts": [],
+      "partner": null,
+      "kitto_link": false,
+      "rewards": {
+        "programme": "direct-cashback"
+      },
+      "last_checked": "2026-12-02"
+    },
+    {
+      "id": "hdfc-pixel-play",
+      "bank": "hdfc",
+      "name": "HDFC PIXEL Play Credit Card",
+      "partner": "payzapp",
+      "networks": null,
+      "networks_reason": "Not stated: the data hub has no network column for this card yet (add at next official-page check)",
+      "needs": [
+        "cashback"
+      ],
+      "fees": {
+        "type": "waivable",
+        "joining": {
+          "inr": 500,
+          "gst_extra": true,
+          "bank_says": "₹500 + GST"
+        },
+        "annual": {
+          "inr": 500,
+          "gst_extra": true,
+          "bank_says": "₹500 + GST"
+        },
+        "waiver": {
+          "spend_inr_year": 100000,
+          "bank_says": "Joining fee waived on ₹20,000 spend in 90 days; renewal waived on ₹1 lakh/yr"
+        }
+      },
+      "income": {
+        "inr_year": 300000,
+        "bank_says": "Salaried 21–60, income ₹25,000/month; self-employed ITR above ₹6 lakh. FD-backed version needs no income proof"
+      },
+      "credit_history": {
+        "value": "not_stated",
+        "bank_says": "Not stated"
+      },
+      "earn": [
+        {
+          "category": "groceries",
+          "bank_says": "5% on 2 category packs you pick (dining, travel, grocery, electronics, fashion)",
+          "plain": "5% back on 2 categories you choose, e.g. groceries and dining",
+          "rate": {
+            "pct": 5,
+            "paid_as": "CashPoints"
+          },
+          "example": "Spend ₹5,000 on groceries in a month → ₹250 back as CashPoints.",
+          "example_is_kitto_maths": true
+        },
+        {
+          "category": "online_shopping",
+          "bank_says": "3% on one of Amazon/Flipkart/PayZapp",
+          "plain": "3% back on one of Amazon, Flipkart or PayZapp (you pick)",
+          "rate": {
+            "pct": 3,
+            "paid_as": "CashPoints"
+          },
+          "where": "on your chosen app (Amazon, Flipkart or PayZapp)",
+          "example": "Spend ₹5,000 on your chosen app (Amazon, Flipkart or PayZapp) in a month → ₹150 back as CashPoints.",
+          "example_is_kitto_maths": true
+        },
+        {
+          "category": "upi",
+          "bank_says": "1% UPI (RuPay variant)",
+          "plain": "1% back on UPI with the RuPay version",
+          "rate": {
+            "pct": 1,
+            "paid_as": "CashPoints"
+          },
+          "example": "Spend ₹5,000 on UPI payments in a month → ₹50 back as CashPoints.",
+          "example_is_kitto_maths": true
+        }
+      ],
+      "caps_note": "Caps: Not stated in data hub row (recheck)",
+      "excluded": "Not stated in data hub row",
+      "point_value": {
+        "applies": false,
+        "basis": "Rates stated as %; paid as CashPoints redeemable via PayZapp wallet (1,000 min)"
+      },
+      "lounge": {
+        "any": false,
+        "bank_says": "None stated"
+      },
+      "forex": {
+        "pct": 3.5,
+        "bank_says": "3.5% (per FAQ)"
+      },
+      "upi_linked": null,
+      "catches": [
+        "Cashback lands as CashPoints in PayZapp (1,000 minimum to redeem).",
+        "Apply only through the PayZapp app."
+      ],
+      "variants": [
+        {
+          "id": "rupay",
+          "networks": [
+            "rupay"
+          ],
+          "upi_linked": true,
+          "bank_says": "1% UPI (RuPay variant)"
+        },
+        {
+          "id": "fd-backed",
+          "secured_by_fd": true,
+          "differs": {
+            "eligibility": "FD-backed version needs no income proof"
+          },
+          "bank_says": "FD-backed version needs no income proof"
+        }
+      ],
+      "verdict": {
+        "value": "worth_it",
+        "draft": true,
+        "line": "Pick your own 5% categories. Good if two categories make up most of your spend."
+      },
+      "who_for": "People whose spend sits in two clear categories",
+      "take_if": [
+        "Two categories (e.g. groceries + dining) are most of your spend"
+      ],
+      "skip_if": [
+        "You don't want rewards locked in PayZapp"
+      ],
+      "sources": [
+        {
+          "url": "https://hdfc.bank.in/credit-cards/pixel-play-credit-card",
+          "what": "fees, eligibility, rewards, lounge, forex, catches (data hub row)",
+          "checked_on": "2026-12-01"
+        }
+      ],
+      "conflicts": [],
+      "secured_by_fd": false,
+      "kitto_link": false,
+      "rewards": {
+        "programme": "hdfc-cashpoints"
+      },
+      "last_checked": "2026-12-01"
+    },
+    {
+      "id": "hdfc-upi-rupay",
+      "bank": "hdfc",
+      "name": "HDFC Bank UPI RuPay Credit Card",
+      "networks": [
+        "rupay"
+      ],
+      "needs": [
+        "upi-credit",
+        "first-card"
+      ],
+      "fees": {
+        "type": "waivable",
+        "joining": {
+          "inr": 99,
+          "gst_extra": true,
+          "bank_says": "₹99 + GST"
+        },
+        "annual": {
+          "inr": 99,
+          "gst_extra": true,
+          "bank_says": "₹99 + GST"
+        },
+        "waiver": {
+          "spend_inr_year": 25000,
+          "bank_says": "Renewal fee waived on ₹25,000 spend in the year"
+        }
+      },
+      "income": {
+        "inr_year": null,
+        "reason": "Not stated on the bank's page (per data hub)",
+        "bank_says": "Not stated"
+      },
+      "credit_history": {
+        "value": "not_stated",
+        "bank_says": "Not stated"
+      },
+      "earn": [
+        {
+          "category": "groceries",
+          "bank_says": "3% Cashpoints on Groceries, SuperMarket, Dining & all PayZapp transactions (500 CashPoints a calendar month)",
+          "plain": "3 CashPoints per ₹100 on groceries, supermarkets and dining. At ₹0.25 each that's 0.75% back",
+          "rate": {
+            "points": 3,
+            "per_inr": 100,
+            "cap": {
+              "points": 500,
+              "per": "month"
+            },
+            "unit": "CashPoints"
+          },
+          "kitto_reading": "HDFC's example: ₹9,000 → 270 CashPoints",
+          "example": "Spend ₹5,000 on groceries in a month → 150 CashPoints, about ₹38 at ₹0.25 each (HDFC T&C: 1 CashPoint = ₹0.25 against statement).",
+          "example_is_kitto_maths": true
+        },
+        {
+          "category": "bills",
+          "bank_says": "2% Cashpoints on Utility spends (500 a month)",
+          "plain": "2 CashPoints per ₹100 on utility bills (0.5% back)",
+          "rate": {
+            "points": 2,
+            "per_inr": 100,
+            "cap": {
+              "points": 500,
+              "per": "month"
+            },
+            "unit": "CashPoints"
+          },
+          "example": "Spend ₹3,000 on bills and recharges in a month → 60 CashPoints, about ₹15 at ₹0.25 each (HDFC T&C: 1 CashPoint = ₹0.25 against statement).",
+          "example_is_kitto_maths": true
+        },
+        {
+          "category": "upi",
+          "bank_says": "1% Cashpoints on other spends (500 a month)",
+          "plain": "1 CashPoint per ₹100 on everything else, including UPI (0.25% back)",
+          "rate": {
+            "points": 1,
+            "per_inr": 100,
+            "cap": {
+              "points": 500,
+              "per": "month"
+            },
+            "unit": "CashPoints"
+          },
+          "example": "Spend ₹5,000 on UPI payments in a month → 50 CashPoints, about ₹12 at ₹0.25 each (HDFC T&C: 1 CashPoint = ₹0.25 against statement).",
+          "example_is_kitto_maths": true
+        }
+      ],
+      "excluded": "Except Fuel, Rent Payments, EMI Spends, Insurance Payments, Govt & Education related transactions and Wallet/Gift/Prepaid Card loads & Voucher Purchase transactions. Only transactions ≥ ₹100 earn",
+      "point_value": {
+        "applies": true,
+        "inr": 0.25,
+        "basis": "HDFC T&C: 1 CashPoint = ₹0.25 against statement",
+        "basis_short": "HDFC T&C: 1 CashPoint = ₹0.25 against statement",
+        "bank_says": "1 CashPoint = ₹0.25",
+        "reason": null,
+        "confirmed_by_founder": false
+      },
+      "lounge": {
+        "any": false,
+        "bank_says": "None stated"
+      },
+      "forex": {
+        "pct": null,
+        "bank_says": "Not stated"
+      },
+      "upi_linked": true,
+      "upi_basis": "Card name: UPI RuPay",
+      "catches": [
+        "The '3%' is in CashPoints worth ₹0.25 each: 0.75% in real money.",
+        "Each category caps at 500 CashPoints (₹125) a month.",
+        "You need 2,000 CashPoints (₹500) before you can redeem.",
+        "From 1 Jan 2027 the 3% moves from PayZapp to pharmacy.",
+        "1% fee on fuel spends above ₹15,000 (from 1 Oct 2025)."
+      ],
+      "conflicts": [
+        {
+          "flag": "⚠",
+          "what": "'3%' is CashPoints, not ₹",
+          "bank_says": "3% Cashpoints ... 1 CashPoint = ₹0.25 (so 0.75% in ₹)"
+        },
+        {
+          "flag": "⚠",
+          "what": "Minimum to redeem",
+          "bank_says": "T&C (27 Mar 2025): 2000 CashPoints; older HDFC page: 500 cashpoints"
+        }
+      ],
+      "verdict": {
+        "value": "claws_out",
+        "draft": true,
+        "line": "'3% CashPoints' is 0.75% in rupees. Still a cheap ₹99 UPI card, just not a 3% one."
+      },
+      "who_for": "UPI users who want credit-card rewards on QR payments",
+      "take_if": [
+        "You want UPI on credit for ₹99 a year",
+        "You'll spend ₹25,000 a year (fee waived)"
+      ],
+      "skip_if": [
+        "You picked it for '3% back'"
+      ],
+      "sources": [
+        {
+          "url": "https://hdfc.bank.in/credit-cards/hdfc-bank-upi-rupay-credit-card",
+          "what": "fees, eligibility, rewards, lounge, forex, catches (data hub row)",
+          "checked_on": "2026-12-01"
+        },
+        {
+          "url": "https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/personal-banking/discover-products/cards/credit-cards/hdfc-bank-upi-rupay-credit-card/Terms-and-Conditions-HDFC-Bank-UPI-RuPay-Credit-Card-27032025.pdf",
+          "what": "CashPoints maths, caps, ₹0.25 value, 2,000 minimum, 1 Jan 2027 change",
+          "checked_on": "2026-12-02"
+        }
+      ],
+      "variants": [],
+      "partner": null,
+      "secured_by_fd": false,
+      "kitto_link": false,
+      "rewards": {
+        "programme": "hdfc-cashpoints",
+        "min_redeem_points": 2000,
+        "expiry": "Unredeemed CashPoints will expire/lapse after 2 years of accumulation"
+      },
+      "corrections": [
+        "Earn modelled as CashPoints (3/2/1 per ₹100) at ₹0.25, per HDFC T&C worked example"
+      ],
+      "last_checked": "2026-12-02"
+    },
+    {
+      "id": "tata-neu-plus-hdfc",
+      "bank": "hdfc",
+      "name": "Tata Neu Plus HDFC Bank Credit Card",
+      "partner": "tata-neu",
+      "networks": null,
+      "networks_reason": "Not stated: the data hub has no network column for this card yet (add at next official-page check); HDFC's T&C refer to UPI spends 'on Rupay Credit Card'",
+      "needs": [
+        "upi-credit",
+        "cashback"
+      ],
+      "fees": {
+        "type": "waivable",
+        "joining": {
+          "inr": 499,
+          "gst_extra": true,
+          "bank_says": "₹499 + GST"
+        },
+        "annual": {
+          "inr": 499,
+          "gst_extra": true,
+          "bank_says": "₹499 + GST"
+        },
+        "waiver": {
+          "spend_inr_year": 100000,
+          "bank_says": "Renewal fee waived on ₹1 lakh spend in the year; 499 NeuCoins welcome back"
+        }
+      },
+      "income": {
+        "inr_year": 300000,
+        "bank_says": "Salaried 21–60, income ₹25,000/month; self-employed ITR above ₹6 lakh"
+      },
+      "credit_history": {
+        "value": "not_stated",
+        "bank_says": "Not stated"
+      },
+      "earn": [
+        {
+          "category": "partner_brand",
+          "bank_says": "2% back as NeuCoins (Non-EMI) will be calculated as 1% base NeuCoins + 1% additional NeuCoins on partner Tata Brands",
+          "plain": "2% back as NeuCoins at Tata brands",
+          "rate": {
+            "pct": 2,
+            "paid_as": "NeuCoins"
+          },
+          "where": "at Tata brands",
+          "example": "Spend ₹3,000 at Tata brands in a month → ₹60 back as NeuCoins.",
+          "example_is_kitto_maths": true
+        },
+        {
+          "category": "upi",
+          "bank_says": "With effect from 01-Aug-24: 0.25% back as NeuCoins for transactions done using any UPI ID; Additional 0.75% back as NeuCoins if the transaction is done using the Tata Neu UPI ID (cap 500 NeuCoins per month)",
+          "plain": "0.25% back on UPI via any app; 1% only if you pay with the Tata Neu UPI ID",
+          "rate": {
+            "pct": 0.25,
+            "paid_as": "NeuCoins",
+            "cap": {
+              "inr": 500,
+              "per": "month"
+            }
+          },
+          "where": "by UPI on Google Pay/PhonePe etc.",
+          "example": "Spend ₹5,000 by UPI on Google Pay/PhonePe etc. in a month → ₹12 back as NeuCoins.",
+          "example_is_kitto_maths": true
+        },
+        {
+          "category": "other",
+          "bank_says": "1% elsewhere",
+          "plain": "1% back everywhere else",
+          "rate": {
+            "pct": 1,
+            "paid_as": "NeuCoins"
+          },
+          "example": "Spend ₹5,000 on everything else in a month → ₹50 back as NeuCoins.",
+          "example_is_kitto_maths": true
+        }
+      ],
+      "excluded": "Not stated in data hub row",
+      "point_value": {
+        "applies": true,
+        "inr": 1.0,
+        "basis": "Bank page: 1 NeuCoin = ₹1 (on Tata Neu)",
+        "basis_short": "Bank page: 1 NeuCoin = ₹1 (on Tata Neu)",
+        "bank_says": "1 NeuCoin = ₹1",
+        "reason": null,
+        "confirmed_by_founder": false
+      },
+      "lounge": {
+        "any": true,
+        "spend_gated": true,
+        "bank_says": "1 domestic voucher/quarter on ₹50,000 quarterly spend (max 4/yr)"
+      },
+      "forex": {
+        "pct": null,
+        "bank_says": "Not stated"
+      },
+      "upi_linked": false,
+      "upi_basis": "Data hub: 'up to 1% on UPI'",
+      "catches": [
+        "UPI earns just 0.25% unless you pay with the Tata Neu UPI ID.",
+        "NeuCoins only spend on Tata Neu and partner Tata brands.",
+        "From 25 Nov 2026 NeuCoins must be claimed in the Tata Neu app within 12 months."
+      ],
+      "kitto_link": true,
+      "verdict": {
+        "value": "worth_it",
+        "draft": true,
+        "line": "If you already buy from Tata brands, it's 2% back that you'll actually use. Claim the NeuCoins within 12 months."
+      },
+      "who_for": "Regular Tata Neu / Tata brand shoppers",
+      "take_if": [
+        "You shop Tata brands monthly",
+        "You'll claim NeuCoins in the app"
+      ],
+      "skip_if": [
+        "You don't use Tata Neu"
+      ],
+      "sources": [
+        {
+          "url": "https://www.hdfc.bank.in/malayalam/credit-cards/tata-neu-plus-hdfc-bank-credit-card",
+          "what": "fees, eligibility, rewards, lounge, forex, catches (data hub row)",
+          "checked_on": "2026-12-01"
+        },
+        {
+          "url": "https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/personal-banking/discover-products/cards/credit-cards/tata-neu-plus-hdfc-bank-credit-card/pdfs/tata_neu_plus_card_tnc.pdf",
+          "what": "NeuCoins earn rates incl. UPI split from 1 Aug 2024",
+          "checked_on": "2026-12-02"
+        },
+        {
+          "url": "https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/personal-banking/discover-products/cards/credit-cards/tata-neu-plus-hdfc-bank-credit-card/pdfs/faqs.pdf",
+          "what": "1 NeuCoin = ₹1; how to redeem in Tata Neu",
+          "checked_on": "2026-12-02"
+        }
+      ],
+      "variants": [
+        {
+          "id": "rupay",
+          "networks": [
+            "rupay"
+          ],
+          "upi_linked": true,
+          "bank_says": "Any UPI Spends on Rupay Credit Card (Including partner Tata Brands)"
+        }
+      ],
+      "conflicts": [],
+      "secured_by_fd": false,
+      "upi_reason": "UPI spends earn on the RuPay credit card per HDFC T&C",
+      "rewards": {
+        "programme": "tata-neucoins",
+        "notes": [
+          "NeuCoins are calculated and posted rounded down to the nearest integer",
+          "Statement shows NeuCoins held with the bank and those transferred to Tata Neu"
+        ]
+      },
+      "corrections": [
+        "UPI rate corrected to 0.25% (+0.75% only via Tata Neu UPI ID) per HDFC T&C"
+      ],
+      "last_checked": "2026-12-02"
+    },
+    {
+      "id": "tata-neu-plus-sbi",
+      "bank": "sbi-card",
+      "name": "Tata Neu Plus SBI Credit Card",
+      "partner": "tata-neu",
+      "networks": null,
+      "networks_reason": "Not stated: the data hub has no network column for this card yet (add at next official-page check)",
+      "needs": [
+        "upi-credit",
+        "cashback"
+      ],
+      "fees": {
+        "type": "waivable",
+        "joining": {
+          "inr": 499,
+          "gst_extra": true,
+          "bank_says": "₹499 + GST (KFS first-year fee)"
+        },
+        "annual": {
+          "inr": 499,
+          "gst_extra": true,
+          "bank_says": "₹499 + GST"
+        },
+        "waiver": {
+          "spend_inr_year": 100000,
+          "bank_says": "Renewal fee waived on ₹1 lakh+ spend in the previous year"
+        }
+      },
+      "income": {
+        "inr_year": null,
+        "reason": "Not stated on the bank's page (per data hub)",
+        "bank_says": "Not stated"
+      },
+      "credit_history": {
+        "value": "not_stated",
+        "bank_says": "Not stated"
+      },
+      "earn": [
+        {
+          "category": "partner_brand",
+          "bank_says": "2% NeuCoins on Tata Neu and Tata brands",
+          "plain": "2% back as NeuCoins at Tata brands",
+          "rate": {
+            "pct": 2,
+            "paid_as": "NeuCoins"
+          },
+          "where": "at Tata brands",
+          "example": "Spend ₹3,000 at Tata brands in a month → ₹60 back as NeuCoins.",
+          "example_is_kitto_maths": true
+        },
+        {
+          "category": "upi",
+          "bank_says": "1% Value back as NeuCoins on other spends, including UPI transactions (applicable on spends on RuPay Variant); UPI NeuCoins capped to 500 per statement",
+          "plain": "1% back on UPI with the RuPay version, max 500 NeuCoins a cycle",
+          "rate": {
+            "pct": 1,
+            "paid_as": "NeuCoins",
+            "cap": {
+              "inr": 500,
+              "per": "cycle"
+            }
+          },
+          "example": "Spend ₹5,000 on UPI payments in a month → ₹50 back as NeuCoins.",
+          "example_is_kitto_maths": true
+        },
+        {
+          "category": "other",
+          "bank_says": "1% elsewhere",
+          "plain": "1% back everywhere else",
+          "rate": {
+            "pct": 1,
+            "paid_as": "NeuCoins"
+          },
+          "example": "Spend ₹5,000 on everything else in a month → ₹50 back as NeuCoins.",
+          "example_is_kitto_maths": true
+        }
+      ],
+      "welcome": "499 NeuCoins welcome",
+      "excluded": "No NeuCoins on fuel, rent, wallets, education, govt. Caps: grocery 1,000, utility/insurance/telecom 2,000 a month",
+      "point_value": {
+        "applies": true,
+        "inr": 1.0,
+        "basis": "Bank page: 1 NeuCoin = ₹1 (on Tata Neu)",
+        "basis_short": "Bank page: 1 NeuCoin = ₹1 (on Tata Neu)",
+        "bank_says": "1 NeuCoin = ₹1",
+        "reason": null,
+        "confirmed_by_founder": false
+      },
+      "lounge": {
+        "any": true,
+        "spend_gated": true,
+        "bank_says": "4 domestic/year (1/quarter) only if you spent ₹50,000 in the previous quarter"
+      },
+      "forex": {
+        "pct": 3.5,
+        "gst_extra": true,
+        "bank_says": "3.5% + GST"
+      },
+      "upi_linked": false,
+      "upi_reason": "UPI only on the RuPay variant",
+      "catches": [
+        "UPI NeuCoins capped at 500 a cycle.",
+        "Lounge rules revised 10 Jan 2026."
+      ],
+      "variants": [
+        {
+          "id": "rupay",
+          "networks": [
+            "rupay"
+          ],
+          "upi_linked": true,
+          "bank_says": "1% elsewhere incl. UPI (RuPay variant)"
+        }
+      ],
+      "kitto_link": true,
+      "verdict": {
+        "value": "worth_it",
+        "draft": true,
+        "line": "Same 2% Tata deal as HDFC's version. Pick the RuPay variant for UPI."
+      },
+      "who_for": "Tata brand shoppers who want UPI on credit",
+      "take_if": [
+        "You shop Tata brands",
+        "You want UPI on credit (RuPay variant)"
+      ],
+      "skip_if": [
+        "You don't use Tata Neu"
+      ],
+      "sources": [
+        {
+          "url": "https://www.sbicard.com/en/personal/credit-cards/lifestyle/tata-neu-plus-sbi-card.page",
+          "what": "fees, eligibility, rewards, lounge, forex, catches (data hub row)",
+          "checked_on": "2026-12-01"
+        },
+        {
+          "url": "https://www.sbicard.com/sbi-card-en/assets/docs/pdf/ekit-tncs/Tata-Neu-Plus-Booklet.pdf",
+          "what": "1 NeuCoin = ₹1; RuPay UPI 1% capped 500/statement; NeuPass transfer",
+          "checked_on": "2026-12-02"
+        }
+      ],
+      "conflicts": [],
+      "secured_by_fd": false,
+      "rewards": {
+        "programme": "tata-neucoins",
+        "notes": [
+          "NeuCoins move to your NeuPass account within 7 working days of the statement",
+          "Points earned by an add-on cardholder go to the primary cardholder"
+        ]
+      },
+      "last_checked": "2026-12-02"
+    },
+    {
+      "id": "axis-supermoney-rupay",
+      "bank": "axis",
+      "name": "Axis Bank SuperMoney RuPay Credit Card",
+      "partner": "super-money",
+      "networks": [
+        "rupay"
+      ],
+      "needs": [
+        "upi-credit",
+        "lifetime-free",
+        "first-card"
+      ],
+      "fees": {
+        "type": "lifetime_free",
+        "joining": {
+          "inr": 0,
+          "gst_extra": null,
+          "bank_says": "Nil"
+        },
+        "annual": {
+          "inr": 0,
+          "gst_extra": null,
+          "bank_says": "Nil"
+        },
+        "waiver": {
+          "spend_inr_year": null,
+          "bank_says": "Lifetime free"
+        }
+      },
+      "income": {
+        "inr_year": null,
+        "reason": "Not stated on the bank's page (per data hub)",
+        "bank_says": "Not stated"
+      },
+      "credit_history": {
+        "value": "not_stated",
+        "bank_says": "Not stated"
+      },
+      "earn": [
+        {
+          "category": "upi",
+          "bank_says": "3% on super.money UPI QR payments (capped at what you earn elsewhere, min ₹100)",
+          "plain": "3% back on UPI QR payments in the super.money app, but only up to what you earn on other spends",
+          "rate": {
+            "pct": 3
+          },
+          "example": "Pay ₹5,000 by UPI QR in super.money → up to ₹150 back, BUT capped at the cashback you earned elsewhere that month. Spend ₹5,000 elsewhere (₹50 at 1%) and UPI pays only ₹50.",
+          "example_is_kitto_maths": true
+        },
+        {
+          "category": "other",
+          "bank_says": "1% uncapped on other spends",
+          "plain": "1% back on everything else, no cap",
+          "rate": {
+            "pct": 1
+          },
+          "example": "Spend ₹5,000 on everything else in a month → ₹50 back.",
+          "example_is_kitto_maths": true
+        }
+      ],
+      "excluded": "No cashback under ₹100 per transaction, or on rent, fuel, utilities, EMI",
+      "point_value": {
+        "applies": false,
+        "basis": "Cashback stated as %"
+      },
+      "lounge": {
+        "any": null,
+        "bank_says": "Not stated"
+      },
+      "forex": {
+        "pct": 3.5,
+        "bank_says": "3.50%"
+      },
+      "upi_linked": true,
+      "upi_basis": "Card name: RuPay; UPI QR rewards",
+      "catches": [
+        "3% on UPI only matches your other cashback.",
+        "No cashback under ₹100, or on rent, fuel, utilities, EMI."
+      ],
+      "verdict": {
+        "value": "worth_it",
+        "draft": true,
+        "line": "Free UPI credit card with 1% uncapped. The '3%' is really 'match your other 1%'."
+      },
+      "who_for": "UPI users who want a free credit card",
+      "take_if": [
+        "You want a free RuPay card for UPI"
+      ],
+      "skip_if": [
+        "You expected a flat 3% on UPI"
+      ],
+      "sources": [
+        {
+          "url": "https://www.axis.bank.in/docs/default-source/default-document-library/credit-cards/axis-bank-supermoney-rupay-credit-card.pdf?sfvrsn=b2de24db_4",
+          "what": "fees, eligibility, rewards, lounge, forex, catches (data hub row)",
+          "checked_on": "2026-12-01"
+        }
+      ],
+      "variants": [],
+      "conflicts": [],
+      "secured_by_fd": false,
+      "kitto_link": false,
+      "rewards": {
+        "programme": "direct-cashback"
+      },
+      "last_checked": "2026-12-01"
+    },
+    {
+      "id": "idfc-first-earn",
+      "bank": "idfc-first",
+      "name": "IDFC FIRST EA₹N Credit Card (FD-backed, RuPay)",
+      "networks": [
+        "rupay"
+      ],
+      "needs": [
+        "upi-credit",
+        "fd-backed",
+        "first-card"
+      ],
+      "secured_by_fd": true,
+      "fees": {
+        "type": "waivable",
+        "joining": {
+          "inr": 0,
+          "gst_extra": true,
+          "bank_says": "₹0 for a limited period, else ₹499 + GST"
+        },
+        "annual": {
+          "inr": 499,
+          "gst_extra": true,
+          "bank_says": "₹499 + GST"
+        },
+        "waiver": {
+          "spend_inr_year": 100000,
+          "bank_says": "Waived on ₹1 lakh spend"
+        }
+      },
+      "income": {
+        "inr_year": null,
+        "reason": "No income proof needed",
+        "bank_says": "FD of ₹5,000+; no income proof"
+      },
+      "fd": {
+        "min_inr": 5000,
+        "bank_says": "FD of ₹5,000+"
+      },
+      "credit_history": {
+        "value": "not_stated",
+        "bank_says": "Not stated (FD-backed, no income proof)"
+      },
+      "earn": [
+        {
+          "category": "upi",
+          "bank_says": "1% cashback on UPI via IDFC FIRST app; ... cap ₹500 a cycle",
+          "plain": "1% back on UPI paid through the IDFC FIRST app",
+          "rate": {
+            "pct": 1,
+            "cap": {
+              "inr": 500,
+              "per": "cycle"
+            }
+          },
+          "where": "by UPI in the IDFC FIRST app",
+          "example": "Spend ₹5,000 by UPI in the IDFC FIRST app in a month → ₹50 back.",
+          "example_is_kitto_maths": true
+        },
+        {
+          "category": "other",
+          "bank_says": "0.5% elsewhere",
+          "plain": "0.5% back on everything else",
+          "rate": {
+            "pct": 0.5,
+            "cap": {
+              "inr": 500,
+              "per": "cycle"
+            }
+          },
+          "example": "Spend ₹5,000 on everything else in a month → ₹25 back.",
+          "example_is_kitto_maths": true
+        }
+      ],
+      "excluded": "Not stated in data hub row",
+      "point_value": {
+        "applies": false,
+        "basis": "Cashback stated as %"
+      },
+      "lounge": {
+        "any": null,
+        "bank_says": "Not stated"
+      },
+      "forex": {
+        "pct": 0,
+        "bank_says": "0%"
+      },
+      "upi_linked": true,
+      "upi_basis": "Card name: RuPay; UPI cashback",
+      "catches": [
+        "Merchant UPI only (no sending to people).",
+        "Rent 1% (min ₹249 + GST).",
+        "Physical card ₹199 + GST.",
+        "Free joining is a limited-period offer."
+      ],
+      "verdict": {
+        "value": "worth_it",
+        "draft": true,
+        "line": "Smallest FD (₹5,000) to start a credit history on UPI. Rewards are modest."
+      },
+      "who_for": "Students and first jobbers with no credit history",
+      "take_if": [
+        "You have no credit history and ₹5,000 to park"
+      ],
+      "skip_if": [
+        "You already have a credit score"
+      ],
+      "sources": [
+        {
+          "url": "https://www.idfcfirst.bank.in/credit-card/secured-rupay-credit-card",
+          "what": "fees, eligibility, rewards, lounge, forex, catches (data hub row)",
+          "checked_on": "2026-12-02"
+        }
+      ],
+      "variants": [],
+      "conflicts": [],
+      "partner": null,
+      "kitto_link": false,
+      "rewards": {
+        "programme": "direct-cashback"
+      },
+      "last_checked": "2026-12-02"
+    },
+    {
+      "id": "bobcard-scapia",
+      "bank": "bobcard",
+      "name": "BOBCARD Scapia",
+      "partner": "scapia",
+      "networks": null,
+      "networks_reason": "Visa and RuPay variants per data hub; base network not separated",
+      "needs": [
+        "travel",
+        "lifetime-free"
+      ],
+      "fees": {
+        "type": "lifetime_free",
+        "joining": {
+          "inr": 0,
+          "gst_extra": null,
+          "bank_says": "₹0.00"
+        },
+        "annual": {
+          "inr": 0,
+          "gst_extra": null,
+          "bank_says": "₹0.00"
+        },
+        "waiver": {
+          "spend_inr_year": null,
+          "bank_says": "Not needed"
+        }
+      },
+      "income": {
+        "inr_year": null,
+        "reason": "Not stated on the bank's page (per data hub)",
+        "bank_says": "Age 25–60; income Not stated"
+      },
+      "credit_history": {
+        "value": "not_stated",
+        "bank_says": "Not stated"
+      },
+      "earn": [
+        {
+          "category": "travel",
+          "bank_says": "20% on Scapia travel bookings",
+          "plain": "20% back as Scapia Coins when you book travel in the Scapia app",
+          "rate": {
+            "pct": 20,
+            "paid_as": "Scapia Coins",
+            "paid_as_unknown_value": true
+          },
+          "where": "on travel booked in Scapia",
+          "example": "Spend ₹10,000 on travel booked in Scapia in a month → 20% back as Scapia Coins. What that is worth in ₹: Not stated by the bank.",
+          "example_is_kitto_maths": true
+        },
+        {
+          "category": "other",
+          "bank_says": "Visa: 10% rewards on select categories (min spend Rs. 20); RuPay: 5% rewards on offline, online and UPI spends (min spend Rs. 500)",
+          "plain": "10% back as coins on select categories (Visa), or 5% including UPI (RuPay)",
+          "rate": {
+            "pct": 10,
+            "paid_as": "Scapia Coins",
+            "paid_as_unknown_value": true
+          },
+          "example": "Spend ₹5,000 on everything else in a month → 10% back as Scapia Coins. What that is worth in ₹: Not stated by the bank.",
+          "example_is_kitto_maths": true
+        }
+      ],
+      "excluded": "No rewards on wallet loads, education, fuel, government services, professional services, real estate, rentals, business services, insurance, utilities",
+      "point_value": {
+        "applies": true,
+        "inr": null,
+        "basis": "",
+        "basis_short": "",
+        "bank_says": "Coins only for Scapia travel; coin value and caps Not stated",
+        "reason": "Scapia coin value and caps Not stated",
+        "confirmed_by_founder": false
+      },
+      "lounge": {
+        "any": true,
+        "spend_gated": true,
+        "bank_says": "Unlimited domestic in a month with ₹20,000 spend"
+      },
+      "forex": {
+        "pct": 0,
+        "bank_says": "0%"
+      },
+      "upi_linked": null,
+      "catches": [
+        "Coins work only in the Scapia app.",
+        "Coin value and caps not stated.",
+        "No coins on rent, fuel, utilities, insurance, wallets."
+      ],
+      "variants": [
+        {
+          "id": "visa",
+          "networks": [
+            "visa"
+          ],
+          "bank_says": "10% on select categories (Visa)"
+        },
+        {
+          "id": "rupay",
+          "networks": [
+            "rupay"
+          ],
+          "upi_linked": true,
+          "bank_says": "5% incl. UPI (RuPay)"
+        }
+      ],
+      "verdict": {
+        "value": "worth_it",
+        "draft": true,
+        "line": "Free, 0% forex and lounges at ₹20,000 a month. Treat the coins as a Scapia-only bonus."
+      },
+      "who_for": "Travellers abroad and frequent flyers on a budget",
+      "take_if": [
+        "You'll spend abroad",
+        "You'll book travel in Scapia"
+      ],
+      "skip_if": [
+        "You want cash rewards"
+      ],
+      "sources": [
+        {
+          "url": "https://www.bobcard.co.in/view-cards/bobcard-scapia-credit-card/",
+          "what": "fees, eligibility, rewards, lounge, forex, catches (data hub row)",
+          "checked_on": "2026-12-02"
+        },
+        {
+          "url": "https://www.bobcard.co.in/view-cards/bobcard-scapia-credit-card/",
+          "what": "Scapia Coins earn per variant, exclusions, use",
+          "checked_on": "2026-12-02"
+        }
+      ],
+      "conflicts": [],
+      "secured_by_fd": false,
+      "kitto_link": false,
+      "rewards": {
+        "programme": "scapia-coins",
+        "notes": [
+          "Pay up to 100% of a Scapia booking with coins",
+          "Coin value, caps and expiry not on BOBCARD's page"
+        ]
+      },
+      "last_checked": "2026-12-02"
+    },
+    {
+      "id": "makemytrip-icici",
+      "bank": "icici",
+      "name": "MakeMyTrip ICICI Bank Credit Card",
+      "partner": "makemytrip",
+      "networks": null,
+      "networks_reason": "Not stated: the data hub has no network column for this card yet (add at next official-page check)",
+      "needs": [
+        "travel"
+      ],
+      "fees": {
+        "type": "waivable",
+        "joining": {
+          "inr": 999,
+          "gst_extra": true,
+          "bank_says": "₹999 + GST"
+        },
+        "annual": {
+          "inr": 999,
+          "gst_extra": true,
+          "bank_says": "₹999 + GST"
+        },
+        "waiver": {
+          "spend_inr_year": 300000,
+          "bank_says": "Spend ₹3 lakh in a year"
+        }
+      },
+      "income": {
+        "inr_year": 240000,
+        "bank_says": "Age 21+; salaried ₹20,000/month"
+      },
+      "credit_history": {
+        "value": "not_stated",
+        "bank_says": "Not stated"
+      },
+      "earn": [
+        {
+          "category": "travel",
+          "bank_says": "myCash: 6 per ₹100 hotels, 3 per ₹100 flights/bus/cab",
+          "plain": "6 myCash per ₹100 on hotels, 3 per ₹100 on flights, bus and cabs (on MakeMyTrip)",
+          "rate": {
+            "points": 3,
+            "per_inr": 100,
+            "unit": "myCash"
+          },
+          "kitto_reading": "Example uses the flights rate (3 per ₹100)",
+          "where": "on flights via MakeMyTrip",
+          "example": "Spend ₹10,000 on flights via MakeMyTrip in a month → 300 myCash. What they are worth in ₹: Not stated (ICICI doesn't state a ₹ value for myCash; usable only on MakeMyTrip).",
+          "example_is_kitto_maths": true
+        },
+        {
+          "category": "other",
+          "bank_says": "1 elsewhere",
+          "plain": "1 myCash per ₹100 on everything else",
+          "rate": {
+            "points": 1,
+            "per_inr": 100,
+            "unit": "myCash"
+          },
+          "example": "Spend ₹5,000 on everything else in a month → 50 myCash. What they are worth in ₹: Not stated (ICICI doesn't state a ₹ value for myCash; usable only on MakeMyTrip).",
+          "example_is_kitto_maths": true
+        }
+      ],
+      "welcome": "₹1,000 MMT voucher on fee",
+      "excluded": "No myCash on international spends, rent, EMIs",
+      "point_value": {
+        "applies": true,
+        "inr": null,
+        "basis": "",
+        "basis_short": "",
+        "bank_says": "myCash only usable on MakeMyTrip",
+        "reason": "ICICI doesn't state a ₹ value for myCash; usable only on MakeMyTrip",
+        "confirmed_by_founder": false
+      },
+      "lounge": {
+        "any": true,
+        "spend_gated": true,
+        "bank_says": "1 international/yr (Priority Pass); 2 domestic/quarter if ₹75k spent last quarter"
+      },
+      "forex": {
+        "pct": 0,
+        "bank_says": "Nil from 10 Nov 2026 (MITC); DCC nil too. Not for Signature/Platinum variants"
+      },
+      "upi_linked": null,
+      "catches": [
+        "myCash only usable on MakeMyTrip.",
+        "No myCash on international spends, rent, EMIs."
+      ],
+      "variants": [
+        {
+          "id": "signature-platinum",
+          "differs": {
+            "forex": "Nil forex does NOT apply"
+          },
+          "bank_says": "Not for Signature/Platinum variants"
+        }
+      ],
+      "verdict": {
+        "value": "worth_it",
+        "draft": true,
+        "line": "Zero forex since 10 Nov 2026 and a ₹1,000 MMT voucher that covers the fee if you book there."
+      },
+      "who_for": "MakeMyTrip bookers who travel abroad",
+      "take_if": [
+        "You book on MakeMyTrip yearly",
+        "You'll spend abroad"
+      ],
+      "skip_if": [
+        "You don't use MakeMyTrip"
+      ],
+      "sources": [
+        {
+          "url": "https://www.icici.bank.in/personal-banking/cards/credit-card/makemytrip/makemytrip-icici-bank-credit-card",
+          "what": "fees, eligibility, rewards, lounge, forex, catches (data hub row)",
+          "checked_on": "2026-12-01"
+        },
+        {
+          "url": "https://www.icici.bank.in/terms-condition/tnc-for-mitc",
+          "what": "Forex markup and DCC nil from 10 Nov 2026 (Change log)",
+          "checked_on": "2026-12-02"
+        },
+        {
+          "url": "https://www.icici.bank.in/personal-banking/cards/credit-card/makemytrip/makemytrip-icici-bank-credit-card",
+          "what": "myCash earn, use, expiry; ₹ value not on page",
+          "checked_on": "2026-12-02"
+        }
+      ],
+      "conflicts": [],
+      "secured_by_fd": false,
+      "kitto_link": false,
+      "rewards": {
+        "programme": "mmt-mycash",
+        "notes": [
+          "myCash never expires",
+          "myCash cannot be cashed out or moved to a bank account",
+          "No myCash on international spends, rent, EMIs, fees"
+        ]
+      },
+      "last_checked": "2026-12-02"
+    },
+    {
+      "id": "irctc-sbi-rupay",
+      "bank": "sbi-card",
+      "name": "IRCTC SBI Card (RuPay)",
+      "partner": "irctc",
+      "networks": [
+        "rupay"
+      ],
+      "needs": [
+        "travel",
+        "first-card"
+      ],
+      "fees": {
+        "type": "fixed",
+        "joining": {
+          "inr": 500,
+          "gst_extra": true,
+          "bank_says": "₹500 + GST (KFS)"
+        },
+        "annual": {
+          "inr": 500,
+          "gst_extra": true,
+          "bank_says": "₹500 + GST (500 pts credited on renewal)"
+        },
+        "waiver": {
+          "spend_inr_year": null,
+          "bank_says": "Not stated"
+        }
+      },
+      "income": {
+        "inr_year": null,
+        "reason": "Not stated on the bank's page (per data hub)",
+        "bank_says": "Not stated"
+      },
+      "credit_history": {
+        "value": "not_stated",
+        "bank_says": "Not stated"
+      },
+      "earn": [
+        {
+          "category": "train",
+          "bank_says": "Get upto 10% value back on 1st Class AC, 2nd Class AC, 3rd Class AC, Executive Chair Car and Chair Car as Reward points. Travel dates 1 Apr–14 Jul and 16 Sep–14 Jan: 4 Points; 15 Jan–31 Mar and 15 Jul–15 Sep: 10 Points (per ₹100 of base fare)",
+          "plain": "4% back on the base fare of AC train tickets, 10% for travel in the two peak windows",
+          "rate": {
+            "pct": 4
+          },
+          "example": "Book AC tickets with ₹2,000 of base fare → 80 points (₹80 on IRCTC), or 200 points (₹200) for travel 15 Jan–31 Mar or 15 Jul–15 Sep. Reservation and superfast charges and taxes earn nothing.",
+          "example_is_kitto_maths": true
+        },
+        {
+          "category": "other",
+          "bank_says": "1 pt/₹125 elsewhere",
+          "plain": "1 point per ₹125 on everything else",
+          "rate": {
+            "points": 1,
+            "per_inr": 125
+          },
+          "example": "Spend ₹5,000 on everything else in a month → 40 points, about ₹40 at ₹1 each (SBI Card page: 1 pt = ₹1 on IRCTC).",
+          "example_is_kitto_maths": true
+        }
+      ],
+      "excluded": "No points on fuel, wallets, rent, govt",
+      "point_value": {
+        "applies": true,
+        "inr": 1.0,
+        "basis": "SBI Card page: 1 pt = ₹1 on IRCTC",
+        "basis_short": "SBI Card page: 1 pt = ₹1 on IRCTC",
+        "bank_says": "1 pt = ₹1 on IRCTC",
+        "reason": null,
+        "confirmed_by_founder": false
+      },
+      "lounge": {
+        "any": null,
+        "bank_says": "Not stated"
+      },
+      "forex": {
+        "pct": 3.5,
+        "gst_extra": true,
+        "bank_says": "3.5% + GST"
+      },
+      "upi_linked": null,
+      "catches": [
+        "Only AC classes count (not SL/3E), and you must be a passenger.",
+        "1% fee on transport spends over ₹30,000 from 1 Dec 2026.",
+        "No fee waiver stated."
+      ],
+      "verdict": {
+        "value": "worth_it",
+        "draft": true,
+        "line": "Book about ₹1,250 of AC base fare a month at 4% and the points cover the ₹500 fee. Peak windows pay 10%."
+      },
+      "who_for": "Regular AC train travellers",
+      "take_if": [
+        "You book AC trains on IRCTC for yourself"
+      ],
+      "skip_if": [
+        "You travel sleeper class",
+        "You rarely take trains"
+      ],
+      "sources": [
+        {
+          "url": "https://www.sbicard.com/eapply/eapply-form.page?path=personal%2Fcredit-cards%2Ftravel%2Firctc-rupay-sbi-card.dcr",
+          "what": "fees, eligibility, rewards, lounge, forex, catches (data hub row)",
+          "checked_on": "2026-12-01"
+        },
+        {
+          "url": "https://www.sbicard.com/sbi-card-en/assets/docs/pdf/personal/credit-cards/travel/irctc-sbi-platinum-card-faq.pdf",
+          "what": "4/10 points by travel dates; base fare only; loyalty number linking",
+          "checked_on": "2026-12-02"
+        },
+        {
+          "url": "https://www.sbicard.com/en/personal/credit-cards/travel/irctc-rupay-sbi-card.page",
+          "what": "1 Reward Point = Re 1; 1 point per ₹125 other spends",
+          "checked_on": "2026-12-02"
+        }
+      ],
+      "variants": [],
+      "conflicts": [],
+      "secured_by_fd": false,
+      "kitto_link": false,
+      "rewards": {
+        "programme": "irctc-sbi-travel-points",
+        "notes": [
+          "You must activate the card and link its loyalty number to your IRCTC login",
+          "Points accrue only on the base fare",
+          "SL and 3E classes don't earn"
+        ]
+      },
+      "last_checked": "2026-12-02"
+    }
+  ]
+}
