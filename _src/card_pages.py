@@ -289,13 +289,14 @@ def worth_block(card):
     for d in data:
         for k in "fbt":
             d[k + "s"] = None if d[k] is None else inr(d[k])
+    d0 = next(d for d in data if d["s"] == 30000)
     seg = "".join(f'<button type="button" data-i="{i}" aria-pressed="{"true" if r["spend"] == 30000 else "false"}">{inr(r["spend"]).replace(",000", "k")}</button>' for i, r in enumerate(rows))
     return f'''<div class="worth" data-m='{e(json.dumps(data, ensure_ascii=False))}'>
 <div class="wh">Your monthly card spend <span class="seg" role="group" aria-label="Monthly spend">{seg}</span></div>
-<div class="big"><small>you get back about</small><br><span class="bt-v">–</span> <small>a year</small></div>
-<p class="feenote"></p>
+<div class="big"><small>you get back about</small><br><span class="bt-v">{d0["ts"] or "Not stated"}</span> <small>a year</small></div>
+<p class="feenote">{e(d0["n"])}</p>
 <div class="range" aria-hidden="true"><span class="zero"></span><span class="fill"></span><span class="dot"></span></div>
-<div class="rl"><div><b class="v-f">–</b>Low end: no bonus spends</div><div><b class="v-t">–</b>Typical spender</div><div><b class="v-b">–</b>High end: max the bonuses</div></div>
+<div class="rl"><div><b class="v-f">{d0["fs"] or "–"}</b>Low end: no bonus spends</div><div><b class="v-t">{d0["ts"] or "–"}</b>Typical spender</div><div><b class="v-b">{d0["bs"] or "–"}</b>High end: max the bonuses</div></div>
 <details class="how"><summary>How Kitto worked this out</summary>{how_list(card)}</details></div>'''
 
 
