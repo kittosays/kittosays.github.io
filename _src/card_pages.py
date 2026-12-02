@@ -116,7 +116,7 @@ CSS = """
 .prose .cc{margin:24px 0;font-size:16px;line-height:1.5}
 @media (min-width:700px){.ph{padding:30px}.dock .dv{display:block}.dock .open{flex:none}.chips{grid-template-columns:repeat(3,1fr)}}
 @media (max-width:900px){.ci{grid-template-columns:1fr}}
-@media (max-width:560px){.ph-top{flex-direction:column-reverse;gap:12px}.vstamp{transform:rotate(-2deg)}.ts{grid-template-columns:1fr}.kv{grid-template-columns:1fr;gap:2px}.kv dd{margin-bottom:8px}.vstamp{font-size:13px;padding:6px 9px}}
+@media (max-width:560px){.cfilt{flex-wrap:nowrap;overflow-x:auto;margin-left:-20px;margin-right:-20px;padding:0 20px 4px;scrollbar-width:none}.cfilt::-webkit-scrollbar{display:none}.cfilt button{flex:none}.ph-top{flex-direction:column-reverse;gap:12px}.vstamp{transform:rotate(-2deg)}.ts{grid-template-columns:1fr}.kv{grid-template-columns:1fr;gap:2px}.kv dd{margin-bottom:8px}.vstamp{font-size:13px;padding:6px 9px}}
 """
 
 VMAP = {"worth_it": ("worth", "check", "Worth it"), "skip_it": ("skip", "x", "Skip it"),
