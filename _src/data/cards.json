@@ -719,7 +719,7 @@
       "income": {
         "inr_year": null,
         "reason": "Not stated on the bank's page (per data hub)",
-        "bank_says": "Age 21–60; income Not stated"
+        "bank_says": "Indian resident, aged 21–60, salaried or self-employed; PAN mandatory; income Not stated"
       },
       "credit_history": {
         "value": "not_stated",
@@ -791,13 +791,22 @@
           "url": "https://www.bobcard.co.in/credit-card-types/bobcard-uni-goldx",
           "what": "fees, eligibility, rewards, lounge, forex, catches (data hub row)",
           "checked_on": "2026-12-02"
+        },
+        {
+          "url": "https://www.bobcard.co.in/credit-card-types/bobcard-uni-goldx",
+          "what": "1% assured, 5% Uni Store, coins don't expire, 0% forex, lifetime free (re-read 2 Dec)",
+          "checked_on": "2026-12-02"
         }
       ],
       "variants": [],
       "secured_by_fd": false,
       "kitto_link": false,
       "rewards": {
-        "programme": "uni-coins"
+        "programme": "uni-coins",
+        "notes": [
+          "Rewards do not expire",
+          "₹/gold value of a Uni coin not on page"
+        ]
       },
       "last_checked": "2026-12-02"
     },
@@ -1805,7 +1814,7 @@
           "example_is_kitto_maths": true
         }
       ],
-      "excluded": "No cashback on fuel, rent, utilities, insurance, wallets, education, jewellery, railways, tolls, govt, gaming, EMIs, or spends under ₹100",
+      "excluded": "Cashback not applicable on Merchant EMI & Flexipay EMI and on Utility, insurance, Fuel, Rent, Wallet, School & Educational Services, Jewelry, Railways etc.; from 1 Apr 2026 also Digital Gaming, Tolls and Government-related transactions",
       "point_value": {
         "applies": false,
         "basis": "Cashback, credited ~2 working days after statement"
@@ -1841,6 +1850,16 @@
           "url": "https://www.sbicard.com/en/personal/credit-cards/rewards/cashback-sbi-card.page",
           "what": "fees, eligibility, rewards, lounge, forex, catches (data hub row)",
           "checked_on": "2026-12-01"
+        },
+        {
+          "url": "https://www.sbicard.com/en/faq/cashback-sbi-card-faq.page",
+          "what": "5%/1% rates; ₹2,000 + ₹2,000 caps, ₹4,000 total",
+          "checked_on": "2026-12-02"
+        },
+        {
+          "url": "https://www.sbicard.com/sbi-card-en/assets/docs/pdf/cashback-revised.pdf",
+          "what": "Revision w.e.f. 1 Apr 2026: caps and new exclusions",
+          "checked_on": "2026-12-02"
         }
       ],
       "variants": [],
@@ -1849,9 +1868,13 @@
       "secured_by_fd": false,
       "kitto_link": false,
       "rewards": {
-        "programme": "direct-cashback"
+        "programme": "direct-cashback",
+        "notes": [
+          "Auto-credited to your SBI Card account within two days of your next statement",
+          "Caps: ₹2,000 online + ₹2,000 offline; never more than ₹4,000 a statement cycle"
+        ]
       },
-      "last_checked": "2026-12-01"
+      "last_checked": "2026-12-02"
     },
     {
       "id": "axis-ace",
@@ -1892,10 +1915,14 @@
       "earn": [
         {
           "category": "bills",
-          "bank_says": "5% on bills and recharges via Google Pay",
-          "plain": "5% back on bills and recharges paid through Google Pay",
+          "bank_says": "5% on bill payments (electricity, water, gas, LPG and broadband), DTH and mobile recharges through Google Pay (Android); capped at Rs. 500 per statement, combined capping for 5% & 4%",
+          "plain": "5% back on bills and recharges paid with this card in Google Pay on Android",
           "rate": {
-            "pct": 5
+            "pct": 5,
+            "cap": {
+              "inr": 500,
+              "per": "statement (shared with the 4%)"
+            }
           },
           "where": "on bills via Google Pay",
           "example": "Spend ₹3,000 on bills via Google Pay in a month → ₹150 back.",
@@ -1903,10 +1930,14 @@
         },
         {
           "category": "food_delivery",
-          "bank_says": "4% Swiggy, Zomato, Ola",
+          "bank_says": "Swiggy, Zomato and Ola 4% (combined cap with 5%: Rs. 500 per statement)",
           "plain": "4% back on Swiggy, Zomato and Ola",
           "rate": {
-            "pct": 4
+            "pct": 4,
+            "cap": {
+              "inr": 500,
+              "per": "statement (shared with the 5%)"
+            }
           },
           "where": "on Swiggy/Zomato",
           "example": "Spend ₹3,000 on Swiggy/Zomato in a month → ₹120 back.",
@@ -1914,8 +1945,8 @@
         },
         {
           "category": "other",
-          "bank_says": "1.5% everything else",
-          "plain": "1.5% back on everything else",
+          "bank_says": "All transactions ... except GPay, Preferred Merchants and excluded categories, will earn a base cashback of 1.5%",
+          "plain": "1.5% back on everything else, no cap",
           "rate": {
             "pct": 1.5
           },
@@ -1923,8 +1954,7 @@
           "example_is_kitto_maths": true
         }
       ],
-      "caps_note": "Caps: Not stated in data hub row (recheck)",
-      "excluded": "No cashback on fuel",
+      "excluded": "Utility spends on any platform other than Google Pay, fuel, EMI, wallet loads, cash advances, rent, gold/jewellery, insurance, education, government services, financial institutions, card fees",
       "point_value": {
         "applies": false,
         "basis": "Cashback stated as %"
@@ -1940,13 +1970,15 @@
       },
       "upi_linked": null,
       "catches": [
-        "No cashback on fuel.",
-        "1% fee on utilities above ₹25,000 a cycle, rent, and wallet loads above ₹10,000."
+        "The 5% and 4% share one ₹500 cap per statement.",
+        "Bills earn 5% only through Google Pay (Android); elsewhere utilities earn nothing.",
+        "No cashback on fuel, rent, wallet loads, insurance, education.",
+        "1% fee on utilities above ₹25,000 a cycle, rent, and wallet loads above ₹10,000 (hub, from Axis)."
       ],
       "verdict": {
         "value": "worth_it",
         "draft": true,
-        "line": "1.5% on everything is rare. Spend ₹10,000 in 45 days and year one is free."
+        "line": "1.5% on everything, uncapped. The 5%/4% bonuses share a ₹500 monthly cap."
       },
       "who_for": "Anyone wanting one simple cashback card",
       "take_if": [
@@ -1961,16 +1993,35 @@
           "url": "https://www.axis.bank.in/cards/credit-card/axis-bank-ace-credit-card",
           "what": "fees, eligibility, rewards, lounge, forex, catches (data hub row)",
           "checked_on": "2026-12-01"
+        },
+        {
+          "url": "https://www.axis.bank.in/docs/default-source/default-document-library/axis-bank-ace-credit-card-tncs.pdf?sfvrsn=a3effc42_6",
+          "what": "5%/4% rates, ₹500 combined cap, exclusions",
+          "checked_on": "2026-12-02"
+        },
+        {
+          "url": "https://www.axis.bank.in/docs/default-source/default-document-library/credit-card/terms-and-conditions-axis-bank-ace-credit-card.pdf",
+          "what": "1.5% base from 20 Apr 2024",
+          "checked_on": "2026-12-02"
         }
       ],
       "variants": [],
-      "conflicts": [],
+      "conflicts": [
+        {
+          "flag": "⚠",
+          "what": "Terms changing",
+          "bank_says": "Terms & Conditions of Axis Bank ACE Credit Card will be updated w.e.f 28th August'26 (revised terms not read)"
+        }
+      ],
       "secured_by_fd": false,
       "kitto_link": false,
       "rewards": {
-        "programme": "direct-cashback"
+        "programme": "direct-cashback",
+        "notes": [
+          "Money credited to the card account under the cashback scheme"
+        ]
       },
-      "last_checked": "2026-12-01"
+      "last_checked": "2026-12-02"
     },
     {
       "id": "flipkart-axis",
@@ -2042,7 +2093,7 @@
         },
         {
           "category": "other",
-          "bank_says": "1% elsewhere",
+          "bank_says": "Preferred merchants 4% (unlimited); Other eligible merchants 1% (unlimited)",
           "plain": "1% back on everything else",
           "rate": {
             "pct": 1
@@ -2051,7 +2102,7 @@
           "example_is_kitto_maths": true
         }
       ],
-      "excluded": "No cashback on fuel, rent, wallet, utilities, insurance, gold, EMI, gift cards",
+      "excluded": "Gift cards on Flipkart/Myntra, gold, EMI, cash advances, fees; utilities, telecom, fuel, jewellery/watch stores, insurance, financial institutions, rent, wallet loads, education, government services; transactions under ₹100",
       "point_value": {
         "applies": false,
         "basis": "Cashback stated as %"
@@ -2086,6 +2137,11 @@
           "url": "https://www.axis.bank.in/docs/default-source/default-document-library/cashback-tncs---final.pdf?sfvrsn=b55a0e1a_5",
           "what": "fees, eligibility, rewards, lounge, forex, catches (data hub row)",
           "checked_on": "2026-12-01"
+        },
+        {
+          "url": "https://www.axis.bank.in/docs/default-source/default-document-library/cashback-tncs---final.pdf?sfvrsn=b55a0e1a_5",
+          "what": "rates, quarterly caps, exclusions, crediting (re-read 2 Dec)",
+          "checked_on": "2026-12-02"
         }
       ],
       "variants": [],
@@ -2093,9 +2149,14 @@
       "secured_by_fd": false,
       "kitto_link": false,
       "rewards": {
-        "programme": "direct-cashback"
+        "programme": "direct-cashback",
+        "notes": [
+          "Credited three days before the next statement date",
+          "Caps run per statement quarter; unused cap is written off",
+          "Only Swiggy food delivery counts as a preferred merchant, not Instamart or Genie"
+        ]
       },
-      "last_checked": "2026-12-01"
+      "last_checked": "2026-12-02"
     },
     {
       "id": "airtel-axis",
@@ -2136,17 +2197,43 @@
       "earn": [
         {
           "category": "bills",
-          "bank_says": "25% on Airtel bills ... Bonus cashback capped at 1–2x your base cashback that month",
-          "plain": "25% back on Airtel bills, but only up to 1–2 times what you earn on your other spends",
+          "bank_says": "Airtel Mobile, Broadband, WiFi, and DTH bill payments (Airtel Thanks App) 25%; Max cap p.m is twice the base cashback earned",
+          "plain": "25% back on Airtel bills paid in the Airtel Thanks app, up to twice your 1% base cashback that month",
           "rate": {
             "pct": 25
           },
-          "example": "Pay a ₹1,000 Airtel bill → up to ₹250 back, BUT only if your other spends earned enough base cashback that month (bonus capped at 1–2x base). Spend nothing else and the bonus shrinks.",
+          "example": "Pay a ₹1,000 Airtel bill → ₹250 at 25%, BUT capped at twice your base cashback. If your other spends are ₹5,000 (₹50 base at 1%), Airtel cashback stops at ₹100.",
+          "example_is_kitto_maths": true
+        },
+        {
+          "category": "bills",
+          "bank_says": "Utility bills (gas, electricity) via Airtel Thanks App 10%; Max cap p.m is the base cashback earned",
+          "plain": "10% back on utility bills in the Airtel Thanks app, up to your base cashback that month",
+          "rate": {
+            "pct": 10
+          },
+          "where": "on utility bills in Airtel Thanks",
+          "example": "Pay ₹3,000 of utility bills in Airtel Thanks → ₹300 at 10%, BUT capped at your base cashback: with ₹5,000 of other spends (₹50), you get ₹50.",
+          "example_is_kitto_maths": true
+        },
+        {
+          "category": "food_delivery",
+          "bank_says": "10% on Zomato, Blinkit, and District Movies, capped at ₹200 per partner per month (min order ₹499 on Zomato and Blinkit)",
+          "plain": "10% back on Zomato, Blinkit and District, up to ₹200 each a month",
+          "rate": {
+            "pct": 10,
+            "cap": {
+              "inr": 200,
+              "per": "month per partner"
+            }
+          },
+          "where": "on Zomato (₹499+ orders)",
+          "example": "Spend ₹3,000 on Zomato (₹499+ orders) in a month → ₹200 back (capped at ₹200 a month per partner).",
           "example_is_kitto_maths": true
         },
         {
           "category": "other",
-          "bank_says": "1% elsewhere",
+          "bank_says": "All other spends earn 1% base cashback",
           "plain": "1% back on everything else",
           "rate": {
             "pct": 1
@@ -2177,7 +2264,7 @@
       "verdict": {
         "value": "claws_out",
         "draft": true,
-        "line": "The 25% only unlocks if you also spend elsewhere on this card."
+        "line": "25% on Airtel bills sounds big, but it's capped at twice your 1% base. You only get it by spending elsewhere on this card."
       },
       "who_for": "Airtel users who'll also use it for daily spends",
       "take_if": [
@@ -2191,16 +2278,30 @@
           "url": "https://axis.bank.in/cards/credit-card/airtel-axis-bank-credit-card",
           "what": "fees, eligibility, rewards, lounge, forex, catches (data hub row)",
           "checked_on": "2026-12-01"
+        },
+        {
+          "url": "https://axis.bank.in/cards/credit-card/airtel-axis-bank-credit-card",
+          "what": "25%/10% rates and caps tied to base cashback; 10% partner offers; joining fee",
+          "checked_on": "2026-12-02"
         }
       ],
       "variants": [],
-      "conflicts": [],
+      "conflicts": [
+        {
+          "flag": "⚠",
+          "what": "Terms changing",
+          "bank_says": "Terms & Conditions will be updated w.e.f 28th August'26 (revised terms not read)"
+        }
+      ],
       "secured_by_fd": false,
       "kitto_link": false,
       "rewards": {
-        "programme": "direct-cashback"
+        "programme": "direct-cashback",
+        "notes": [
+          "Cashback is credited to the credit card statement"
+        ]
       },
-      "last_checked": "2026-12-01"
+      "last_checked": "2026-12-02"
     },
     {
       "id": "hdfc-millennia",
@@ -2389,7 +2490,7 @@
           "example_is_kitto_maths": true
         }
       ],
-      "caps_note": "Caps not stated on page",
+      "caps_note": "Caps not stated on HDFC's card page (they're in linked PDFs not yet read)",
       "welcome": "12 months free Swiggy One",
       "excluded": "Not stated in data hub row",
       "point_value": {
@@ -2426,6 +2527,11 @@
           "url": "https://www.hdfc.bank.in/credit-cards/swiggy-ornge-hdfc-bank-credit-card",
           "what": "fees, eligibility, rewards, lounge, forex, catches (data hub row)",
           "checked_on": "2026-12-01"
+        },
+        {
+          "url": "https://www.hdfc.bank.in/credit-cards/swiggy-ornge-hdfc-bank-credit-card",
+          "what": "5%/1% rates, ₹249 minimum, statement credit, ₹1.5 lakh renewal waiver",
+          "checked_on": "2026-12-02"
         }
       ],
       "variants": [],
@@ -2433,9 +2539,12 @@
       "secured_by_fd": false,
       "kitto_link": false,
       "rewards": {
-        "programme": "direct-cashback"
+        "programme": "direct-cashback",
+        "notes": [
+          "Credited as statement credit; auto-redeemed against the outstanding amount"
+        ]
       },
-      "last_checked": "2026-12-01"
+      "last_checked": "2026-12-02"
     },
     {
       "id": "kotak-cashback-plus",
@@ -2667,7 +2776,7 @@
           "example_is_kitto_maths": true
         }
       ],
-      "excluded": "No cashback under ₹100, fuel, cash, quasi-cash",
+      "excluded": "Transactions below ₹100, select MCCs, fuel, ATM cash withdrawals, quasi-cash",
       "point_value": {
         "applies": false,
         "basis": "Cashback, auto-credited"
@@ -2714,6 +2823,11 @@
           "url": "https://www.bobcard.co.in/view-cards/bobcard-cashback",
           "what": "fees, eligibility, rewards, lounge, forex, catches (data hub row)",
           "checked_on": "2026-12-02"
+        },
+        {
+          "url": "https://www.bobcard.co.in/view-cards/bobcard-cashback",
+          "what": "5% (₹1,500/month) with 4+ transactions, 1%, fee plans, exclusions (re-read 2 Dec)",
+          "checked_on": "2026-12-02"
         }
       ],
       "conflicts": [],
@@ -2721,7 +2835,11 @@
       "secured_by_fd": false,
       "kitto_link": false,
       "rewards": {
-        "programme": "direct-cashback"
+        "programme": "direct-cashback",
+        "notes": [
+          "Auto-credited to your card account statement every month",
+          "Computed on net eligible spends"
+        ]
       },
       "last_checked": "2026-12-02"
     },
@@ -2769,13 +2887,13 @@
       "earn": [
         {
           "category": "online_shopping",
-          "bank_says": "3% online (5% above ₹10,000 a cycle) ... Cap ₹1,500 a cycle",
-          "plain": "3% back online, 5% once you pass ₹10,000 that cycle",
+          "bank_says": "3% Cashback on online spends up to ₹10,000; 5% Cashback on incremental online spends above ₹10,000. Cashback on online spends capped at ₹1,000 in a statement cycle",
+          "plain": "3% back on your first ₹10,000 online each cycle, 5% on the online spend above that, up to ₹1,000",
           "rate": {
             "pct": 3,
             "cap": {
-              "inr": 1500,
-              "per": "cycle"
+              "inr": 1000,
+              "per": "cycle (online)"
             }
           },
           "example": "Spend ₹5,000 on online shopping in a month → ₹150 back.",
@@ -2783,14 +2901,10 @@
         },
         {
           "category": "upi",
-          "bank_says": "1% UPI via IDFC FIRST app",
-          "plain": "1% back on UPI, only through the IDFC FIRST app",
+          "bank_says": "1% Cashback on UPI spends done via IDFC FIRST Bank App",
+          "plain": "1% back on UPI paid through the IDFC FIRST app (not GPay/PhonePe/Paytm)",
           "rate": {
-            "pct": 1,
-            "cap": {
-              "inr": 1500,
-              "per": "cycle"
-            }
+            "pct": 1
           },
           "where": "by UPI in the IDFC FIRST app",
           "example": "Spend ₹5,000 by UPI in the IDFC FIRST app in a month → ₹50 back.",
@@ -2798,14 +2912,10 @@
         },
         {
           "category": "other",
-          "bank_says": "1% in-store",
-          "plain": "1% back in shops",
+          "bank_says": "1% Cashback on in-store card swipe. Total Cashback capped at ₹1,500 in a statement cycle",
+          "plain": "1% back in shops; all cashback together capped at ₹1,500 a cycle",
           "rate": {
-            "pct": 1,
-            "cap": {
-              "inr": 1500,
-              "per": "cycle"
-            }
+            "pct": 1
           },
           "example": "Spend ₹5,000 on everything else in a month → ₹50 back.",
           "example_is_kitto_maths": true
@@ -2847,6 +2957,11 @@
           "url": "https://www.idfcfirst.bank.in/credit-card/hello-cashback-credit-card",
           "what": "fees, eligibility, rewards, lounge, forex, catches (data hub row)",
           "checked_on": "2026-12-02"
+        },
+        {
+          "url": "https://www.idfcfirst.bank.in/credit-card/hello-cashback-credit-card",
+          "what": "rates, ₹1,000 online / ₹1,500 total caps, fee reversal, FD ₹10,000, zero forex (re-read 2 Dec)",
+          "checked_on": "2026-12-02"
         }
       ],
       "variants": [],
@@ -2854,8 +2969,14 @@
       "partner": null,
       "kitto_link": false,
       "rewards": {
-        "programme": "direct-cashback"
+        "programme": "direct-cashback",
+        "notes": [
+          "Extra 1% on hotels and flights booked through the bank app"
+        ]
       },
+      "corrections": [
+        "Online cap ₹1,000 a cycle added (inside ₹1,500 total); 5% applies only above ₹10,000 online"
+      ],
       "last_checked": "2026-12-02"
     },
     {
@@ -2896,13 +3017,14 @@
       "earn": [
         {
           "category": "groceries",
-          "bank_says": "5% on 2 category packs you pick (dining, travel, grocery, electronics, fashion)",
-          "plain": "5% back on 2 categories you choose, e.g. groceries and dining",
+          "bank_says": "5% CashBack on choice of any two following packs: Dining & Entertainment (BookMyShow, Zomato), Travel (MakeMyTrip, Uber), Grocery (Blinkit, Reliance Smart Bazaar), Electronics (Croma, Reliance Digital), Fashion (Nykaa, Myntra)",
+          "plain": "5% back on the named apps in 2 packs you choose (e.g. Grocery: Blinkit, Reliance Smart Bazaar)",
           "rate": {
             "pct": 5,
-            "paid_as": "CashPoints"
+            "paid_as": "PIXEL CashPoints"
           },
-          "example": "Spend ₹5,000 on groceries in a month → ₹250 back as CashPoints.",
+          "where": "on Blinkit (if you pick the Grocery pack)",
+          "example": "Spend ₹5,000 on Blinkit (if you pick the Grocery pack) in a month → ₹250 back as PIXEL CashPoints.",
           "example_is_kitto_maths": true
         },
         {
@@ -2911,10 +3033,10 @@
           "plain": "3% back on one of Amazon, Flipkart or PayZapp (you pick)",
           "rate": {
             "pct": 3,
-            "paid_as": "CashPoints"
+            "paid_as": "PIXEL CashPoints"
           },
           "where": "on your chosen app (Amazon, Flipkart or PayZapp)",
-          "example": "Spend ₹5,000 on your chosen app (Amazon, Flipkart or PayZapp) in a month → ₹150 back as CashPoints.",
+          "example": "Spend ₹5,000 on your chosen app (Amazon, Flipkart or PayZapp) in a month → ₹150 back as PIXEL CashPoints.",
           "example_is_kitto_maths": true
         },
         {
@@ -2923,9 +3045,9 @@
           "plain": "1% back on UPI with the RuPay version",
           "rate": {
             "pct": 1,
-            "paid_as": "CashPoints"
+            "paid_as": "PIXEL CashPoints"
           },
-          "example": "Spend ₹5,000 on UPI payments in a month → ₹50 back as CashPoints.",
+          "example": "Spend ₹5,000 on UPI payments in a month → ₹50 back as PIXEL CashPoints.",
           "example_is_kitto_maths": true
         }
       ],
@@ -2933,7 +3055,7 @@
       "excluded": "Not stated in data hub row",
       "point_value": {
         "applies": false,
-        "basis": "Rates stated as %; paid as CashPoints redeemable via PayZapp wallet (1,000 min)"
+        "basis": "Rates stated as %; paid as PIXEL CashPoints; ₹ value of a CashPoint not on page"
       },
       "lounge": {
         "any": false,
@@ -2945,7 +3067,9 @@
       },
       "upi_linked": null,
       "catches": [
-        "Cashback lands as CashPoints in PayZapp (1,000 minimum to redeem).",
+        "Cashback lands as PIXEL CashPoints in PayZapp; redeem at 1,000 into the PayZapp wallet, then buy brand vouchers.",
+        "₹ value of a PIXEL CashPoint isn't stated.",
+        "Caps not stated on HDFC's page.",
         "Apply only through the PayZapp app."
       ],
       "variants": [
@@ -2961,7 +3085,7 @@
           "id": "fd-backed",
           "secured_by_fd": true,
           "differs": {
-            "eligibility": "FD-backed version needs no income proof"
+            "eligibility": "FD-backed version needs no income proof; limit up to 90% of FD value; lien on the FD"
           },
           "bank_says": "FD-backed version needs no income proof"
         }
@@ -2983,15 +3107,26 @@
           "url": "https://hdfc.bank.in/credit-cards/pixel-play-credit-card",
           "what": "fees, eligibility, rewards, lounge, forex, catches (data hub row)",
           "checked_on": "2026-12-01"
+        },
+        {
+          "url": "https://hdfc.bank.in/credit-cards/pixel-play-credit-card",
+          "what": "packs, 3%, UPI 1% (RuPay), PIXEL CashPoints, fees, 3.5% forex, FD variant",
+          "checked_on": "2026-12-02"
         }
       ],
-      "conflicts": [],
+      "conflicts": [
+        {
+          "flag": "⚠",
+          "what": "Rates in FAQ",
+          "bank_says": "Main benefits: 5% on 2 packs, 3% on one platform; an FAQ says '1% CashBack on all transactions, 5% on SmartBuy purchases'"
+        }
+      ],
       "secured_by_fd": false,
       "kitto_link": false,
       "rewards": {
-        "programme": "hdfc-cashpoints"
+        "programme": "pixel-cashpoints"
       },
-      "last_checked": "2026-12-01"
+      "last_checked": "2026-12-02"
     },
     {
       "id": "hdfc-upi-rupay",
@@ -3511,12 +3646,12 @@
       "earn": [
         {
           "category": "upi",
-          "bank_says": "3% on super.money UPI QR payments (capped at what you earn elsewhere, min ₹100)",
+          "bank_says": "3% on QR Transactions done on/through the super.money Platform, capped at the total cashback earned from other UPI and non-UPI spends in the same statement cycle (if that is under INR 100, super.money cashback is capped at INR 100)",
           "plain": "3% back on UPI QR payments in the super.money app, but only up to what you earn on other spends",
           "rate": {
             "pct": 3
           },
-          "example": "Pay ₹5,000 by UPI QR in super.money → up to ₹150 back, BUT capped at the cashback you earned elsewhere that month. Spend ₹5,000 elsewhere (₹50 at 1%) and UPI pays only ₹50.",
+          "example": "Pay ₹5,000 by UPI QR in super.money → ₹150 at 3%, BUT capped at the cashback earned elsewhere (minimum cap ₹100). With ₹5,000 of other spends (₹50), UPI pays ₹100.",
           "example_is_kitto_maths": true
         },
         {
@@ -3530,7 +3665,7 @@
           "example_is_kitto_maths": true
         }
       ],
-      "excluded": "No cashback under ₹100 per transaction, or on rent, fuel, utilities, EMI",
+      "excluded": "Repayments, utilities, fuel, jewellery/watch stores, cash, wallet loads, insurance, education, government, financial institutions, rent, EMI, telecom, gift cards, tolls; spends below ₹100",
       "point_value": {
         "applies": false,
         "basis": "Cashback stated as %"
@@ -3546,8 +3681,9 @@
       "upi_linked": true,
       "upi_basis": "Card name: RuPay; UPI QR rewards",
       "catches": [
-        "3% on UPI only matches your other cashback.",
-        "No cashback under ₹100, or on rent, fuel, utilities, EMI."
+        "3% on UPI is capped at your other cashback (at least ₹100).",
+        "No cashback under ₹100, or on utilities, telecom, rent, fuel, EMI.",
+        "Cashback forfeited if you miss the minimum due."
       ],
       "verdict": {
         "value": "worth_it",
@@ -3566,6 +3702,11 @@
           "url": "https://www.axis.bank.in/docs/default-source/default-document-library/credit-cards/axis-bank-supermoney-rupay-credit-card.pdf?sfvrsn=b2de24db_4",
           "what": "fees, eligibility, rewards, lounge, forex, catches (data hub row)",
           "checked_on": "2026-12-01"
+        },
+        {
+          "url": "https://www.axis.bank.in/docs/default-source/default-document-library/credit-cards/axis-bank-supermoney-rupay-credit-card.pdf?sfvrsn=b2de24db_4",
+          "what": "3%/1% rates, ₹100 cap floor, exclusions, crediting (re-read 2 Dec)",
+          "checked_on": "2026-12-02"
         }
       ],
       "variants": [],
@@ -3573,9 +3714,13 @@
       "secured_by_fd": false,
       "kitto_link": false,
       "rewards": {
-        "programme": "direct-cashback"
+        "programme": "direct-cashback",
+        "notes": [
+          "Credited 3 days before the next statement date",
+          "Unpaid surplus carries forward for two statement cycles"
+        ]
       },
-      "last_checked": "2026-12-01"
+      "last_checked": "2026-12-02"
     },
     {
       "id": "idfc-first-earn",
@@ -3595,7 +3740,7 @@
         "joining": {
           "inr": 0,
           "gst_extra": true,
-          "bank_says": "₹0 for a limited period, else ₹499 + GST"
+          "bank_says": "₹0 during a limited-time offer for cards issued on or after 16 Dec'25; regular ₹499 + GST"
         },
         "annual": {
           "inr": 499,
@@ -3623,7 +3768,7 @@
       "earn": [
         {
           "category": "upi",
-          "bank_says": "1% cashback on UPI via IDFC FIRST app; ... cap ₹500 a cycle",
+          "bank_says": "1% Cashback on UPI spends via the IDFC FIRST Bank mobile app; cap ₹500 a statement cycle",
           "plain": "1% back on UPI paid through the IDFC FIRST app",
           "rate": {
             "pct": 1,
@@ -3637,9 +3782,9 @@
           "example_is_kitto_maths": true
         },
         {
-          "category": "other",
-          "bank_says": "0.5% elsewhere",
-          "plain": "0.5% back on everything else",
+          "category": "online_shopping",
+          "bank_says": "0.5% on UPI spends through other apps and on all online spends; 0.5% on utility, insurance and wallet loads",
+          "plain": "0.5% back on UPI via other apps, online spends, bills, insurance and wallet loads",
           "rate": {
             "pct": 0.5,
             "cap": {
@@ -3647,11 +3792,12 @@
               "per": "cycle"
             }
           },
-          "example": "Spend ₹5,000 on everything else in a month → ₹25 back.",
+          "where": "by UPI on GPay/PhonePe or online",
+          "example": "Spend ₹5,000 by UPI on GPay/PhonePe or online in a month → ₹25 back.",
           "example_is_kitto_maths": true
         }
       ],
-      "excluded": "Not stated in data hub row",
+      "excluded": "Cash withdrawal and EMI transactions; spends beyond the credit limit",
       "point_value": {
         "applies": false,
         "basis": "Cashback stated as %"
@@ -3667,10 +3813,10 @@
       "upi_linked": true,
       "upi_basis": "Card name: RuPay; UPI cashback",
       "catches": [
-        "Merchant UPI only (no sending to people).",
-        "Rent 1% (min ₹249 + GST).",
+        "Merchant UPI only (no sending to people or other cards).",
+        "Cashback is forfeited for a statement if you don't pay at least the minimum due by the due date.",
         "Physical card ₹199 + GST.",
-        "Free joining is a limited-period offer."
+        "Rent 1% (min ₹249 + GST) per data hub."
       ],
       "verdict": {
         "value": "worth_it",
@@ -3689,6 +3835,11 @@
           "url": "https://www.idfcfirst.bank.in/credit-card/secured-rupay-credit-card",
           "what": "fees, eligibility, rewards, lounge, forex, catches (data hub row)",
           "checked_on": "2026-12-02"
+        },
+        {
+          "url": "https://www.idfcfirst.bank.in/credit-card/secured-rupay-credit-card",
+          "what": "1%/0.5% rates, ₹500 cap, crediting rule, fees, FD ₹5,000, zero forex (re-read 2 Dec)",
+          "checked_on": "2026-12-02"
         }
       ],
       "variants": [],
@@ -3696,7 +3847,11 @@
       "partner": null,
       "kitto_link": false,
       "rewards": {
-        "programme": "direct-cashback"
+        "programme": "direct-cashback",
+        "notes": [
+          "Credited 1 day after the Payment Due Date, only if the minimum due is paid",
+          "First-transaction bonus: 10% cashback up to ₹250 within 15 days of card generation"
+        ]
       },
       "last_checked": "2026-12-02"
     },

@@ -189,10 +189,10 @@
       ]
     },
     "uni-coins": {
-      "name": "Uni Coins",
-      "run_by": "partner (Uni), card by BOBCARD",
+      "name": "Uni coins",
+      "run_by": "co-brand partner (Uniorbit Platform Services) with BOBCARD",
       "scope": "Not stated",
-      "how_it_works": "Per data hub: 1% back as Uni Coins that convert to 24k gold; coins don't expire. Not rechecked on the bank's site in this pass.",
+      "how_it_works": "Rewards come as Uni coins: 1% assured on spends, 5% on Uni Store vouchers. They don't expire. BOBCARD's page doesn't state a ₹ or gold value per coin.",
       "sources": [
         {
           "url": "https://www.bobcard.co.in/credit-card-types/bobcard-uni-goldx",
@@ -204,8 +204,20 @@
       "name": "Direct cashback",
       "run_by": "bank",
       "scope": "Per card",
-      "how_it_works": "Cashback is credited to the card account; no points to convert. Per data hub rows; not rechecked in this pass.",
+      "how_it_works": "Cashback is credited straight to the card account or statement; no points to convert. Timing and caps are on each card.",
       "sources": []
+    },
+    "pixel-cashpoints": {
+      "name": "PIXEL CashPoints (PayZapp)",
+      "run_by": "bank (HDFC) via PayZapp",
+      "scope": "Per PIXEL card, managed in the PayZapp app",
+      "how_it_works": "Cashback is credited as PIXEL CashPoints; after 1,000 they can be redeemed to the PayZapp wallet and used for brand vouchers in PayZapp. Valid 2 years. ₹ value per CashPoint not stated.",
+      "sources": [
+        {
+          "url": "https://hdfc.bank.in/credit-cards/pixel-play-credit-card",
+          "checked_on": "2026-12-02"
+        }
+      ]
     }
   }
 }
