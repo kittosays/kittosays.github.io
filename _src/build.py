@@ -63,13 +63,13 @@ CSS = """
 :root{--bg:#F7F5F2;--surface:#fff;--ink:#17151C;--mute:#5B5766;--line:#E8E4EE;--accent:#7A62DD;--lilac:#C4B2FF;--soft:#F1ECFF;--good:#6A50D8;--bad:#C2412D;--shadow:0 1px 2px rgba(23,21,28,.04),0 8px 24px rgba(23,21,28,.06)}
 [data-theme=dark]{--bg:#121016;--surface:#1C1A22;--ink:#F3F0F7;--mute:#A9A3B6;--line:#2C2934;--accent:#C4B2FF;--lilac:#C4B2FF;--soft:#26213A;--good:#C4B2FF;--bad:#FF9A88;--shadow:0 1px 2px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.25)}
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-padding-top:90px}
+html{scroll-padding-top:100px}
 body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,-apple-system,sans-serif;-webkit-font-smoothing:antialiased;transition:background .2s,color .2s}
 a{color:inherit}
 .ic{flex:none;vertical-align:middle}
 .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
 .nav{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:saturate(1.4) blur(10px);border-bottom:1px solid var(--line)}
-.nav .wrap{display:flex;align-items:center;gap:18px;height:64px}
+.nav{padding-bottom:16px}.nav .wrap{display:flex;align-items:center;gap:18px;height:58px}
 .logo{display:flex;align-items:center;gap:10px;text-decoration:none;font:800 24px/1 'Bricolage Grotesque',sans-serif;letter-spacing:-.5px}
 .logo img{width:36px;height:36px}.logo b{color:var(--accent)}
 .nav nav{display:flex;gap:4px;margin-left:auto}
@@ -173,28 +173,23 @@ footer .support{font-weight:600;color:var(--ink)}
 .btn2.done{background:var(--soft);border-color:var(--accent);color:var(--accent);animation:k-pop .35s cubic-bezier(.16,1,.3,1)}
 @keyframes k-pop{0%{transform:scale(.92)}100%{transform:scale(1)}}
 details .more{animation:k-fade .35s ease}@keyframes k-fade{from{opacity:0;transform:translateY(-4px)}}
-.walk{position:fixed;top:68px;left:0;right:0;height:34px;z-index:21;pointer-events:none;opacity:0;transition:opacity .3s}
+.walk{position:fixed;top:0;left:0;right:0;height:75px;z-index:21;pointer-events:none;opacity:0;transition:opacity .3s}
 .walk.on{opacity:1}
-.walk .trail{position:absolute;left:0;top:29px;height:3px;width:calc(var(--x,0px) + 20px);background:var(--accent);border-radius:0 3px 3px 0}
-.walk .wk{position:absolute;left:0;top:0;width:42px;height:31px;transform:translateX(var(--x,0px));transition:transform .12s linear}
+.walk .trail{position:absolute;left:0;top:73px;height:2px;width:calc(var(--x,0px) + 12px);background:var(--accent);border-radius:0 2px 2px 0}
+.walk .wk{position:absolute;left:0;top:52px;width:30px;height:22px;transform:translateX(var(--x,0px));transition:transform .12s linear}
 .walk .wk svg{position:absolute;left:0;bottom:0;overflow:visible}
-.walk .kw-walk{width:42px;height:30px;display:none}
-.walk .kw-sit{width:31px;height:31px;left:5px!important;animation:k-sit .25s ease-out}
+.walk .kw-walk{width:30px;height:21.5px;display:none}
+.walk .kw-sit{width:21px;height:21px;left:4px!important;bottom:-1px!important;animation:k-sit .25s ease-out}
 .walk.moving .kw-walk{display:block}.walk.moving .kw-sit{display:none}
 .walk.left .kw-walk{transform:scaleX(-1)}
-.kw-walk .lg{transform-box:fill-box;transform-origin:50% 8%}
-.walk.moving .lg.a{animation:k-step .42s ease-in-out infinite}
-.walk.moving .lg.b{animation:k-step .42s ease-in-out infinite reverse}
-.walk.moving .bd{animation:k-bob .21s ease-in-out infinite alternate}
-.kw-walk .tl{transform-box:fill-box;transform-origin:100% 100%}
-.walk.moving .tl{animation:k-sway .42s ease-in-out infinite alternate}
-@keyframes k-step{0%,100%{transform:rotate(24deg)}50%{transform:rotate(-24deg)}}
-@keyframes k-bob{to{transform:translateY(-1.5px)}}
-@keyframes k-sway{from{transform:rotate(-8deg)}to{transform:rotate(8deg)}}
-@keyframes k-sit{0%{transform:translateY(-5px) scale(.9)}60%{transform:translateY(1px) scale(1.04,.96)}100%{transform:none}}
+@keyframes k-sit{0%{transform:translateY(-4px) scale(.9)}60%{transform:translateY(1px) scale(1.04,.96)}100%{transform:none}}
 .walk .k-tail{animation:k-wait 1.3s ease-in-out infinite}
 @keyframes k-wait{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(13deg)}}
 .walk .k-shut{animation-duration:4s}.walk .k-open{animation-duration:4s}
+@media (hover:hover) and (pointer:fine){body{cursor:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%2728%27%20height%3D%2728%27%20viewBox%3D%270%200%2032%2032%27%3E%3Cg%20transform%3D%27rotate%28-15%2016%2016%29%27%20fill%3D%27%23fff%27%20stroke%3D%27%2317151C%27%20stroke-width%3D%271.6%27%3E%3Cpath%20d%3D%27M16%2015c3.6%200%208%204.6%208%208.4%200%202.6-2.1%203.6-4%203.2-1.6-.3-2.6-.8-4-.8s-2.4.5-4%20.8c-1.9.4-4-.6-4-3.2C8%2019.6%2012.4%2015%2016%2015z%27/%3E%3Cellipse%20cx%3D%276.6%27%20cy%3D%2714.6%27%20rx%3D%272.8%27%20ry%3D%273.3%27/%3E%3Cellipse%20cx%3D%2711.6%27%20cy%3D%278.8%27%20rx%3D%272.8%27%20ry%3D%273.3%27/%3E%3Cellipse%20cx%3D%2720.4%27%20cy%3D%278.8%27%20rx%3D%272.8%27%20ry%3D%273.3%27/%3E%3Cellipse%20cx%3D%2725.4%27%20cy%3D%2714.6%27%20rx%3D%272.8%27%20ry%3D%273.3%27/%3E%3C/g%3E%3C/svg%3E") 9 6,auto}a,button,summary,label,select,[role=button],.need,.card summary{cursor:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%2728%27%20height%3D%2728%27%20viewBox%3D%270%200%2032%2032%27%3E%3Cg%20transform%3D%27rotate%28-15%2016%2016%29%27%20fill%3D%27%23C4B2FF%27%20stroke%3D%27%2317151C%27%20stroke-width%3D%271.6%27%3E%3Cpath%20d%3D%27M16%2015c3.6%200%208%204.6%208%208.4%200%202.6-2.1%203.6-4%203.2-1.6-.3-2.6-.8-4-.8s-2.4.5-4%20.8c-1.9.4-4-.6-4-3.2C8%2019.6%2012.4%2015%2016%2015z%27/%3E%3Cellipse%20cx%3D%276.6%27%20cy%3D%2714.6%27%20rx%3D%272.8%27%20ry%3D%273.3%27/%3E%3Cellipse%20cx%3D%2711.2%27%20cy%3D%276.3%27%20rx%3D%272.8%27%20ry%3D%273.3%27/%3E%3Cellipse%20cx%3D%2720.4%27%20cy%3D%278.8%27%20rx%3D%272.8%27%20ry%3D%273.3%27/%3E%3Cellipse%20cx%3D%2725.4%27%20cy%3D%2714.6%27%20rx%3D%272.8%27%20ry%3D%273.3%27/%3E%3C/g%3E%3C/svg%3E") 9 4,pointer}input,textarea,[contenteditable]{cursor:text}}
+.stamp{position:fixed;width:26px;height:26px;margin:-13px 0 0 -13px;pointer-events:none;z-index:60;color:var(--accent);animation:k-stamp .6s ease-out forwards}
+.stamp svg{width:100%;height:100%;display:block}
+@keyframes k-stamp{0%{opacity:0;transform:scale(.4) rotate(var(--r))}25%{opacity:.9;transform:scale(1.1) rotate(var(--r))}100%{opacity:0;transform:scale(1) rotate(var(--r))}}
 .navcat svg{width:38px;height:38px;overflow:visible}
 .logo:hover .k-open{opacity:0}.logo:hover .k-shut{opacity:1}
 .logo:hover .k-ear{animation:k-twitch .5s ease-in-out}
@@ -213,7 +208,7 @@ details .more{animation:k-fade .35s ease}@keyframes k-fade{from{opacity:0;transf
 .tipbox b{color:var(--accent);white-space:nowrap}
 #welcome{font-weight:600;color:var(--accent);margin-top:10px;min-height:1em}
 .isnew{position:relative}.card.isnew h3:after,.post.isnew h3:after{content:"New";display:inline-block;vertical-align:middle;margin-left:8px;font:700 11px Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;background:var(--accent);color:var(--bg);border-radius:999px;padding:3px 8px}
-.peek{position:fixed;left:0;right:0;top:64px;z-index:18;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:13px;font-weight:600;color:var(--mute);pointer-events:none;opacity:0;transform:translateY(calc(var(--pull,0px) - 60px));transition:opacity .2s}
+.peek{position:fixed;left:0;right:0;top:75px;z-index:18;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:13px;font-weight:600;color:var(--mute);pointer-events:none;opacity:0;transform:translateY(calc(var(--pull,0px) - 60px));transition:opacity .2s}
 .peek.on{opacity:1}.peek .pk svg{width:44px;height:44px;transform:rotate(180deg)}
 .hero .cat{cursor:pointer}.hero .cat.purr svg{animation:k-purr .9s ease-in-out}
 @keyframes k-purr{0%,100%{transform:none}20%{transform:rotate(-4deg) scale(1.04)}40%{transform:rotate(4deg) scale(1.04)}60%{transform:rotate(-3deg)}80%{transform:rotate(2deg)}}
@@ -258,19 +253,7 @@ HEAD = """<!doctype html>
 <div class="peek" aria-hidden="true"><span class="pk">{mini}</span><span>Kitto's checking for fresh offers…</span></div>
 """
 FOOT = """<nav class="sitemap wrap" aria-label="Site map">{sitemap}</nav>
-<div class="walk" aria-hidden="true"><div class="trail"></div><div class="wk"><svg class="kw-walk" viewBox="0 0 140 100" aria-hidden="true"><g fill="none" stroke="#17151C" stroke-linecap="round" stroke-linejoin="round">
-<g class="tl"><path d="M34 54 C16 52 9 38 13 22" stroke-width="10"/><path d="M34 54 C16 52 9 38 13 22" stroke="#fff" stroke-width="4"/></g>
-<g class="lg b"><path d="M48 60 L48 93" stroke-width="11"/><path d="M48 60 L48 93" stroke="#E8E4EE" stroke-width="5"/></g>
-<g class="lg a"><path d="M90 60 L90 93" stroke-width="11"/><path d="M90 60 L90 93" stroke="#E8E4EE" stroke-width="5"/></g>
-<g class="bd"><ellipse cx="68" cy="58" rx="37" ry="20" fill="#fff" stroke-width="4"/>
-<path d="M93 30 L94 9 L107 22 Z" fill="#fff" stroke-width="4"/><path d="M111 21 L124 8 L126 30 Z" fill="#fff" stroke-width="4"/>
-<ellipse cx="108" cy="40" rx="23" ry="20" fill="#fff" stroke-width="4"/><path d="M114 22 L123 14 L123 27 Z" fill="#C4B2FF" stroke="none"/>
-<path d="M104 36 L121 35" stroke-width="4"/><path d="M105 37 C107 45 118 45 120 37" fill="#fff" stroke-width="3"/><circle cx="115" cy="39.5" r="3" fill="#17151C" stroke="none"/>
-<ellipse cx="110" cy="48" rx="5" ry="2.6" fill="#C4B2FF" stroke="none"/><path d="M126 42 L131 42 L128.5 45.5 Z" fill="#17151C" stroke-width="1.5"/>
-<path d="M123 50 Q126 52.5 129 49" stroke-width="2.5"/><path d="M120 45 L138 43M120 49 L137 52" stroke-width="2.5"/></g>
-<g class="lg a"><path d="M56 62 L56 94" stroke-width="11"/><path d="M56 62 L56 94" stroke="#fff" stroke-width="5"/></g>
-<g class="lg b"><path d="M98 61 L98 94" stroke-width="11"/><path d="M98 61 L98 94" stroke="#fff" stroke-width="5"/></g>
-</g></svg><span class="kw-sit">{mini}</span></div></div>
+<div class="walk" aria-hidden="true"><div class="trail"></div><div class="wk"><svg class="kw-walk" viewBox="0 0 140 100" aria-hidden="true"><g fill="none" stroke="#17151C" stroke-linecap="round" stroke-linejoin="round"><g class="tl"><path d="M34 56 C16 54 9 40 13 24" stroke-width="10"/><path d="M34 56 C16 54 9 40 13 24" stroke="#fff" stroke-width="4"/></g><g class="leg" data-i="1"><path stroke-width="10"/><path stroke="#E8E4EE" stroke-width="4.5"/></g><g class="leg" data-i="2"><path stroke-width="10"/><path stroke="#E8E4EE" stroke-width="4.5"/></g><g class="bd"><ellipse cx="68" cy="58" rx="37" ry="19" fill="#fff" stroke-width="4"/><path d="M93 30 L94 9 L107 22 Z" fill="#fff" stroke-width="4"/><path d="M111 21 L124 8 L126 30 Z" fill="#fff" stroke-width="4"/><ellipse cx="108" cy="40" rx="23" ry="20" fill="#fff" stroke-width="4"/><path d="M114 22 L123 14 L123 27 Z" fill="#C4B2FF" stroke="none"/><path d="M104 36 L121 35" stroke-width="4"/><path d="M105 37 C107 45 118 45 120 37" fill="#fff" stroke-width="3"/><circle cx="115" cy="39.5" r="3" fill="#17151C" stroke="none"/><ellipse cx="110" cy="48" rx="5" ry="2.6" fill="#C4B2FF" stroke="none"/><path d="M126 42 L131 42 L128.5 45.5 Z" fill="#17151C" stroke-width="1.5"/><path d="M123 50 Q126 52.5 129 49" stroke-width="2.5"/><path d="M120 45 L138 43M120 49 L137 52" stroke-width="2.5"/></g><g class="leg" data-i="0"><path stroke-width="10"/><path stroke="#fff" stroke-width="4.5"/></g><g class="leg" data-i="3"><path stroke-width="10"/><path stroke="#fff" stroke-width="4.5"/></g></g></svg><span class="kw-sit">{mini}</span></div></div>
 <footer><div class="wrap">
  <p class="support">{support}</p>
  <p>{disclaimer}</p>
@@ -292,10 +275,22 @@ let y0=null;const pk=document.querySelector('.peek');addEventListener('touchstar
 addEventListener('touchmove',e=>{{if(y0===null)return;const d=Math.max(0,e.touches[0].clientY-y0);pk.style.setProperty('--pull',Math.min(d*0.5,70)+'px');pk.classList.toggle('on',d>8)}},{{passive:true}});
 addEventListener('touchend',()=>{{y0=null;pk.classList.remove('on');pk.style.setProperty('--pull','0px')}},{{passive:true}});
 let taps=0,tt=0;document.querySelectorAll('.hero .cat').forEach(c=>c.addEventListener('click',()=>{{taps++;clearTimeout(tt);tt=setTimeout(()=>taps=0,1200);if(taps>=5){{taps=0;c.classList.remove('purr');void c.offsetWidth;c.classList.add('purr')}}}}))}})();
-(()=>{{const W=document.querySelector('.walk'),R=document.documentElement;let last=scrollY,t=0;
-function y(){{const max=R.scrollHeight-innerHeight;const p=max>0?Math.min(1,scrollY/max):0;R.style.setProperty('--p',p);W.style.setProperty('--x',Math.round(p*(innerWidth-46))+'px');W.classList.toggle('on',max>40&&scrollY>24)}}
-addEventListener('scroll',()=>{{y();const d=scrollY-last;last=scrollY;if(d)W.classList.toggle('left',d<0);W.classList.add('moving');clearTimeout(t);t=setTimeout(()=>W.classList.remove('moving'),380)}},{{passive:true}});
-addEventListener('resize',y);y()}})();
+(()=>{{const W=document.querySelector('.walk'),R=document.documentElement,reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const legs=[...W.querySelectorAll('.leg')].sort((a,b)=>a.dataset.i-b.dataset.i),BD=W.querySelector('.bd'),TL=W.querySelector('.tl');
+// 0 near-back, 1 far-back, 2 far-front, 3 near-front; diagonal pairs share a phase
+const L=[{{x:52,f:0,back:1}},{{x:44,f:Math.PI,back:1}},{{x:90,f:0,back:0}},{{x:98,f:Math.PI,back:0}}],HY=60,GY=95,ST=9,LIFT=4;
+let last=scrollY,t=0,ph=0,v=0,raf=0;
+function pose(){{L.forEach((l,i)=>{{const s=Math.sin(ph+l.f),c=Math.cos(ph+l.f);const fx=l.x+ST*s,fy=GY-LIFT*Math.max(0,c);
+const dd=`M${{l.x}} ${{HY}}L${{fx.toFixed(1)}} ${{fy.toFixed(1)}}`;
+legs[i].querySelectorAll('path').forEach(p=>p.setAttribute('d',dd))}});
+BD.setAttribute('transform',`translate(0 ${{(-1.6*Math.abs(Math.sin(ph))).toFixed(2)}})`);TL.setAttribute('transform',`rotate(${{(7*Math.sin(ph)).toFixed(1)}} 34 56)`)}}
+function tick(){{ph+=v;v*=.9;pose();raf=v>.01?requestAnimationFrame(tick):0}}
+function y(){{const max=R.scrollHeight-innerHeight;const p=max>0?Math.min(1,scrollY/max):0;R.style.setProperty('--p',p);W.style.setProperty('--x',Math.round(p*(innerWidth-34))+'px');W.classList.toggle('on',max>40&&scrollY>24)}}
+addEventListener('scroll',()=>{{y();const d=scrollY-last;last=scrollY;if(d)W.classList.toggle('left',d<0);W.classList.add('moving');
+if(!reduce){{v=Math.min(.55,Math.max(v,Math.abs(d)*.02));if(!raf)raf=requestAnimationFrame(tick)}}clearTimeout(t);t=setTimeout(()=>W.classList.remove('moving'),380)}},{{passive:true}});
+addEventListener('resize',y);pose();y()}})();
+(()=>{{if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;const P='<svg viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><path d="M16 15c3.6 0 8 4.6 8 8.4 0 2.6-2.1 3.6-4 3.2-1.6-.3-2.6-.8-4-.8s-2.4.5-4 .8c-1.9.4-4-.6-4-3.2C8 19.6 12.4 15 16 15z"/><ellipse cx="6.6" cy="14.6" rx="2.8" ry="3.3"/><ellipse cx="11.6" cy="8.8" rx="2.8" ry="3.3"/><ellipse cx="20.4" cy="8.8" rx="2.8" ry="3.3"/><ellipse cx="25.4" cy="14.6" rx="2.8" ry="3.3"/></svg>';
+let n=0;addEventListener('pointerdown',e=>{{if(n>5||e.button>0)return;const t=e.target.closest('input,textarea,select');if(t)return;const d=document.createElement('span');d.className='stamp';d.innerHTML=P;d.style.left=e.clientX+'px';d.style.top=e.clientY+'px';d.style.setProperty('--r',(Math.random()*40-20).toFixed(0)+'deg');document.body.appendChild(d);n++;setTimeout(()=>{{d.remove();n--}},650)}},{{passive:true}})}})();
 (()=>{{const els=document.querySelectorAll('.card,.post,.need');if(!('IntersectionObserver' in window)){{els.forEach(x=>x.classList.add('in'));return}}const io=new IntersectionObserver(es=>es.forEach(en=>{{if(en.isIntersecting){{en.target.classList.add('in');io.unobserve(en.target)}}}}),{{rootMargin:'0px 0px -6% 0px'}});els.forEach((x,i)=>{{x.style.transitionDelay=Math.min(i%6,5)*40+'ms';io.observe(x)}})}})();
 </script>
 """
@@ -347,7 +342,7 @@ def build():
     picks = "".join(f'<li><a href="/?need={n["id"]}">{e(n["label"])}</a></li>' for n in data["needs"])
     blog = "".join(f'<li><a href="/blog/{p["slug"]}/">{e(p["title"].split(":")[0])}</a></li>' for p in posts[:6]) + '<li><a href="/blog/">All articles</a></li>'
     soc = "".join(f'<li><a class="fs" href="{e(x["url"])}" target="_blank" rel="noopener">{social_icon(x["name"],16)[0]}{x["name"]}</a></li>' for x in data.get("socials", []))
-    SITEMAP_HTML[0] = f'<div><h4>Kitto\'s picks</h4><ul>{picks}</ul></div><div><h4>Blog</h4><ul>{blog}</ul></div><div><h4>Follow Kitto</h4><ul>{soc}</ul></div><div><h4>More</h4><ul><li><a href="/">Home</a></li><li><a href="/sitemap.xml">Sitemap (XML)</a></li></ul></div>'
+    SITEMAP_HTML[0] = f'<div><h4>Kitto\'s picks</h4><ul>{picks}</ul></div><div><h4>Blog</h4><ul>{blog}</ul></div><div><h4>Follow Kitto</h4><ul>{soc}</ul></div><div><h4>More</h4><ul><li><a href="/">Home</a></li></ul></div>'
     # home
     tiles = "".join(f'<button class="need" type="button" data-need="{n["id"]}"><span class="ib">{icon(n["icon"])}</span><b>{e(n["label"])}</b><span>{e(n["blurb"])}</span></button>' for n in data["needs"])
     groups = ""
