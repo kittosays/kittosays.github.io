@@ -42,6 +42,12 @@
     "claws_out": "CLAWS OUT",
     "not_reviewed": "Not reviewed yet"
   },
+  "maths": {
+    "about": "Card pages show yearly value at these monthly spends, three ways: floor (all spend at the card's base rate), typical (this fixed mix, the same for every card), best case (spend placed in the card's best categories, up to the caps). The finder uses the visitor's own spends instead.",
+    "monthly_spends_inr": [15000, 30000, 50000],
+    "typical_mix_pct": {"groceries": 16, "food_delivery": 10, "dining": 6, "online_shopping": 16, "fuel": 10, "bills": 10, "upi": 16, "other": 16},
+    "gst_pct": 18
+  },
   "categories": {
     "about": "Spend categories match the finder's questions. example_spend_inr is the one fixed spend every card's example uses, so cards compare like for like.",
     "list": {

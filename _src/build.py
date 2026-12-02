@@ -7,9 +7,12 @@ Post front matter (top of each .md, then a blank line):
   updated: YYYY-MM-DD   (optional)
   offer: roar           (optional: shows that offer's card at the end)
   tags: Credit cards, First card
-In the body, {{offer:id}} drops an offer card anywhere."""
-import json, os, re, html, base64, datetime, math
+In the body, {{offer:id}} drops an offer card anywhere; {{card:id}} drops a card from data/cards.json.
+Card pages (/cards/) come from card_pages.py. KITTO_PREVIEW=1 shows draft verdicts, labelled Draft."""
+import json, os, re, html, base64, datetime, math, sys
 import markdown
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import card_pages
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SRC = os.path.join(ROOT, "_src")
@@ -225,7 +228,7 @@ footer{margin-top:28px}
 @media (prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}.js .card,.js .post,.js .need{opacity:1;transform:none}}
 @media (max-width:900px){.needs{grid-template-columns:repeat(2,1fr)}.needs .need:last-child{grid-column:1/-1}.grid,.posts{grid-template-columns:1fr}.hero .wrap{grid-template-columns:1fr}.hero .cat{display:none}.band{grid-template-columns:1fr}}
 @media (max-width:560px){.nav nav a{padding:8px}.hero{padding-top:32px}.need{padding:14px}.need span{display:none}}
-"""
+""" + card_pages.CSS
 
 HEAD = """<!doctype html>
 <html lang="en-IN">
@@ -245,7 +248,7 @@ HEAD = """<!doctype html>
 <body>
 <header class="nav"><div class="wrap">
  <a class="logo" href="/"><span class="navcat">{mini}</span><span>k<b>i</b>tto</span></a>
- <nav><a href="/" class="{on_picks}">Picks</a><a href="/blog/" class="{on_blog}">Blog</a></nav>
+ <nav><a href="/" class="{on_picks}">Picks</a><a href="/cards/" class="{on_cards}">Cards</a><a href="/blog/" class="{on_blog}">Blog</a></nav>
  <div class="socials">{socials}</div>
  <button class="theme" type="button" aria-label="Switch light or dark mode">{sun}{moon}</button>
 </div></header>
@@ -296,7 +299,7 @@ let n=0;addEventListener('pointerdown',e=>{{if(n>5||e.button>0)return;const t=e.
 """
 def head(title, desc, path, ogtype="website", jsonld="", on="picks"):
     return HEAD.format(title=e(title), desc=e(desc), url=BASE + path, ogtype=ogtype, fav=FAV, cat=CAT, css=CSS, jsonld=jsonld,
-                       on_picks="on" if on == "picks" else "", mini=MINI_SVG, socials=SOCIALS, on_blog="on" if on == "blog" else "", sun=f'<span class="sun">{icon("sun")}</span>', moon=f'<span class="moon">{icon("moon")}</span>')
+                       on_picks="on" if on == "picks" else "", mini=MINI_SVG, socials=SOCIALS, on_blog="on" if on == "blog" else "", on_cards="on" if on == "cards" else "", sun=f'<span class="sun">{icon("sun")}</span>', moon=f'<span class="moon">{icon("moon")}</span>')
 def foot(): return FOOT.format(kd=json.dumps({"alerts": data.get("alerts", []), "tips": data.get("tips", [])}, ensure_ascii=False), bell=icon("bell",18), sitemap=SITEMAP_HTML[0], mini=MINI_SVG, support=e(SUPPORT), disclaimer=e(DISCLAIMER), checked=fmt(data["checked"]))
 
 VICON = {"worth": "check", "skip": "x", "claws": "warn"}
@@ -342,7 +345,7 @@ def build():
     picks = "".join(f'<li><a href="/?need={n["id"]}">{e(n["label"])}</a></li>' for n in data["needs"])
     blog = "".join(f'<li><a href="/blog/{p["slug"]}/">{e(p["title"].split(":")[0])}</a></li>' for p in posts[:6]) + '<li><a href="/blog/">All articles</a></li>'
     soc = "".join(f'<li><a class="fs" href="{e(x["url"])}" target="_blank" rel="noopener">{social_icon(x["name"],16)[0]}{x["name"]}</a></li>' for x in data.get("socials", []))
-    SITEMAP_HTML[0] = f'<div><h4>Kitto\'s picks</h4><ul>{picks}</ul></div><div><h4>Blog</h4><ul>{blog}</ul></div><div><h4>Follow Kitto</h4><ul>{soc}</ul></div><div><h4>More</h4><ul><li><a href="/">Home</a></li></ul></div>'
+    SITEMAP_HTML[0] = f'<div><h4>Kitto\'s picks</h4><ul>{picks}</ul></div><div><h4>Blog</h4><ul>{blog}</ul></div><div><h4>Follow Kitto</h4><ul>{soc}</ul></div><div><h4>More</h4><ul><li><a href="/">Home</a></li><li><a href="/cards/">All credit cards</a></li></ul></div>'
     # home
     tiles = "".join(f'<button class="need" type="button" data-need="{n["id"]}"><span class="ib">{icon(n["icon"])}</span><b>{e(n["label"])}</b><span>{e(n["blurb"])}</span></button>' for n in data["needs"])
     groups = ""
@@ -392,6 +395,7 @@ const p=new URLSearchParams(location.search);if(p.get('q')){{q.value=p.get('q');
     md = markdown.Markdown(extensions=["tables", "sane_lists"])
     for p in posts:
         body = re.sub(r"\{\{offer:([a-z0-9-]+)\}\}", lambda m: "\n\n" + card(OFFERS[m.group(1)], today, True) + "\n\n", p["body"])
+        body = re.sub(r"\{\{card:([a-z0-9-]+)\}\}", lambda m: "\n\n" + card_pages.mini(card_pages.BY_ID[m.group(1)], datetime.date.today(), icon, True) + "\n\n", body)
         main_html = md.reset().convert(body)
         if p.get("offer"):
             main_html += card(OFFERS[p["offer"]], today, True)
@@ -413,14 +417,16 @@ const p=new URLSearchParams(location.search);if(p.get('q')){{q.value=p.get('q');
 <p style="margin-top:22px;display:flex;gap:10px;flex-wrap:wrap"><a class="open" href="/">See Kitto's picks</a><a class="open" style="background:var(--soft);color:var(--ink)" href="/blog/">Read the blog</a></p></div>
 <div class="cat">{KITTO_SVG.replace('class="k-open"','class="k-open" style="opacity:1"')}</div></div></section></main>{foot()}</body></html>'''
     open(os.path.join(ROOT, "404.html"), "w", encoding="utf-8").write(nf)
+    # card pages
+    card_urls = card_pages.build_cards({"head": head, "foot": foot, "icon": icon, "fmt": fmt, "ROOT": ROOT, "BASE": BASE})
     # redirects, sitemap, robots
     lines = [f'/{o["id"]}  /#{o["id"]}  302' for o in data["offers"]] + ["/gpay  /#google-pay  302", "/neu  /#tata-neu  302"]
     open(os.path.join(ROOT, "_redirects"), "w").write("\n".join(lines) + "\n")
-    urls = [("/", today)] + [("/blog/", posts[0]["date"] if posts else today)] + [(f'/blog/{p["slug"]}/', p.get("updated", p["date"])) for p in posts]
+    urls = [("/", today)] + [("/blog/", posts[0]["date"] if posts else today)] + [(f'/blog/{p["slug"]}/', p.get("updated", p["date"])) for p in posts] + card_urls
     open(os.path.join(ROOT, "sitemap.xml"), "w").write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(f"<url><loc>{BASE}{u}</loc><lastmod>{d}</lastmod></url>\n" for u, d in urls) + "</urlset>\n")
     open(os.path.join(ROOT, "robots.txt"), "w").write(f"User-agent: *\nAllow: /\nSitemap: {BASE}/sitemap.xml\n")
     open(os.path.join(ROOT, ".assetsignore"), "w").write("_src\nREADME.md\n.git\nwrangler.jsonc\n")
-    print("built: index, blog index,", len(posts), "posts,", len(lines), "short links")
+    print("built: index, blog index,", len(posts), "posts,", len(card_urls) - 1, "card pages,", len(lines), "short links", "(PREVIEW: draft verdicts shown)" if card_pages.PREVIEW else "")
 
 if __name__ == "__main__":
     build()

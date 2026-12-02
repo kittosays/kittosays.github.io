@@ -57,7 +57,8 @@
           },
           "where": "on Amazon (with Prime)",
           "example": "Spend ₹5,000 on Amazon (with Prime) in a month → ₹250 back as Amazon Pay balance.",
-          "example_is_kitto_maths": true
+          "example_is_kitto_maths": true,
+          "counts_in_typical_mix": false
         },
         {
           "category": "other",
@@ -92,8 +93,9 @@
       ],
       "verdict": {
         "value": "worth_it",
-        "draft": true,
-        "line": "Free forever and 5% on Amazon. If you get the invite and shop on Amazon, take it."
+        "draft": false,
+        "line": "Free forever and 5% on Amazon. If you get the invite and shop on Amazon, take it.",
+        "approved_on": "2026-12-02"
       },
       "who_for": "Amazon shoppers who want a no-fee card",
       "take_if": [
@@ -220,8 +222,9 @@
       ],
       "verdict": {
         "value": "skip_it",
-        "draft": true,
-        "line": "Free, but ICICI won't say what its points are worth. Free cards that do say pay more."
+        "draft": false,
+        "line": "Free, but ICICI won't say what its points are worth. Free cards that do say pay more.",
+        "approved_on": "2026-12-02"
       },
       "who_for": "Someone who only wants a free card to build a credit history",
       "take_if": [
@@ -359,8 +362,9 @@
       ],
       "verdict": {
         "value": "worth_it",
-        "draft": true,
-        "line": "Free forever, 0% forex, 10X (2.5%) on dining and travel. Redeem in big batches: each redemption costs ₹99 + GST."
+        "draft": false,
+        "line": "Free forever, 0% forex, and 10X points (1.25%) on dining, travel and spends abroad. Redeem in big batches: each redemption costs ₹99 + GST.",
+        "approved_on": "2026-12-02"
       },
       "who_for": "First-card seekers earning ₹3 LPA+ who may travel abroad",
       "take_if": [
@@ -396,7 +400,8 @@
         ]
       },
       "corrections": [
-        "10X corrected from 30 to 10 points per ₹200 (IDFC FIRST page, 2 Dec 2026)"
+        "10X corrected from 30 to 10 points per ₹200 (IDFC FIRST page, 2 Dec 2026)",
+        "Verdict line said 10X = 2.5%; 10 points per ₹200 at ₹0.25 is 1.25% (2 Dec 2026)"
       ],
       "last_checked": "2026-12-02"
     },
@@ -515,8 +520,9 @@
       "notes": "Data hub shows the same rewards as FIRST Millennia.",
       "verdict": {
         "value": "worth_it",
-        "draft": true,
-        "line": "Free forever, 0% forex, 10X (2.5%) on dining and travel. Redeem in big batches: each redemption costs ₹99 + GST."
+        "draft": false,
+        "line": "Free forever, 0% forex, and 10X points (1.25%) on dining, travel and spends abroad. Redeem in big batches: each redemption costs ₹99 + GST.",
+        "approved_on": "2026-12-02"
       },
       "who_for": "First-card seekers who want UPI on credit (RuPay variant)",
       "take_if": [
@@ -551,7 +557,8 @@
         ]
       },
       "corrections": [
-        "10X corrected from 30 to 10 points per ₹200 (IDFC FIRST page, 2 Dec 2026)"
+        "10X corrected from 30 to 10 points per ₹200 (IDFC FIRST page, 2 Dec 2026)",
+        "Verdict line said 10X = 2.5%; 10 points per ₹200 at ₹0.25 is 1.25% (2 Dec 2026)"
       ],
       "last_checked": "2026-12-02"
     },
@@ -650,8 +657,9 @@
       ],
       "verdict": {
         "value": "worth_it",
-        "draft": true,
-        "line": "No credit score? Park ₹20,000 in an FD and get a free card with 0% forex."
+        "draft": false,
+        "line": "No credit score? Park ₹20,000 in an FD and get a free card with 0% forex.",
+        "approved_on": "2026-12-02"
       },
       "who_for": "People with no credit history or no income proof",
       "take_if": [
@@ -747,7 +755,8 @@
           },
           "where": "on Uni Store vouchers",
           "example": "Spend ₹3,000 on Uni Store vouchers in a month → ₹150 back as Uni Coins (convert to gold).",
-          "example_is_kitto_maths": true
+          "example_is_kitto_maths": true,
+          "counts_in_typical_mix": false
         }
       ],
       "excluded": "Not stated in data hub row",
@@ -776,8 +785,9 @@
       ],
       "verdict": {
         "value": "worth_it",
-        "draft": true,
-        "line": "Free card with 0% forex. Ignore the 'up to 5%': it's 1% on normal spends."
+        "draft": false,
+        "line": "Free card with 0% forex. Ignore the 'up to 5%': it's 1% on normal spends.",
+        "approved_on": "2026-12-02"
       },
       "who_for": "Anyone wanting a free card for spending abroad",
       "take_if": [
@@ -927,8 +937,9 @@
       ],
       "verdict": {
         "value": "worth_it",
-        "draft": true,
-        "line": "10 points per ₹150 at 4 points = ₹1 is 1.67% on groceries and dining. Worth it if that's where your money goes and you cross ₹1 lakh a year."
+        "draft": false,
+        "line": "10 points per ₹150 at 4 points = ₹1 is 1.67% on groceries and dining. Worth it if that's where your money goes and you cross ₹1 lakh a year.",
+        "approved_on": "2026-12-02"
       },
       "who_for": "Grocery and dining spenders who'll cross ₹1 lakh a year",
       "take_if": [
@@ -1026,7 +1037,8 @@
           },
           "where": "at a listed partner (e.g. Myntra)",
           "example": "Spend ₹5,000 at a listed partner (e.g. Myntra) in a month → 500 points, about ₹125 at ₹0.25 each (SBI Card page: 4 Reward Points = Re 1).",
-          "example_is_kitto_maths": true
+          "example_is_kitto_maths": true,
+          "counts_in_typical_mix": false
         },
         {
           "category": "online_shopping",
@@ -1042,7 +1054,8 @@
           },
           "where": "on other online shopping",
           "example": "Spend ₹5,000 on other online shopping in a month → 250 points, about ₹62 at ₹0.25 each (SBI Card page: 4 Reward Points = Re 1).",
-          "example_is_kitto_maths": true
+          "example_is_kitto_maths": true,
+          "counts_in_typical_mix": true
         },
         {
           "category": "other",
@@ -1101,8 +1114,9 @@
       ],
       "verdict": {
         "value": "worth_it",
-        "draft": true,
-        "line": "2.5% at SBI Card's online partners and 1.25% on other online spends. The ₹500 Amazon voucher covers the fee."
+        "draft": false,
+        "line": "2.5% at SBI Card's online partners and 1.25% on other online spends. The ₹500 Amazon voucher covers the fee.",
+        "approved_on": "2026-12-02"
       },
       "who_for": "Online shoppers who'll cross ₹1 lakh a year",
       "take_if": [
@@ -1198,7 +1212,8 @@
           "kitto_reading": "10X of 2 pts/₹200 read as 20 pts/₹200 (matches the bank's 'up to 2.5%' at ₹0.25 a point)",
           "where": "at Amazon/Flipkart/Swiggy/BigBasket/Reliance Smart",
           "example": "Spend ₹5,000 at Amazon/Flipkart/Swiggy/BigBasket/Reliance Smart in a month → 500 CashPoints, about ₹125 at ₹0.25 each (HDFC T&C: 1 CashPoint = upto ₹0.25 against statement).",
-          "example_is_kitto_maths": true
+          "example_is_kitto_maths": true,
+          "counts_in_typical_mix": false
         },
         {
           "category": "other",
@@ -1252,8 +1267,9 @@
       ],
       "verdict": {
         "value": "skip_it",
-        "draft": true,
-        "line": "2.5% at 5 partner brands, about 0.25% everywhere else. Free cards beat that outside those brands."
+        "draft": false,
+        "line": "2.5% at 5 partner brands, about 0.25% everywhere else. Free cards beat that outside those brands.",
+        "approved_on": "2026-12-02"
       },
       "who_for": "Heavy Amazon/Flipkart/Swiggy/BigBasket users who'll spend ₹50k a year",
       "take_if": [
@@ -1383,8 +1399,9 @@
       ],
       "verdict": {
         "value": "claws_out",
-        "draft": true,
-        "line": "Kotak's list page still says ₹0. The KFS says ₹424 a year. And no stated rewards."
+        "draft": false,
+        "line": "Kotak's list page still says ₹0. The KFS says ₹424 a year. And no stated rewards.",
+        "approved_on": "2026-12-02"
       },
       "who_for": "Kotak customers with an FD who need a starter card",
       "take_if": [
@@ -1492,9 +1509,11 @@
         "30% a year interest."
       ],
       "verdict": {
-        "value": "worth_it",
-        "draft": true,
-        "line": "No fee and lounge access, if you'll spend ₹50,000 a year. Point value unknown."
+        "value": "not_reviewed",
+        "draft": false,
+        "line": "Canara doesn't say what its points are worth, so Kitto can't put a ₹ figure on the rewards yet.",
+        "was": "worth_it",
+        "approved_on": "2026-12-02"
       },
       "who_for": "Canara customers who want UPI on credit and lounges",
       "take_if": [
@@ -1551,7 +1570,8 @@
         },
         "waiver": {
           "spend_inr_year": null,
-          "bank_says": "Waived if used at least once every quarter of the previous year"
+          "bank_says": "Waived if used at least once every quarter of the previous year",
+          "by_use": true
         }
       },
       "income": {
@@ -1572,7 +1592,8 @@
             "per_inr": 100
           },
           "example": "Spend ₹5,000 on everything else in a month → 50 points, about ₹12 at ₹0.25 each (PNB card page: 1 pt = ₹0.25).",
-          "example_is_kitto_maths": true
+          "example_is_kitto_maths": true,
+          "includes_upi": true
         }
       ],
       "welcome": "300 bonus pts on first use",
@@ -1605,8 +1626,9 @@
       ],
       "verdict": {
         "value": "worth_it",
-        "draft": true,
-        "line": "Tiny rewards, but lounges and a fee you dodge by using it once a quarter."
+        "draft": false,
+        "line": "Tiny rewards, but lounges and a fee you dodge by using it once a quarter.",
+        "approved_on": "2026-12-02"
       },
       "who_for": "₹3 LPA earners who want lounges and UPI on credit",
       "take_if": [
@@ -1716,8 +1738,9 @@
       ],
       "verdict": {
         "value": "worth_it",
-        "draft": true,
-        "line": "0.5% back and an easy ₹30,000 waiver. Needs a 700+ credit score."
+        "draft": false,
+        "line": "0.5% back and an easy ₹30,000 waiver. Needs a 700+ credit score.",
+        "approved_on": "2026-12-02"
       },
       "who_for": "Salaried people with a credit score who want a cheap RuPay card",
       "take_if": [
@@ -1835,8 +1858,9 @@
       ],
       "verdict": {
         "value": "worth_it",
-        "draft": true,
-        "line": "Plain 5% online, paid as real cashback. Worth the fee if you spend about ₹2,000+ a month online."
+        "draft": false,
+        "line": "Plain 5% online, paid as real cashback. Worth the fee if you spend about ₹2,000+ a month online.",
+        "approved_on": "2026-12-02"
       },
       "who_for": "Online shoppers spending across many sites",
       "take_if": [
@@ -1926,7 +1950,8 @@
           },
           "where": "on bills via Google Pay",
           "example": "Spend ₹3,000 on bills via Google Pay in a month → ₹150 back.",
-          "example_is_kitto_maths": true
+          "example_is_kitto_maths": true,
+          "counts_in_typical_mix": true
         },
         {
           "category": "food_delivery",
@@ -1941,7 +1966,8 @@
           },
           "where": "on Swiggy/Zomato",
           "example": "Spend ₹3,000 on Swiggy/Zomato in a month → ₹120 back.",
-          "example_is_kitto_maths": true
+          "example_is_kitto_maths": true,
+          "counts_in_typical_mix": true
         },
         {
           "category": "other",
@@ -1977,8 +2003,9 @@
       ],
       "verdict": {
         "value": "worth_it",
-        "draft": true,
-        "line": "1.5% on everything, uncapped. The 5%/4% bonuses share a ₹500 monthly cap."
+        "draft": false,
+        "line": "1.5% on everything, uncapped. The 5%/4% bonuses share a ₹500 monthly cap.",
+        "approved_on": "2026-12-02"
       },
       "who_for": "Anyone wanting one simple cashback card",
       "take_if": [
@@ -2074,7 +2101,8 @@
           },
           "where": "on Flipkart",
           "example": "Spend ₹5,000 on Flipkart in a month → ₹250 back.",
-          "example_is_kitto_maths": true
+          "example_is_kitto_maths": true,
+          "counts_in_typical_mix": false
         },
         {
           "category": "online_shopping",
@@ -2089,7 +2117,8 @@
           },
           "where": "on Myntra",
           "example": "Spend ₹5,000 on Myntra in a month → ₹375 back.",
-          "example_is_kitto_maths": true
+          "example_is_kitto_maths": true,
+          "counts_in_typical_mix": false
         },
         {
           "category": "other",
@@ -2122,8 +2151,9 @@
       ],
       "verdict": {
         "value": "worth_it",
-        "draft": true,
-        "line": "Great for Flipkart and Myntra shoppers. Expect to pay the ₹500 fee."
+        "draft": false,
+        "line": "Great for Flipkart and Myntra shoppers. Expect to pay the ₹500 fee.",
+        "approved_on": "2026-12-02"
       },
       "who_for": "Regular Flipkart and Myntra shoppers",
       "take_if": [
@@ -2200,21 +2230,32 @@
           "bank_says": "Airtel Mobile, Broadband, WiFi, and DTH bill payments (Airtel Thanks App) 25%; Max cap p.m is twice the base cashback earned",
           "plain": "25% back on Airtel bills paid in the Airtel Thanks app, up to twice your 1% base cashback that month",
           "rate": {
-            "pct": 25
+            "pct": 25,
+            "cap": {
+              "times_base": 2,
+              "per": "month"
+            }
           },
           "example": "Pay a ₹1,000 Airtel bill → ₹250 at 25%, BUT capped at twice your base cashback. If your other spends are ₹5,000 (₹50 base at 1%), Airtel cashback stops at ₹100.",
-          "example_is_kitto_maths": true
+          "example_is_kitto_maths": true,
+          "where": "on Airtel bills in the Airtel Thanks app",
+          "counts_in_typical_mix": false
         },
         {
           "category": "bills",
           "bank_says": "Utility bills (gas, electricity) via Airtel Thanks App 10%; Max cap p.m is the base cashback earned",
           "plain": "10% back on utility bills in the Airtel Thanks app, up to your base cashback that month",
           "rate": {
-            "pct": 10
+            "pct": 10,
+            "cap": {
+              "times_base": 1,
+              "per": "month"
+            }
           },
           "where": "on utility bills in Airtel Thanks",
           "example": "Pay ₹3,000 of utility bills in Airtel Thanks → ₹300 at 10%, BUT capped at your base cashback: with ₹5,000 of other spends (₹50), you get ₹50.",
-          "example_is_kitto_maths": true
+          "example_is_kitto_maths": true,
+          "counts_in_typical_mix": true
         },
         {
           "category": "food_delivery",
@@ -2229,7 +2270,8 @@
           },
           "where": "on Zomato (₹499+ orders)",
           "example": "Spend ₹3,000 on Zomato (₹499+ orders) in a month → ₹200 back (capped at ₹200 a month per partner).",
-          "example_is_kitto_maths": true
+          "example_is_kitto_maths": true,
+          "counts_in_typical_mix": false
         },
         {
           "category": "other",
@@ -2263,8 +2305,9 @@
       ],
       "verdict": {
         "value": "claws_out",
-        "draft": true,
-        "line": "25% on Airtel bills sounds big, but it's capped at twice your 1% base. You only get it by spending elsewhere on this card."
+        "draft": false,
+        "line": "25% on Airtel bills sounds big, but it's capped at twice your 1% base. You only get it by spending elsewhere on this card.",
+        "approved_on": "2026-12-02"
       },
       "who_for": "Airtel users who'll also use it for daily spends",
       "take_if": [
@@ -2348,7 +2391,8 @@
           },
           "where": "on Amazon/Flipkart/Swiggy and the listed apps",
           "example": "Spend ₹5,000 on Amazon/Flipkart/Swiggy and the listed apps in a month → ₹250 back as CashPoints.",
-          "example_is_kitto_maths": true
+          "example_is_kitto_maths": true,
+          "counts_in_typical_mix": true
         },
         {
           "category": "other",
@@ -2396,8 +2440,9 @@
       ],
       "verdict": {
         "value": "worth_it",
-        "draft": true,
-        "line": "5% across the big apps. Needs ₹35,000 a month take-home and age under 40."
+        "draft": false,
+        "line": "5% across the big apps. Needs ₹35,000 a month take-home and age under 40.",
+        "approved_on": "2026-12-02"
       },
       "who_for": "Under-40s on ₹5 LPA+ who order and shop on the big apps",
       "take_if": [
@@ -2477,7 +2522,8 @@
           },
           "where": "on Swiggy (₹249+ orders)",
           "example": "Spend ₹3,000 on Swiggy (₹249+ orders) in a month → ₹150 back.",
-          "example_is_kitto_maths": true
+          "example_is_kitto_maths": true,
+          "counts_in_typical_mix": false
         },
         {
           "category": "other",
@@ -2512,8 +2558,9 @@
       ],
       "verdict": {
         "value": "not_reviewed",
-        "draft": true,
-        "line": "HDFC's page leaves out the caps. Can't put a ₹ figure on it yet."
+        "draft": false,
+        "line": "HDFC's page leaves out the caps. Can't put a ₹ figure on it yet.",
+        "approved_on": "2026-12-02"
       },
       "who_for": "Heavy Swiggy and Instamart users",
       "take_if": [
@@ -2565,7 +2612,7 @@
         },
         "annual": {
           "inr": 750,
-          "gst_extra": null,
+          "gst_extra": true,
           "bank_says": "₹750 + GST"
         },
         "waiver": {
@@ -2610,7 +2657,8 @@
           },
           "where": "on online groceries",
           "example": "Spend ₹5,000 on online groceries in a month → ₹250 back.",
-          "example_is_kitto_maths": true
+          "example_is_kitto_maths": true,
+          "counts_in_typical_mix": false
         },
         {
           "category": "fuel",
@@ -2670,8 +2718,9 @@
       ],
       "verdict": {
         "value": "worth_it",
-        "draft": true,
-        "line": "5% on food delivery and online groceries, 3% on fuel, up to ₹750 a cycle. Fee waived at ₹2 lakh a year."
+        "draft": false,
+        "line": "5% on food delivery and online groceries, 3% on fuel, up to ₹750 a cycle. Fee waived at ₹2 lakh a year.",
+        "approved_on": "2026-12-02"
       },
       "who_for": "Food delivery and fuel spenders",
       "take_if": [
@@ -2808,8 +2857,9 @@
       ],
       "verdict": {
         "value": "worth_it",
-        "draft": true,
-        "line": "Auto-credited 5% online with a high ₹1,500 monthly cap. Make 4 payments a month."
+        "draft": false,
+        "line": "Auto-credited 5% online with a high ₹1,500 monthly cap. Make 4 payments a month.",
+        "approved_on": "2026-12-02"
       },
       "who_for": "Online shoppers who use their card several times a month",
       "take_if": [
@@ -2908,7 +2958,8 @@
           },
           "where": "by UPI in the IDFC FIRST app",
           "example": "Spend ₹5,000 by UPI in the IDFC FIRST app in a month → ₹50 back.",
-          "example_is_kitto_maths": true
+          "example_is_kitto_maths": true,
+          "counts_in_typical_mix": true
         },
         {
           "category": "other",
@@ -2942,8 +2993,9 @@
       ],
       "verdict": {
         "value": "skip_it",
-        "draft": true,
-        "line": "₹1,000 + GST for an FD card, unless you'll spend ₹2 lakh a year to get it back."
+        "draft": false,
+        "line": "₹1,000 + GST for an FD card, unless you'll spend ₹2 lakh a year to get it back.",
+        "approved_on": "2026-12-02"
       },
       "who_for": "No-credit-history online shoppers spending ₹2 lakh+ a year",
       "take_if": [
@@ -3021,11 +3073,13 @@
           "plain": "5% back on the named apps in 2 packs you choose (e.g. Grocery: Blinkit, Reliance Smart Bazaar)",
           "rate": {
             "pct": 5,
-            "paid_as": "PIXEL CashPoints"
+            "paid_as": "PIXEL CashPoints",
+            "paid_as_unknown_value": true
           },
           "where": "on Blinkit (if you pick the Grocery pack)",
           "example": "Spend ₹5,000 on Blinkit (if you pick the Grocery pack) in a month → ₹250 back as PIXEL CashPoints.",
-          "example_is_kitto_maths": true
+          "example_is_kitto_maths": true,
+          "counts_in_typical_mix": false
         },
         {
           "category": "online_shopping",
@@ -3033,11 +3087,13 @@
           "plain": "3% back on one of Amazon, Flipkart or PayZapp (you pick)",
           "rate": {
             "pct": 3,
-            "paid_as": "PIXEL CashPoints"
+            "paid_as": "PIXEL CashPoints",
+            "paid_as_unknown_value": true
           },
           "where": "on your chosen app (Amazon, Flipkart or PayZapp)",
           "example": "Spend ₹5,000 on your chosen app (Amazon, Flipkart or PayZapp) in a month → ₹150 back as PIXEL CashPoints.",
-          "example_is_kitto_maths": true
+          "example_is_kitto_maths": true,
+          "counts_in_typical_mix": false
         },
         {
           "category": "upi",
@@ -3045,7 +3101,8 @@
           "plain": "1% back on UPI with the RuPay version",
           "rate": {
             "pct": 1,
-            "paid_as": "PIXEL CashPoints"
+            "paid_as": "PIXEL CashPoints",
+            "paid_as_unknown_value": true
           },
           "example": "Spend ₹5,000 on UPI payments in a month → ₹50 back as PIXEL CashPoints.",
           "example_is_kitto_maths": true
@@ -3091,9 +3148,11 @@
         }
       ],
       "verdict": {
-        "value": "worth_it",
-        "draft": true,
-        "line": "Pick your own 5% categories. Good if two categories make up most of your spend."
+        "value": "not_reviewed",
+        "draft": false,
+        "line": "HDFC doesn't say what a PIXEL CashPoint is worth, so Kitto can't put a ₹ figure on the rewards yet.",
+        "was": "worth_it",
+        "approved_on": "2026-12-02"
       },
       "who_for": "People whose spend sits in two clear categories",
       "take_if": [
@@ -3175,7 +3234,8 @@
             "per_inr": 100,
             "cap": {
               "points": 500,
-              "per": "month"
+              "per": "month",
+              "pool": "groceries"
             },
             "unit": "CashPoints"
           },
@@ -3192,7 +3252,8 @@
             "per_inr": 100,
             "cap": {
               "points": 500,
-              "per": "month"
+              "per": "month",
+              "pool": "bills"
             },
             "unit": "CashPoints"
           },
@@ -3200,7 +3261,7 @@
           "example_is_kitto_maths": true
         },
         {
-          "category": "upi",
+          "category": "other",
           "bank_says": "1% Cashpoints on other spends (500 a month)",
           "plain": "1 CashPoint per ₹100 on everything else, including UPI (0.25% back)",
           "rate": {
@@ -3208,12 +3269,14 @@
             "per_inr": 100,
             "cap": {
               "points": 500,
-              "per": "month"
+              "per": "month",
+              "pool": "upi"
             },
             "unit": "CashPoints"
           },
-          "example": "Spend ₹5,000 on UPI payments in a month → 50 CashPoints, about ₹12 at ₹0.25 each (HDFC T&C: 1 CashPoint = ₹0.25 against statement).",
-          "example_is_kitto_maths": true
+          "example": "Spend ₹5,000 on everything else (UPI included) in a month → 50 CashPoints, about ₹12 at ₹0.25 each (HDFC T&C: 1 CashPoint = ₹0.25 against statement).",
+          "example_is_kitto_maths": true,
+          "includes_upi": true
         }
       ],
       "excluded": "Except Fuel, Rent Payments, EMI Spends, Insurance Payments, Govt & Education related transactions and Wallet/Gift/Prepaid Card loads & Voucher Purchase transactions. Only transactions ≥ ₹100 earn",
@@ -3257,8 +3320,9 @@
       ],
       "verdict": {
         "value": "claws_out",
-        "draft": true,
-        "line": "'3% CashPoints' is 0.75% in rupees. Still a cheap ₹99 UPI card, just not a 3% one."
+        "draft": false,
+        "line": "'3% CashPoints' is 0.75% in rupees. Still a cheap ₹99 UPI card, just not a 3% one.",
+        "approved_on": "2026-12-02"
       },
       "who_for": "UPI users who want credit-card rewards on QR payments",
       "take_if": [
@@ -3290,7 +3354,8 @@
         "expiry": "Unredeemed CashPoints will expire/lapse after 2 years of accumulation"
       },
       "corrections": [
-        "Earn modelled as CashPoints (3/2/1 per ₹100) at ₹0.25, per HDFC T&C worked example"
+        "Earn modelled as CashPoints (3/2/1 per ₹100) at ₹0.25, per HDFC T&C worked example",
+        "1% CashPoints rule moved from 'UPI' to 'everything else, UPI included', matching HDFC's T&C wording 'other spends'; caps are per category (2 Dec 2026)"
       ],
       "last_checked": "2026-12-02"
     },
@@ -3341,7 +3406,8 @@
           },
           "where": "at Tata brands",
           "example": "Spend ₹3,000 at Tata brands in a month → ₹60 back as NeuCoins.",
-          "example_is_kitto_maths": true
+          "example_is_kitto_maths": true,
+          "counts_in_typical_mix": false
         },
         {
           "category": "upi",
@@ -3357,7 +3423,8 @@
           },
           "where": "by UPI on Google Pay/PhonePe etc.",
           "example": "Spend ₹5,000 by UPI on Google Pay/PhonePe etc. in a month → ₹12 back as NeuCoins.",
-          "example_is_kitto_maths": true
+          "example_is_kitto_maths": true,
+          "counts_in_typical_mix": true
         },
         {
           "category": "other",
@@ -3400,8 +3467,9 @@
       "kitto_link": true,
       "verdict": {
         "value": "worth_it",
-        "draft": true,
-        "line": "If you already buy from Tata brands, it's 2% back that you'll actually use. Claim the NeuCoins within 12 months."
+        "draft": false,
+        "line": "If you already buy from Tata brands, it's 2% back that you'll actually use. Claim the NeuCoins within 12 months.",
+        "approved_on": "2026-12-02"
       },
       "who_for": "Regular Tata Neu / Tata brand shoppers",
       "take_if": [
@@ -3501,7 +3569,8 @@
           },
           "where": "at Tata brands",
           "example": "Spend ₹3,000 at Tata brands in a month → ₹60 back as NeuCoins.",
-          "example_is_kitto_maths": true
+          "example_is_kitto_maths": true,
+          "counts_in_typical_mix": false
         },
         {
           "category": "upi",
@@ -3570,8 +3639,9 @@
       "kitto_link": true,
       "verdict": {
         "value": "worth_it",
-        "draft": true,
-        "line": "Same 2% Tata deal as HDFC's version. Pick the RuPay variant for UPI."
+        "draft": false,
+        "line": "Same 2% Tata deal as HDFC's version. Pick the RuPay variant for UPI.",
+        "approved_on": "2026-12-02"
       },
       "who_for": "Tata brand shoppers who want UPI on credit",
       "take_if": [
@@ -3687,8 +3757,9 @@
       ],
       "verdict": {
         "value": "worth_it",
-        "draft": true,
-        "line": "Free UPI credit card with 1% uncapped. The '3%' is really 'match your other 1%'."
+        "draft": false,
+        "line": "Free UPI credit card with 1% uncapped. The '3%' is really 'match your other 1%'.",
+        "approved_on": "2026-12-02"
       },
       "who_for": "UPI users who want a free credit card",
       "take_if": [
@@ -3779,7 +3850,8 @@
           },
           "where": "by UPI in the IDFC FIRST app",
           "example": "Spend ₹5,000 by UPI in the IDFC FIRST app in a month → ₹50 back.",
-          "example_is_kitto_maths": true
+          "example_is_kitto_maths": true,
+          "counts_in_typical_mix": true
         },
         {
           "category": "online_shopping",
@@ -3794,7 +3866,8 @@
           },
           "where": "by UPI on GPay/PhonePe or online",
           "example": "Spend ₹5,000 by UPI on GPay/PhonePe or online in a month → ₹25 back.",
-          "example_is_kitto_maths": true
+          "example_is_kitto_maths": true,
+          "counts_in_typical_mix": true
         }
       ],
       "excluded": "Cash withdrawal and EMI transactions; spends beyond the credit limit",
@@ -3820,8 +3893,9 @@
       ],
       "verdict": {
         "value": "worth_it",
-        "draft": true,
-        "line": "Smallest FD (₹5,000) to start a credit history on UPI. Rewards are modest."
+        "draft": false,
+        "line": "Smallest FD (₹5,000) to start a credit history on UPI. Rewards are modest.",
+        "approved_on": "2026-12-02"
       },
       "who_for": "Students and first jobbers with no credit history",
       "take_if": [
@@ -3904,7 +3978,8 @@
           },
           "where": "on travel booked in Scapia",
           "example": "Spend ₹10,000 on travel booked in Scapia in a month → 20% back as Scapia Coins. What that is worth in ₹: Not stated by the bank.",
-          "example_is_kitto_maths": true
+          "example_is_kitto_maths": true,
+          "counts_in_typical_mix": false
         },
         {
           "category": "other",
@@ -3962,9 +4037,11 @@
         }
       ],
       "verdict": {
-        "value": "worth_it",
-        "draft": true,
-        "line": "Free, 0% forex and lounges at ₹20,000 a month. Treat the coins as a Scapia-only bonus."
+        "value": "not_reviewed",
+        "draft": false,
+        "line": "Scapia doesn't say what a coin is worth, so Kitto can't put a ₹ figure on the rewards yet. 0% forex is real.",
+        "was": "worth_it",
+        "approved_on": "2026-12-02"
       },
       "who_for": "Travellers abroad and frequent flyers on a budget",
       "take_if": [
@@ -4046,7 +4123,8 @@
           "kitto_reading": "Example uses the flights rate (3 per ₹100)",
           "where": "on flights via MakeMyTrip",
           "example": "Spend ₹10,000 on flights via MakeMyTrip in a month → 300 myCash. What they are worth in ₹: Not stated (ICICI doesn't state a ₹ value for myCash; usable only on MakeMyTrip).",
-          "example_is_kitto_maths": true
+          "example_is_kitto_maths": true,
+          "counts_in_typical_mix": false
         },
         {
           "category": "other",
@@ -4096,9 +4174,11 @@
         }
       ],
       "verdict": {
-        "value": "worth_it",
-        "draft": true,
-        "line": "Zero forex since 10 Nov 2026 and a ₹1,000 MMT voucher that covers the fee if you book there."
+        "value": "not_reviewed",
+        "draft": false,
+        "line": "ICICI doesn't say what myCash is worth, so Kitto can't put a ₹ figure on the rewards yet. 0% forex is real.",
+        "was": "worth_it",
+        "approved_on": "2026-12-02"
       },
       "who_for": "MakeMyTrip bookers who travel abroad",
       "take_if": [
@@ -4226,8 +4306,9 @@
       ],
       "verdict": {
         "value": "worth_it",
-        "draft": true,
-        "line": "Book about ₹1,250 of AC base fare a month at 4% and the points cover the ₹500 fee. Peak windows pay 10%."
+        "draft": false,
+        "line": "Book about ₹1,250 of AC base fare a month at 4% and the points cover the ₹500 fee. Peak windows pay 10%.",
+        "approved_on": "2026-12-02"
       },
       "who_for": "Regular AC train travellers",
       "take_if": [
