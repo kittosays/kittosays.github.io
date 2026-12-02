@@ -2,7 +2,7 @@
   "about": "Class with Kitto: tracks in order. status live|soon. Lessons live in _src/learn/<track>/NN-slug.md",
   "tracks": [
     {"id": "credit-cards-101", "title": "Credit cards 101", "blurb": "Bills, due dates, interest and fees: how a card really works.", "status": "live"},
-    {"id": "credit-score", "title": "Your credit score", "blurb": "What CIBIL is, how to start from zero, what hurts it.", "status": "soon"},
+    {"id": "credit-score", "title": "Your credit score", "blurb": "What CIBIL is, how to start from zero, what hurts it.", "status": "live"},
     {"id": "rewards-decoded", "title": "Rewards decoded", "blurb": "Cashback, points and coins, and why 'up to 5%' isn't 5%.", "status": "soon"},
     {"id": "upi-and-payments", "title": "UPI and payments", "blurb": "UPI on credit cards, RuPay vs Visa, and staying safe from scams.", "status": "soon"},
     {"id": "your-rights", "title": "Your rights", "blurb": "What RBI's rules let you demand from your bank, and where to complain.", "status": "soon"},
