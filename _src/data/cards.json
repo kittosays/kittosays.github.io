@@ -1816,7 +1816,8 @@
             "pct": 5,
             "cap": {
               "inr": 2000,
-              "per": "statement"
+              "per": "statement",
+              "pool": "online"
             }
           },
           "example": "Spend ₹5,000 on online shopping in a month → ₹250 back.",
@@ -1830,7 +1831,8 @@
             "pct": 1,
             "cap": {
               "inr": 2000,
-              "per": "statement"
+              "per": "statement",
+              "pool": "offline"
             }
           },
           "example": "Spend ₹5,000 on everything else in a month → ₹50 back.",
@@ -1898,7 +1900,10 @@
           "Caps: ₹2,000 online + ₹2,000 offline; never more than ₹4,000 a statement cycle"
         ]
       },
-      "last_checked": "2026-12-02"
+      "last_checked": "2026-12-02",
+      "corrections": [
+        "Caps modelled as separate (₹2,000 online + ₹2,000 offline per statement, SBI's wording), not one shared ₹2,000 (2 Dec 2026)"
+      ]
     },
     {
       "id": "axis-ace",
